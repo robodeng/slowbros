@@ -1,0 +1,325 @@
+<title>All SIR/IR Cards — Price, Momentum &amp; Coverage</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+__BASE_CSS__
+
+  .filter-row{display:flex;gap:10px;align-items:center;margin-bottom:14px;flex-wrap:wrap}
+  .filter-row select,.filter-row input{font-size:12.5px;font-family:inherit;padding:6px 10px;border-radius:6px;
+  border:1px solid var(--border);background:var(--surface-1);color:var(--text-primary)}
+  .filter-row input[type="search"]{min-width:200px}
+  .result-count{font-size:12px;color:var(--text-muted);margin-left:auto}
+
+  th{cursor:pointer;user-select:none}
+  th:hover{color:var(--text-primary)}
+  th.sorted::after{content:" " attr(data-dir)}
+  tbody tr.data-row{cursor:pointer}
+  tbody tr.data-row:hover,tbody tr.data-row.expanded{background:var(--muted-bg)}
+  .set-name-cell{color:var(--text-muted);font-size:11.5px}
+  .coverage-pill{font-size:11px;font-variant-numeric:tabular-nums}
+  .coverage-pill.good{color:var(--good)}
+  .coverage-pill.warning{color:var(--warning-text)}
+  .coverage-pill.critical{color:var(--critical)}
+
+  tr.chart-row td{padding:0;border-top:none}
+  .chart-panel{display:none;padding:14px 16px 16px;background:var(--page);border-top:1px solid var(--gridline)}
+  .chart-panel.shown{display:block}
+  svg.chart{max-width:640px;height:170px}
+  .table-scroll{overflow-x:auto}
+</style>
+
+<div class="viz-root">
+  <div class="page-head">
+    <h1>All SIR/IR cards — price, momentum &amp; coverage</h1>
+    <p id="pageSub"></p>
+  </div>
+
+  <div class="callout">
+    <span class="ic">ⓘ</span>
+    <span class="bd">Velocity = 7-day price return; acceleration = change in that return over the last 4 weeks (positive = the rise is speeding up). Click any row to expand its 1-year trendline.</span>
+  </div>
+
+  <div class="stat-row" id="statsRow"></div>
+
+  <div class="legend-box">
+    <div class="legend-title">Momentum legend</div>
+    <div class="legend-grid">
+      <div class="legend-def"><span class="urgency-badge breakout">🔥 Breakout</span> rising fast (7d ≥ +1.5%) and speeding up</div>
+      <div class="legend-def"><span class="urgency-badge rising">↑ Rising</span> rising but not yet accelerating</div>
+      <div class="legend-def"><span class="urgency-badge flat">→ Flat</span> under ±1.5% over 7 days</div>
+      <div class="legend-def"><span class="urgency-badge declining">↓ Declining</span> falling ≥1.5% over 7 days</div>
+    </div>
+  </div>
+
+  <div class="filter-row">
+    <select id="setFilter"><option value="">All sets</option></select>
+    <select id="urgencyFilter">
+      <option value="">All momentum</option>
+      <option value="breakout">🔥 Breakout</option>
+      <option value="rising">↑ Rising</option>
+      <option value="flat">→ Flat</option>
+      <option value="declining">↓ Declining</option>
+    </select>
+    <input type="search" id="searchBox" placeholder="Search card name…">
+    <input type="number" id="minPrice" placeholder="Min price $" min="0" step="1" style="width:110px">
+    <span class="result-count" id="resultCount"></span>
+  </div>
+
+  <div class="table-scroll">
+    <table class="main-table" id="mainTable">
+      <thead>
+        <tr>
+          <th data-key="rank" style="text-align:left">#</th>
+          <th data-key="card_name" style="text-align:left">Card</th>
+          <th data-key="set_name">Set</th>
+          <th data-key="current_price">Price</th>
+          <th data-key="velocity_7d_pct">7d %</th>
+          <th data-key="velocity_30d_pct">30d %</th>
+          <th data-key="accel_momentum">Accel</th>
+          <th data-key="urgency">Momentum</th>
+          <th data-key="coverage_pct">Coverage</th>
+        </tr>
+      </thead>
+      <tbody id="tableBody"></tbody>
+    </table>
+  </div>
+</div>
+
+<div class="tooltip" id="tooltip">
+  <div class="tt-date" id="ttDate"></div>
+  <div class="tt-val" id="ttVal"></div>
+</div>
+
+<script>
+const DATA = __DATA_JSON__;
+
+const fmtUSD = v => v.toLocaleString('en-US',{style:'currency',currency:'USD',maximumFractionDigits: v>=100?0:2});
+const fmtDate = s => new Date(s+'T00:00:00').toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'});
+const fmtAxisMonth = s => new Date(s+'T00:00:00').toLocaleDateString('en-US',{month:'short'});
+const fmtPct = v => (v==null?'—':(v>0?'+':'')+v.toFixed(1)+'%');
+const fmtAccel = v => (v==null?'—':(v>0?'+':'')+v.toFixed(2));
+const URGENCY_LABEL = {breakout:'🔥 Breakout',rising:'↑ Rising',flat:'→ Flat',declining:'↓ Declining'};
+function coverageClass(p){return p>=90?'good':p>=50?'warning':'critical';}
+
+const overallLast = DATA.reduce((a,c)=>c.window_last_date>a?c.window_last_date:a, DATA[0].window_last_date);
+document.getElementById('pageSub').textContent =
+  `${DATA.length} tracked SIR/IR cards, NM Holofoil, as of ${fmtDate(overallLast)}. Not capped to a top-N — this is the full tracked universe.`;
+
+const breakoutCount = DATA.filter(d=>d.urgency==='breakout').length;
+document.getElementById('statsRow').innerHTML = `
+  <div class="stat-tile"><div class="stat-label">Cards tracked</div><div class="stat-value">${DATA.length}</div></div>
+  <div class="stat-tile"><div class="stat-label">Combined value</div><div class="stat-value">${fmtUSD(DATA.reduce((a,d)=>a+d.current_price,0))}</div></div>
+  <div class="stat-tile"><div class="stat-label">🔥 Breakout right now</div><div class="stat-value good">${breakoutCount}</div></div>`;
+
+const setNames = [...new Set(DATA.map(d=>d.set_name))].sort();
+const setFilterEl = document.getElementById('setFilter');
+setNames.forEach(s=>{const o=document.createElement('option'); o.value=s; o.textContent=s; setFilterEl.appendChild(o);});
+
+let sortKey='current_price', sortDir=-1;
+const renderedCharts = new Set();
+
+function applyFiltersAndSort(){
+  const setVal = setFilterEl.value;
+  const urgVal = document.getElementById('urgencyFilter').value;
+  const q = document.getElementById('searchBox').value.trim().toLowerCase();
+  const mp = parseFloat(document.getElementById('minPrice').value);
+  const minPrice = isNaN(mp) ? null : mp;
+
+  let rows = DATA.filter(d =>
+    (!setVal || d.set_name===setVal) &&
+    (!urgVal || d.urgency===urgVal) &&
+    (!q || d.card_name.toLowerCase().includes(q)) &&
+    (minPrice==null || d.current_price>=minPrice)
+  );
+
+  rows = rows.slice().sort((a,b)=>{
+    let av=a[sortKey], bv=b[sortKey];
+    if(av==null) av = sortDir===1?Infinity:-Infinity;
+    if(bv==null) bv = sortDir===1?Infinity:-Infinity;
+    if(typeof av==='string') return sortDir*av.localeCompare(bv);
+    return sortDir*(av-bv);
+  });
+
+  document.getElementById('resultCount').textContent = `${rows.length} of ${DATA.length} cards`;
+  renderTable(rows);
+}
+
+document.querySelectorAll('#mainTable th').forEach(th=>{
+  th.addEventListener('click',()=>{
+    const key = th.dataset.key;
+    if(sortKey===key){ sortDir*=-1; } else { sortKey=key; sortDir=-1; }
+    document.querySelectorAll('#mainTable th').forEach(t=>{t.classList.remove('sorted'); t.removeAttribute('data-dir');});
+    th.classList.add('sorted');
+    th.setAttribute('data-dir', sortDir===1?'▲':'▼');
+    applyFiltersAndSort();
+  });
+});
+
+setFilterEl.addEventListener('change', applyFiltersAndSort);
+document.getElementById('urgencyFilter').addEventListener('change', applyFiltersAndSort);
+document.getElementById('searchBox').addEventListener('input', applyFiltersAndSort);
+document.getElementById('minPrice').addEventListener('input', applyFiltersAndSort);
+
+const tableBody = document.getElementById('tableBody');
+
+function renderTable(rows){
+  tableBody.innerHTML='';
+  rows.forEach(item=>{
+    const tr=document.createElement('tr');
+    tr.className='data-row';
+    tr.dataset.cardId=item.card_id;
+
+    const velClass=item.velocity_7d_pct>0?'pos':item.velocity_7d_pct<0?'neg':'';
+    const accelClass=item.accel_momentum>0?'pos':item.accel_momentum<0?'neg':'';
+
+    tr.innerHTML=`
+      <td>${item.rank}</td>
+      <td><a class="card-link" target="_blank" rel="noopener noreferrer" href="https://www.tcgplayer.com/product/${item.tcgplayer_id}">${item.card_name}</a></td>
+      <td class="set-name-cell">${item.set_name}</td>
+      <td>${fmtUSD(item.current_price)}</td>
+      <td class="m-val ${velClass}">${fmtPct(item.velocity_7d_pct)}</td>
+      <td class="m-val ${velClass}">${fmtPct(item.velocity_30d_pct)}</td>
+      <td class="m-val ${accelClass}">${fmtAccel(item.accel_momentum)}</td>
+      <td><span class="urgency-badge ${item.urgency}">${URGENCY_LABEL[item.urgency]}</span></td>
+      <td><span class="coverage-pill ${coverageClass(item.coverage_pct)}">${item.actual_days}/${item.window_days}d</span></td>`;
+    tr.querySelector('.card-link').addEventListener('click', e=>e.stopPropagation());
+    tr.addEventListener('click', ()=>toggleChart(item, tr));
+    tableBody.appendChild(tr);
+
+    const chartTr=document.createElement('tr');
+    chartTr.className='chart-row';
+    chartTr.dataset.cardId=item.card_id;
+    chartTr.style.display='none';
+    const td=document.createElement('td');
+    td.colSpan=9;
+    const panel=document.createElement('div');
+    panel.className='chart-panel';
+    td.appendChild(panel);
+    chartTr.appendChild(td);
+    tableBody.appendChild(chartTr);
+  });
+}
+
+function toggleChart(item, tr){
+  const chartTr=tr.nextElementSibling;
+  const panel=chartTr.querySelector('.chart-panel');
+  const nowShown=panel.classList.contains('shown');
+
+  document.querySelectorAll('.chart-panel.shown').forEach(p=>{p.classList.remove('shown'); p.closest('tr').style.display='none';});
+  document.querySelectorAll('tr.data-row.expanded').forEach(r=>r.classList.remove('expanded'));
+
+  if(nowShown) return;
+
+  if(!renderedCharts.has(item.card_id)){
+    panel.appendChild(buildChart(item));
+    renderedCharts.add(item.card_id);
+  }
+  chartTr.style.display='';
+  panel.classList.add('shown');
+  tr.classList.add('expanded');
+}
+
+const W=600,H=170,PAD={top:10,right:12,bottom:20,left:50};
+const plotW=W-PAD.left-PAD.right, plotH=H-PAD.top-PAD.bottom;
+
+function niceTicks(min,max,count){
+  const range=max-min||1, rawStep=range/count;
+  const mag=Math.pow(10,Math.floor(Math.log10(rawStep))), norm=rawStep/mag;
+  let step = norm<1.5?1*mag:norm<3?2*mag:norm<7?5*mag:10*mag;
+  const lo=Math.floor(min/step)*step, hi=Math.ceil(max/step)*step;
+  const t=[]; for(let v=lo;v<=hi+1e-9;v+=step) t.push(Math.round(v*100)/100);
+  return t;
+}
+
+const tooltip=document.getElementById('tooltip'), ttDate=document.getElementById('ttDate'), ttVal=document.getElementById('ttVal');
+
+function getSeries(item){
+  if(item._s) return item._s;
+  const base=new Date(item.d0+'T00:00:00').getTime();
+  item._s = item.dd.map((off,i)=>({date:new Date(base+off*86400000).toISOString().slice(0,10), price:item.pp[i]}));
+  return item._s;
+}
+
+function buildChart(item){
+  const series=getSeries(item);
+  const prices=series.map(d=>d.price);
+  const ticks=niceTicks(Math.min(...prices),Math.max(...prices),4);
+  const yMin=ticks[0], yMax=ticks[ticks.length-1], n=series.length;
+  const t0=new Date(item.d0+'T00:00:00').getTime();
+  const t1=new Date(item.window_last_date+'T00:00:00').getTime();
+  const x = i => n<2 ? PAD.left+plotW/2 : PAD.left+(i/(n-1))*plotW;
+  function xForDate(ds){ return PAD.left + ((new Date(ds+'T00:00:00').getTime()-t0)/(t1-t0||1))*plotW; }
+  const y = v => PAD.top+plotH-((v-yMin)/(yMax-yMin||1))*plotH;
+
+  const pts=series.map((d,i)=>`${x(i)},${y(d.price)}`).join(' L ');
+  const container=document.createElement('div');
+  container.innerHTML=`
+    <svg class="chart" viewBox="0 0 ${W} ${H}" preserveAspectRatio="none">
+      <g class="grid-g"></g><g class="band-g"></g>
+      <path class="area-path" d="M ${x(0)},${y(series[0].price)} L ${pts} L ${x(n-1)},${PAD.top+plotH} L ${x(0)},${PAD.top+plotH} Z"></path>
+      <path class="line-path" d="M ${pts}"></path>
+      <g class="axis-g"></g>
+      <circle class="end-dot-ring" r="6" cx="${x(n-1)}" cy="${y(series[n-1].price)}"></circle>
+      <circle class="end-dot" r="4" cx="${x(n-1)}" cy="${y(series[n-1].price)}"></circle>
+      <line class="crosshair" x1="0" x2="0" y1="${PAD.top}" y2="${PAD.top+plotH}"></line>
+      <circle class="hover-dot" r="4.5"></circle>
+      <rect class="hit-layer" x="${PAD.left}" y="0" width="${plotW}" height="${H}"></rect>
+    </svg>`;
+
+  const gridG=container.querySelector('.grid-g'), bandG=container.querySelector('.band-g'), axisG=container.querySelector('.axis-g');
+  const SVGNS='http://www.w3.org/2000/svg';
+
+  const bandX=Math.max(PAD.left, xForDate(new Date(t1-7*86400000).toISOString().slice(0,10)));
+  const bandW=(PAD.left+plotW)-bandX;
+  if(bandW>0){
+    const r=document.createElementNS(SVGNS,'rect');
+    r.setAttribute('class','momentum-band'); r.setAttribute('x',bandX); r.setAttribute('y',PAD.top);
+    r.setAttribute('width',bandW); r.setAttribute('height',plotH); bandG.appendChild(r);
+    const l=document.createElementNS(SVGNS,'text');
+    l.setAttribute('class','momentum-band-label'); l.setAttribute('x',bandX+bandW/2); l.setAttribute('y',PAD.top+8);
+    l.setAttribute('text-anchor','middle'); l.textContent='7d'; bandG.appendChild(l);
+  }
+
+  ticks.forEach(t=>{
+    const yy=y(t);
+    const gl=document.createElementNS(SVGNS,'line');
+    gl.setAttribute('class', t===yMin?'baseline':'gridline');
+    gl.setAttribute('x1',PAD.left); gl.setAttribute('x2',W-PAD.right);
+    gl.setAttribute('y1',yy); gl.setAttribute('y2',yy); gridG.appendChild(gl);
+    const lb=document.createElementNS(SVGNS,'text');
+    lb.setAttribute('class','axis-label'); lb.setAttribute('x',PAD.left-6); lb.setAttribute('y',yy+3);
+    lb.setAttribute('text-anchor','end');
+    lb.textContent = t>=1000 ? `$${Math.round(t/1000*10)/10}k` : `$${Math.round(t)}`;
+    axisG.appendChild(lb);
+  });
+
+  let lastM=null; const monthIdx=[];
+  series.forEach((d,i)=>{const m=d.date.slice(0,7); if(m!==lastM){monthIdx.push(i); lastM=m;}});
+  monthIdx.filter((_,k)=>k%2===0).forEach(i=>{
+    const lb=document.createElementNS(SVGNS,'text');
+    lb.setAttribute('class','axis-label'); lb.setAttribute('x',x(i)); lb.setAttribute('y',H-4);
+    lb.setAttribute('text-anchor','middle'); lb.textContent=fmtAxisMonth(series[i].date);
+    axisG.appendChild(lb);
+  });
+
+  const svg=container.querySelector('svg.chart');
+  const crosshair=container.querySelector('.crosshair'), hoverDot=container.querySelector('.hover-dot');
+  container.querySelector('.hit-layer').addEventListener('pointermove', evt=>{
+    const rect=svg.getBoundingClientRect();
+    const mouseX=(evt.clientX-rect.left)*(W/rect.width);
+    const idx=Math.max(0,Math.min(n-1,Math.round(((mouseX-PAD.left)/plotW)*(n-1))));
+    const d=series[idx], px=x(idx), py=y(d.price);
+    crosshair.setAttribute('x1',px); crosshair.setAttribute('x2',px); crosshair.style.opacity=1;
+    hoverDot.setAttribute('cx',px); hoverDot.setAttribute('cy',py); hoverDot.style.opacity=1;
+    ttDate.textContent=fmtDate(d.date); ttVal.textContent=fmtUSD(d.price);
+    tooltip.style.left=(rect.left+(px/W)*rect.width+window.scrollX)+'px';
+    tooltip.style.top=(rect.top+(py/H)*rect.height+window.scrollY-10)+'px';
+    tooltip.style.opacity=1;
+  });
+  container.querySelector('.hit-layer').addEventListener('pointerleave', ()=>{
+    crosshair.style.opacity=0; hoverDot.style.opacity=0; tooltip.style.opacity=0;
+  });
+  return container;
+}
+
+applyFiltersAndSort();
+</script>

@@ -1,0 +1,374 @@
+<title>Pokemon Chase Cards — SWSH / SV / Mega Evolution</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+__BASE_CSS__
+
+  .tab-row{display:flex;gap:4px;margin:16px 0;border-bottom:1px solid var(--gridline);flex-wrap:wrap}
+  .tab-btn{font-size:13px;font-weight:600;padding:8px 16px;background:none;border:none;
+  border-bottom:2px solid transparent;color:var(--text-muted);cursor:pointer;font-family:inherit}
+  .tab-btn:hover{color:var(--text-secondary)}
+  .tab-btn.active{color:var(--series);border-bottom-color:var(--series)}
+  .tab-count{display:inline-block;font-size:10.5px;font-weight:700;background:var(--muted-bg);
+  color:var(--text-muted);border-radius:20px;padding:1px 6px;margin-left:5px}
+  .tab-btn.active .tab-count{background:var(--series);color:#fff}
+
+  .filter-row{display:flex;gap:10px;align-items:center;margin-bottom:14px;flex-wrap:wrap}
+  .filter-row select,.filter-row input{font-size:12.5px;font-family:inherit;padding:6px 10px;border-radius:6px;
+  border:1px solid var(--border);background:var(--surface-1);color:var(--text-primary)}
+  .filter-row input[type="search"]{min-width:190px}
+  .filter-row label{font-size:12.5px;color:var(--text-secondary);display:flex;align-items:center;gap:5px}
+  .result-count{font-size:12px;color:var(--text-muted);margin-left:auto}
+
+  .tab-panel{display:none}
+  .tab-panel.active{display:block}
+
+  th{cursor:pointer;user-select:none}
+  th:hover{color:var(--text-primary)}
+  th.sorted::after{content:" " attr(data-dir)}
+  tbody tr.data-row{cursor:pointer}
+  tbody tr.data-row:hover,tbody tr.data-row.expanded{background:var(--muted-bg)}
+  .set-name-cell{color:var(--text-muted);font-size:11.5px}
+  .coverage-pill{font-size:11px;font-variant-numeric:tabular-nums}
+  .coverage-pill.good{color:var(--good)}
+  .coverage-pill.warning{color:var(--warning-text)}
+  .coverage-pill.critical{color:var(--critical)}
+  .alt-art-pill{font-size:9.5px;font-weight:700;padding:1px 6px;border-radius:20px;background:var(--warning-bg);
+  color:var(--warning-text);margin-left:5px;white-space:nowrap}
+
+  tr.chart-row td{padding:0;border-top:none}
+  .chart-panel{display:none;padding:14px 16px 16px;background:var(--page);border-top:1px solid var(--gridline)}
+  .chart-panel.shown{display:block}
+  svg.chart{max-width:640px;height:170px}
+  .table-scroll{overflow-x:auto}
+</style>
+
+<div class="viz-root">
+  <div class="page-head">
+    <h1>Pokemon chase cards — by era</h1>
+    <p>Top cards by price with daily price history, momentum signals, and TCGplayer links. Click any row to expand its trendline.</p>
+  </div>
+
+  <div class="tab-row" id="tabRow"></div>
+
+  <div class="callout" id="eraNote">
+    <span class="ic">ⓘ</span>
+    <span class="bd"></span>
+  </div>
+
+  <div class="legend-box">
+    <div class="legend-title">Momentum legend</div>
+    <div class="legend-grid">
+      <div class="legend-def"><span class="urgency-badge breakout">🔥 Breakout</span> rising fast (7d ≥ +1.5%) and speeding up</div>
+      <div class="legend-def"><span class="urgency-badge rising">↑ Rising</span> rising but not yet accelerating</div>
+      <div class="legend-def"><span class="urgency-badge flat">→ Flat</span> under ±1.5% over 7 days</div>
+      <div class="legend-def"><span class="urgency-badge declining">↓ Declining</span> falling ≥1.5% over 7 days</div>
+    </div>
+  </div>
+
+  <div id="panels"></div>
+</div>
+
+<div class="tooltip" id="tooltip">
+  <div class="tt-date" id="ttDate"></div>
+  <div class="tt-val" id="ttVal"></div>
+</div>
+
+<script>
+const ERAS = __ERAS_JSON__;
+const ERA_ORDER = ["Sword & Shield", "Scarlet & Violet", "Mega Evolution"];
+const ERA_NOTE = {
+  "Sword & Shield": "SWSH predates the <strong>Illustration Rare / Special Illustration Rare</strong> rarity names entirely — its chase cards split across <strong>Secret Rare</strong> (VMAX alt arts like Umbreon VMAX &quot;Moonbreon&quot;) and <strong>Ultra Rare</strong> (V/VMAX/VSTAR full arts). This is the <strong>top 600 cards of the era by current price</strong>, re-ranked daily. The <strong>ALT ART</strong> tag marks &quot;Alternate Art&quot; cards — the closest SWSH analog to an SIR.",
+  "Scarlet & Violet": "All tracked <strong>Illustration Rare + Special Illustration Rare</strong> cards from the SV-era sets. The <strong>ALT ART</strong> tag marks Special Illustration Rares specifically.",
+  "Mega Evolution": "All tracked <strong>Illustration Rare + Special Illustration Rare</strong> cards from the ME-era sets. The <strong>ALT ART</strong> tag marks Special Illustration Rares specifically."
+};
+
+const fmtUSD = v => v.toLocaleString('en-US',{style:'currency',currency:'USD',maximumFractionDigits: v>=100?0:2});
+const fmtDate = s => new Date(s+'T00:00:00').toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'});
+const fmtAxisMonth = s => new Date(s+'T00:00:00').toLocaleDateString('en-US',{month:'short'});
+const fmtPct = v => (v==null?'—':(v>0?'+':'')+v.toFixed(1)+'%');
+const fmtAccel = v => (v==null?'—':(v>0?'+':'')+v.toFixed(2));
+const URGENCY_LABEL = {breakout:'🔥 Breakout',rising:'↑ Rising',flat:'→ Flat',declining:'↓ Declining'};
+function coverageClass(p){return p>=90?'good':p>=50?'warning':'critical';}
+
+const tooltip=document.getElementById('tooltip'), ttDate=document.getElementById('ttDate'), ttVal=document.getElementById('ttVal');
+
+const tabRow=document.getElementById('tabRow');
+const panelsWrap=document.getElementById('panels');
+const state={};
+
+ERA_ORDER.forEach((era,i)=>{
+  const btn=document.createElement('button');
+  btn.className='tab-btn'+(i===0?' active':'');
+  btn.dataset.era=era;
+  btn.innerHTML=`${era}<span class="tab-count">${ERAS[era].length}</span>`;
+  btn.addEventListener('click',()=>activateTab(era));
+  tabRow.appendChild(btn);
+
+  const panel=document.createElement('div');
+  panel.className='tab-panel'+(i===0?' active':'');
+  panel.dataset.era=era;
+  panel.innerHTML=`
+    <div class="stat-row"></div>
+    <div class="filter-row">
+      <select class="set-filter"><option value="">All sets</option></select>
+      <select class="urgency-filter">
+        <option value="">All momentum</option>
+        <option value="breakout">🔥 Breakout</option>
+        <option value="rising">↑ Rising</option>
+        <option value="flat">→ Flat</option>
+        <option value="declining">↓ Declining</option>
+      </select>
+      <input type="search" class="search-box" placeholder="Search card name…">
+      <input type="number" class="min-price" placeholder="Min price $" min="0" step="1" style="width:110px">
+      <label><input type="checkbox" class="alt-only"> Alt art only</label>
+      <span class="result-count"></span>
+    </div>
+    <div class="table-scroll">
+      <table class="main-table">
+        <thead>
+          <tr>
+            <th data-key="rank" style="text-align:left">#</th>
+            <th data-key="card_name" style="text-align:left">Card</th>
+            <th data-key="set_name">Set</th>
+            <th data-key="current_price">Price</th>
+            <th data-key="velocity_7d_pct">7d %</th>
+            <th data-key="velocity_30d_pct">30d %</th>
+            <th data-key="accel_momentum">Accel</th>
+            <th data-key="urgency">Momentum</th>
+            <th data-key="coverage_pct">Coverage</th>
+          </tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+    </div>`;
+  panelsWrap.appendChild(panel);
+
+  state[era]={sortKey:'current_price',sortDir:-1,rendered:false};
+
+  const data=ERAS[era];
+  const setSel=panel.querySelector('.set-filter');
+  [...new Set(data.map(d=>d.set_name))].sort().forEach(s=>{
+    const o=document.createElement('option'); o.value=s; o.textContent=s; setSel.appendChild(o);
+  });
+
+  panel.querySelectorAll('.set-filter,.urgency-filter,.search-box,.min-price,.alt-only').forEach(el=>{
+    el.addEventListener(el.tagName==='INPUT' && el.type!=='checkbox' ? 'input':'change', ()=>applyFilters(era));
+  });
+
+  panel.querySelectorAll('th').forEach(th=>{
+    th.addEventListener('click',()=>{
+      const st=state[era];
+      if(st.sortKey===th.dataset.key) st.sortDir*=-1;
+      else { st.sortKey=th.dataset.key; st.sortDir=-1; }
+      panel.querySelectorAll('th').forEach(t=>{t.classList.remove('sorted'); t.removeAttribute('data-dir');});
+      th.classList.add('sorted');
+      th.setAttribute('data-dir', st.sortDir===1?'▲':'▼');
+      applyFilters(era);
+    });
+  });
+});
+
+function activateTab(era){
+  document.querySelectorAll('.tab-btn').forEach(b=>b.classList.toggle('active', b.dataset.era===era));
+  document.querySelectorAll('.tab-panel').forEach(p=>p.classList.toggle('active', p.dataset.era===era));
+  document.querySelector('#eraNote .bd').innerHTML=ERA_NOTE[era];
+  if(!state[era].rendered){ state[era].rendered=true; renderStats(era); applyFilters(era); }
+}
+
+function renderStats(era){
+  const data=ERAS[era];
+  const panel=document.querySelector(`.tab-panel[data-era="${era}"]`);
+  const breakout=data.filter(d=>d.urgency==='breakout').length;
+  const altArt=data.filter(d=>d.is_alt_art).length;
+  panel.querySelector('.stat-row').innerHTML=`
+    <div class="stat-tile"><div class="stat-label">Cards tracked</div><div class="stat-value">${data.length}</div></div>
+    <div class="stat-tile"><div class="stat-label">Combined value</div><div class="stat-value">${fmtUSD(data.reduce((a,d)=>a+d.current_price,0))}</div></div>
+    <div class="stat-tile"><div class="stat-label">Alt art / SIR</div><div class="stat-value">${altArt}</div></div>
+    <div class="stat-tile"><div class="stat-label">🔥 Breakout now</div><div class="stat-value good">${breakout}</div></div>`;
+}
+
+function applyFilters(era){
+  const panel=document.querySelector(`.tab-panel[data-era="${era}"]`);
+  const st=state[era];
+  const setVal=panel.querySelector('.set-filter').value;
+  const urgVal=panel.querySelector('.urgency-filter').value;
+  const q=panel.querySelector('.search-box').value.trim().toLowerCase();
+  const mp=parseFloat(panel.querySelector('.min-price').value);
+  const minPrice=isNaN(mp)?null:mp;
+  const altOnly=panel.querySelector('.alt-only').checked;
+
+  let rows=ERAS[era].filter(d=>
+    (!setVal||d.set_name===setVal) &&
+    (!urgVal||d.urgency===urgVal) &&
+    (!q||d.card_name.toLowerCase().includes(q)) &&
+    (minPrice==null||d.current_price>=minPrice) &&
+    (!altOnly||d.is_alt_art)
+  );
+
+  rows.sort((a,b)=>{
+    let av=a[st.sortKey], bv=b[st.sortKey];
+    if(av==null) av=st.sortDir===1?Infinity:-Infinity;
+    if(bv==null) bv=st.sortDir===1?Infinity:-Infinity;
+    if(typeof av==='string') return st.sortDir*av.localeCompare(bv);
+    return st.sortDir*(av-bv);
+  });
+
+  panel.querySelector('.result-count').textContent=`${rows.length} of ${ERAS[era].length} cards`;
+  renderTable(era, rows);
+}
+
+function renderTable(era, rows){
+  const tbody=document.querySelector(`.tab-panel[data-era="${era}"] tbody`);
+  tbody.innerHTML='';
+  rows.forEach(item=>{
+    const tr=document.createElement('tr');
+    tr.className='data-row';
+    const velClass=item.velocity_7d_pct>0?'pos':item.velocity_7d_pct<0?'neg':'';
+    const vel30Class=item.velocity_30d_pct>0?'pos':item.velocity_30d_pct<0?'neg':'';
+    const accelClass=item.accel_momentum>0?'pos':item.accel_momentum<0?'neg':'';
+    const altPill=item.is_alt_art?'<span class="alt-art-pill">ALT ART</span>':'';
+
+    tr.innerHTML=`
+      <td>${item.rank}</td>
+      <td><a class="card-link" target="_blank" rel="noopener noreferrer" href="https://www.tcgplayer.com/product/${item.tcgplayer_id}"></a>${altPill}</td>
+      <td class="set-name-cell"></td>
+      <td>${fmtUSD(item.current_price)}</td>
+      <td class="m-val ${velClass}">${fmtPct(item.velocity_7d_pct)}</td>
+      <td class="m-val ${vel30Class}">${fmtPct(item.velocity_30d_pct)}</td>
+      <td class="m-val ${accelClass}">${fmtAccel(item.accel_momentum)}</td>
+      <td><span class="urgency-badge ${item.urgency}">${URGENCY_LABEL[item.urgency]}</span></td>
+      <td><span class="coverage-pill ${coverageClass(item.coverage_pct)}">${item.actual_days}/${item.window_days}d</span></td>`;
+    tr.querySelector('.card-link').textContent=item.card_name;
+    tr.querySelector('.set-name-cell').textContent=item.set_name;
+    tr.querySelector('.card-link').addEventListener('click', e=>e.stopPropagation());
+    tr.addEventListener('click', ()=>toggleChart(era, item, tr));
+    tbody.appendChild(tr);
+
+    const chartTr=document.createElement('tr');
+    chartTr.className='chart-row';
+    chartTr.style.display='none';
+    const td=document.createElement('td');
+    td.colSpan=9;
+    const p=document.createElement('div');
+    p.className='chart-panel';
+    td.appendChild(p); chartTr.appendChild(td); tbody.appendChild(chartTr);
+  });
+}
+
+function toggleChart(era, item, tr){
+  const chartTr=tr.nextElementSibling;
+  const panel=chartTr.querySelector('.chart-panel');
+  const wasShown=panel.classList.contains('shown');
+  const container=tr.closest('.tab-panel');
+  container.querySelectorAll('.chart-panel.shown').forEach(p=>{p.classList.remove('shown'); p.closest('tr').style.display='none';});
+  container.querySelectorAll('tr.data-row.expanded').forEach(r=>r.classList.remove('expanded'));
+  if(wasShown) return;
+  if(!panel.firstChild) panel.appendChild(buildChart(item));
+  chartTr.style.display='';
+  panel.classList.add('shown');
+  tr.classList.add('expanded');
+}
+
+const W=600,H=170,PAD={top:10,right:12,bottom:20,left:50};
+const plotW=W-PAD.left-PAD.right, plotH=H-PAD.top-PAD.bottom;
+
+function niceTicks(min,max,count){
+  const range=max-min||1, rawStep=range/count;
+  const mag=Math.pow(10,Math.floor(Math.log10(rawStep))), norm=rawStep/mag;
+  let step = norm<1.5?1*mag:norm<3?2*mag:norm<7?5*mag:10*mag;
+  const lo=Math.floor(min/step)*step, hi=Math.ceil(max/step)*step;
+  const t=[]; for(let v=lo;v<=hi+1e-9;v+=step) t.push(Math.round(v*100)/100);
+  return t;
+}
+
+function getSeries(item){
+  if(item._s) return item._s;
+  const base=new Date(item.d0+'T00:00:00').getTime();
+  item._s = item.dd.map((off,i)=>({date:new Date(base+off*86400000).toISOString().slice(0,10), price:item.pp[i]}));
+  return item._s;
+}
+
+function buildChart(item){
+  const series=getSeries(item);
+  const prices=series.map(d=>d.price);
+  const ticks=niceTicks(Math.min(...prices),Math.max(...prices),4);
+  const yMin=ticks[0], yMax=ticks[ticks.length-1], n=series.length;
+  const t0=new Date(item.d0+'T00:00:00').getTime();
+  const t1=new Date(item.window_last_date+'T00:00:00').getTime();
+  const x = i => n<2 ? PAD.left+plotW/2 : PAD.left+(i/(n-1))*plotW;
+  const xForDate = ds => PAD.left + ((new Date(ds+'T00:00:00').getTime()-t0)/(t1-t0||1))*plotW;
+  const y = v => PAD.top+plotH-((v-yMin)/(yMax-yMin||1))*plotH;
+
+  const pts=series.map((d,i)=>`${x(i)},${y(d.price)}`).join(' L ');
+  const container=document.createElement('div');
+  container.innerHTML=`
+    <svg class="chart" viewBox="0 0 ${W} ${H}" preserveAspectRatio="none">
+      <g class="grid-g"></g><g class="band-g"></g>
+      <path class="area-path" d="M ${x(0)},${y(series[0].price)} L ${pts} L ${x(n-1)},${PAD.top+plotH} L ${x(0)},${PAD.top+plotH} Z"></path>
+      <path class="line-path" d="M ${pts}"></path>
+      <g class="axis-g"></g>
+      <circle class="end-dot-ring" r="6" cx="${x(n-1)}" cy="${y(series[n-1].price)}"></circle>
+      <circle class="end-dot" r="4" cx="${x(n-1)}" cy="${y(series[n-1].price)}"></circle>
+      <line class="crosshair" x1="0" x2="0" y1="${PAD.top}" y2="${PAD.top+plotH}"></line>
+      <circle class="hover-dot" r="4.5"></circle>
+      <rect class="hit-layer" x="${PAD.left}" y="0" width="${plotW}" height="${H}"></rect>
+    </svg>`;
+
+  const gridG=container.querySelector('.grid-g'), bandG=container.querySelector('.band-g'), axisG=container.querySelector('.axis-g');
+  const SVGNS='http://www.w3.org/2000/svg';
+
+  const bandX=Math.max(PAD.left, xForDate(new Date(t1-7*86400000).toISOString().slice(0,10)));
+  const bandW=(PAD.left+plotW)-bandX;
+  if(bandW>0){
+    const r=document.createElementNS(SVGNS,'rect');
+    r.setAttribute('class','momentum-band'); r.setAttribute('x',bandX); r.setAttribute('y',PAD.top);
+    r.setAttribute('width',bandW); r.setAttribute('height',plotH); bandG.appendChild(r);
+    const l=document.createElementNS(SVGNS,'text');
+    l.setAttribute('class','momentum-band-label'); l.setAttribute('x',bandX+bandW/2); l.setAttribute('y',PAD.top+8);
+    l.setAttribute('text-anchor','middle'); l.textContent='7d'; bandG.appendChild(l);
+  }
+
+  ticks.forEach(t=>{
+    const yy=y(t);
+    const gl=document.createElementNS(SVGNS,'line');
+    gl.setAttribute('class', t===yMin?'baseline':'gridline');
+    gl.setAttribute('x1',PAD.left); gl.setAttribute('x2',W-PAD.right);
+    gl.setAttribute('y1',yy); gl.setAttribute('y2',yy); gridG.appendChild(gl);
+    const lb=document.createElementNS(SVGNS,'text');
+    lb.setAttribute('class','axis-label'); lb.setAttribute('x',PAD.left-6); lb.setAttribute('y',yy+3);
+    lb.setAttribute('text-anchor','end');
+    lb.textContent = t>=1000 ? `$${Math.round(t/1000*10)/10}k` : `$${Math.round(t)}`;
+    axisG.appendChild(lb);
+  });
+
+  let lastM=null; const monthIdx=[];
+  series.forEach((d,i)=>{const m=d.date.slice(0,7); if(m!==lastM){monthIdx.push(i); lastM=m;}});
+  monthIdx.filter((_,k)=>k%2===0).forEach(i=>{
+    const lb=document.createElementNS(SVGNS,'text');
+    lb.setAttribute('class','axis-label'); lb.setAttribute('x',x(i)); lb.setAttribute('y',H-4);
+    lb.setAttribute('text-anchor','middle'); lb.textContent=fmtAxisMonth(series[i].date);
+    axisG.appendChild(lb);
+  });
+
+  const svg=container.querySelector('svg.chart');
+  const crosshair=container.querySelector('.crosshair'), hoverDot=container.querySelector('.hover-dot');
+  container.querySelector('.hit-layer').addEventListener('pointermove', evt=>{
+    const rect=svg.getBoundingClientRect();
+    const mouseX=(evt.clientX-rect.left)*(W/rect.width);
+    const idx=Math.max(0,Math.min(n-1,Math.round(((mouseX-PAD.left)/plotW)*(n-1))));
+    const d=series[idx], px=x(idx), py=y(d.price);
+    crosshair.setAttribute('x1',px); crosshair.setAttribute('x2',px); crosshair.style.opacity=1;
+    hoverDot.setAttribute('cx',px); hoverDot.setAttribute('cy',py); hoverDot.style.opacity=1;
+    ttDate.textContent=fmtDate(d.date); ttVal.textContent=fmtUSD(d.price);
+    tooltip.style.left=(rect.left+(px/W)*rect.width+window.scrollX)+'px';
+    tooltip.style.top=(rect.top+(py/H)*rect.height+window.scrollY-10)+'px';
+    tooltip.style.opacity=1;
+  });
+  container.querySelector('.hit-layer').addEventListener('pointerleave', ()=>{
+    crosshair.style.opacity=0; hoverDot.style.opacity=0; tooltip.style.opacity=0;
+  });
+  return container;
+}
+
+activateTab(ERA_ORDER[0]);
+</script>

@@ -1,0 +1,293 @@
+<title>Post-Release Price Retention — Pokemon Chase Cards</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+__BASE_CSS__
+
+  .ctl{display:flex;gap:8px;margin-bottom:14px;flex-wrap:wrap;align-items:center}
+  .ctl-label{font-size:11.5px;color:var(--text-muted);margin-right:2px}
+  svg{display:block;width:100%;height:auto;overflow:visible}
+  .band{fill:var(--series);opacity:.10}
+  .lgd{display:flex;gap:10px 14px;flex-wrap:wrap;font-size:11.5px;color:var(--text-secondary);margin-top:12px}
+  .lgd-i{display:flex;align-items:center;gap:5px;cursor:pointer;user-select:none;padding:2px 6px 2px 2px;border-radius:5px}
+  .lgd-i:hover{background:var(--muted-bg)}
+  .lgd-i.off{opacity:.35}
+  .lgd-i .lgd-val{font-weight:600;font-variant-numeric:tabular-nums;color:var(--text-primary);margin-left:2px}
+  .sw{width:14px;height:2.5px;border-radius:2px;flex:none}
+  .filter-row{display:flex;gap:10px;align-items:center;margin-bottom:12px;flex-wrap:wrap}
+  .filter-row select{font-size:12.5px;font-family:inherit;padding:6px 10px;border-radius:6px;
+  border:1px solid var(--border);background:var(--surface-1);color:var(--text-primary)}
+  .nsets{font-size:10px;color:var(--text-muted)}
+  .tbl-wrap{overflow-x:auto}
+  section{background:var(--surface-1);border:1px solid var(--border);border-radius:12px;padding:18px 20px 20px;margin-bottom:18px}
+  h2{font-size:15px;font-weight:600;margin:0 0 3px;color:var(--text-primary)}
+  .sec-sub{font-size:12px;color:var(--text-muted);margin:0 0 14px}
+</style>
+
+<div class="viz-root">
+  <div class="page-head">
+    <h1>Post-release price retention — where chase cards bottom out</h1>
+    <p>Every card indexed to <strong>100% at its set's release</strong>, then tracked monthly. Built from the <span id="nSets"></span> Scarlet &amp; Violet / Mega Evolution sets we observed from day one.</p>
+  </div>
+
+  <div class="callout">
+    <span class="ic">⚠</span>
+    <span class="bd"><strong>Read this before trusting the right-hand side.</strong> Only a handful of sets were caught at release, and the sample shrinks as months pass. Several of the newest sets are <strong>still making new lows</strong> at our latest data, so their curves are truncated, not finished. Early months are solid; past ~M6 treat it as suggestive only. This is not a market-timing prediction — see the full caveat on what it can and can't tell you below the chart.</span>
+  </div>
+
+  <div class="hero stat-row" id="hero"></div>
+
+  <section>
+    <h2>Cohort retention curve</h2>
+    <p class="sec-sub" id="c1sub"></p>
+    <div class="filter-row">
+      <span class="ctl-label">Era:</span>
+      <select id="eraFilter">
+        <option value="">All eras</option>
+        <option value="SV">Scarlet &amp; Violet</option>
+        <option value="ME">Mega Evolution</option>
+      </select>
+    </div>
+    <div class="ctl">
+      <span class="ctl-label">View:</span>
+      <button class="btn" data-adj="adj">Market-adjusted</button>
+      <button class="btn" data-adj="raw">Raw</button>
+      <span class="ctl-label" style="margin-left:12px">Show:</span>
+      <button class="btn" data-view="sets">Per set</button>
+      <button class="btn" data-view="pooled">Cohort median</button>
+      <button class="btn" data-view="rarity">IR vs SIR</button>
+    </div>
+    <svg id="chart" viewBox="0 0 900 400" preserveAspectRatio="none"></svg>
+    <div class="lgd" id="legend"></div>
+    <p class="sec-sub" id="perSetHint" style="margin:8px 0 0"></p>
+  </section>
+
+  <section>
+    <h2>The numbers</h2>
+    <p class="sec-sub">% of release price retained (market-adjusted). Cells dim where fewer than 4 sets contribute.</p>
+    <div class="tbl-wrap"><table class="data-table" id="tbl"></table></div>
+  </section>
+</div>
+
+<script>
+const D = __DATA_JSON__;
+const MONTHS = 13;
+const SET_COLORS = ['--s1','--s2','--s3','--s4','--s5','--s6','--s7'];
+let adj = 'adj', view = 'sets', eraSel = '';
+const hiddenSets = new Set();
+
+const W = 900, H = 400, P = {t: 18, r: 18, b: 42, l: 52};
+const pw = W - P.l - P.r, ph = H - P.t - P.b;
+const x = m => P.l + (m / (MONTHS - 1)) * pw;
+const y = v => P.t + ph - (v / 120) * ph;
+const SVGNS = 'http://www.w3.org/2000/svg';
+const el = (t, a) => { const n = document.createElementNS(SVGNS, t); for (const k in a) n.setAttribute(k, a[k]); return n; };
+const cssv = n => {
+  const extra = {'--s1':'#2a78d6','--s2':'#eb6834','--s3':'#1baf7a','--s4':'#eda100','--s5':'#e87ba4','--s6':'#008300','--s7':'#4a3aa7'};
+  return extra[n] || getComputedStyle(document.querySelector('.viz-root')).getPropertyValue(n).trim();
+};
+
+document.getElementById('nSets').textContent = D.n_release_observed_sets;
+
+// All ranking/sorting uses M3 as the reference point — the earliest month
+// every release-observed set (even the youngest, ~100 days old) has cleared,
+// and roughly where the initial release-window decline has finished (see the
+// "decline flattens" marker on the chart). Using a fixed, always-available
+// month keeps the sort stable as filters change, rather than ranking by
+// whatever month happens to be each set's most recent.
+const RANK_MONTH = 3;
+
+function median(arr) {
+  const s = arr.slice().sort((a, b) => a - b);
+  const mid = Math.floor(s.length / 2);
+  return s.length % 2 ? s[mid] : (s[mid - 1] + s[mid]) / 2;
+}
+
+function filteredSetNames() {
+  const names = Object.keys(D.sets).filter(n => !eraSel || D.sets[n].era === eraSel);
+  return names.sort((a, b) => {
+    const va = D.sets[a].curve_adj[RANK_MONTH]?.p50 ?? -1;
+    const vb = D.sets[b].curve_adj[RANK_MONTH]?.p50 ?? -1;
+    return vb - va; // best-retaining first
+  });
+}
+
+// Pools (median + min/max band) across whichever sets currently pass the era
+// filter — computed client-side so the era filter can affect every view
+// (Cohort median, IR vs SIR) without needing every era combination
+// precomputed server-side.
+function pooledFrom(names, curveKey) {
+  const out = {};
+  for (let m = 0; m < MONTHS; m++) {
+    const vals = names.map(n => D.sets[n][curveKey]?.[m]?.p50).filter(v => v != null);
+    if (!vals.length) continue;
+    out[m] = { p50: median(vals), lo: Math.min(...vals), hi: Math.max(...vals), n_sets: vals.length };
+  }
+  return out;
+}
+
+function updateHero() {
+  const names = filteredSetNames();
+  const p = pooledFrom(names, 'curve_adj');
+  const m1 = p[1]?.p50, m2 = p[2]?.p50, m4 = p[4]?.p50;
+  document.getElementById('hero').innerHTML = `
+    <div class="stat-tile"><div class="stat-label">Sets in view</div><div class="stat-value">${names.length}</div></div>
+    <div class="stat-tile"><div class="stat-label">Retained at month 1</div><div class="stat-value">${m1!=null?m1.toFixed(0)+'%':'—'}</div></div>
+    <div class="stat-tile"><div class="stat-label">Retained at month 2</div><div class="stat-value">${m2!=null?m2.toFixed(0)+'%':'—'}</div></div>
+    <div class="stat-tile"><div class="stat-label">Retained at month 4</div><div class="stat-value good">${m4!=null?m4.toFixed(0)+'%':'—'}</div></div>`;
+}
+
+function seriesFor() {
+  if (view === 'pooled') {
+    const names = filteredSetNames();
+    const p = pooledFrom(names, adj === 'adj' ? 'curve_adj' : 'curve_raw');
+    const ms = Object.keys(p).map(Number).sort((a, b) => a - b);
+    return [{ name: `Cohort median (${names.length} sets)`, color: cssv('--series'), width: 2.5,
+      pts: ms.map(m => ({ m, v: p[m].p50 })),
+      band: ms.map(m => ({ m, lo: p[m].lo, hi: p[m].hi })) }];
+  }
+  if (view === 'rarity') {
+    const names = filteredSetNames();
+    return ['IR', 'SIR'].map((label, i) => {
+      const p = pooledFrom(names, `curve_adj_${label}`);
+      const ms = Object.keys(p).map(Number).sort((a, b) => a - b);
+      return { name: label === 'IR' ? 'Illustration Rare' : 'Special Illustration Rare',
+        color: cssv(SET_COLORS[i]), width: 2.5, pts: ms.map(m => ({ m, v: p[m].p50 })) };
+    });
+  }
+  // 'sets' — one line per set, ranked best-to-worst retention at RANK_MONTH,
+  // same rank order used for color assignment and the legend below so a
+  // set's color never changes as you toggle filters/views.
+  const names = filteredSetNames();
+  return names.map((name, i) => {
+    const curve = D.sets[name][adj === 'adj' ? 'curve_adj' : 'curve_raw'];
+    const ms = Object.keys(curve).map(Number).sort((a, b) => a - b);
+    const rankVal = D.sets[name].curve_adj[RANK_MONTH]?.p50;
+    return { name, color: cssv(SET_COLORS[i % 7]), width: 1.5, hidden: hiddenSets.has(name),
+      rankVal, pts: ms.map(m => ({ m, v: curve[m].p50 })) };
+  });
+}
+
+function draw() {
+  const svg = document.getElementById('chart');
+  svg.innerHTML = '';
+  const g = el('g', {});
+
+  [0, 25, 50, 75, 100].forEach(v => {
+    g.appendChild(el('line', { class: v === 100 ? 'baseline' : 'gridline', x1: P.l, x2: W - P.r, y1: y(v), y2: y(v) }));
+    const t = el('text', { class: 'axis-label', x: P.l - 8, y: y(v) + 3.5, 'text-anchor': 'end' });
+    t.textContent = v + '%'; g.appendChild(t);
+  });
+  for (let m = 0; m < MONTHS; m++) {
+    const t = el('text', { class: 'axis-label', x: x(m), y: H - 22, 'text-anchor': 'middle' });
+    t.textContent = 'M' + m; g.appendChild(t);
+  }
+  const xl = el('text', { class: 'axis-label', x: P.l + pw / 2, y: H - 6, 'text-anchor': 'middle' });
+  xl.textContent = 'months since set release'; g.appendChild(xl);
+
+  g.appendChild(el('line', { stroke: 'var(--critical)', 'stroke-width': 1.5, 'stroke-dasharray': '4 3', opacity: .8, x1: x(3.5), x2: x(3.5), y1: P.t, y2: P.t + ph }));
+  const pl = el('text', { fill: 'var(--critical)', 'font-size': 10.5, 'font-weight': 700, x: x(3.5) + 6, y: P.t + 13 });
+  pl.textContent = 'decline flattens'; g.appendChild(pl);
+
+  const ser = seriesFor();
+
+  if (view === 'pooled' && ser[0].band) {
+    const b = ser[0].band;
+    let d = 'M ' + b.map(p => `${x(p.m)},${y(p.hi)}`).join(' L ');
+    d += ' L ' + b.slice().reverse().map(p => `${x(p.m)},${y(p.lo)}`).join(' L ') + ' Z';
+    g.appendChild(el('path', { class: 'band', d }));
+  }
+
+  ser.forEach(s => {
+    if (!s.pts.length || s.hidden) return;
+    const d = 'M ' + s.pts.map(p => `${x(p.m)},${y(p.v)}`).join(' L ');
+    g.appendChild(el('path', { fill: 'none', stroke: s.color, 'stroke-width': s.width, 'stroke-linejoin': 'round', d }));
+    if (s.width > 2) s.pts.forEach(p => {
+      g.appendChild(el('circle', { fill: 'var(--surface-1)', cx: x(p.m), cy: y(p.v), r: 4.5 }));
+      g.appendChild(el('circle', { cx: x(p.m), cy: y(p.v), r: 3, fill: s.color }));
+    });
+  });
+
+  svg.appendChild(g);
+
+  const legend = document.getElementById('legend');
+  legend.innerHTML = '';
+  ser.forEach(s => {
+    const item = document.createElement('span');
+    item.className = 'lgd-i' + (s.hidden ? ' off' : '');
+    const valStr = s.rankVal != null ? `<span class="lgd-val">${s.rankVal.toFixed(0)}%</span>` : '';
+    item.innerHTML = `<span class="sw" style="background:${s.color}"></span>${s.name}${valStr}`;
+    if (view === 'sets') {
+      item.title = 'Click to show/hide this set';
+      item.addEventListener('click', () => {
+        if (hiddenSets.has(s.name)) hiddenSets.delete(s.name); else hiddenSets.add(s.name);
+        draw();
+      });
+    }
+    legend.appendChild(item);
+  });
+  if (view === 'pooled') {
+    const bandItem = document.createElement('span');
+    bandItem.className = 'lgd-i';
+    bandItem.innerHTML = `<span class="sw" style="background:var(--series);opacity:.25;height:9px"></span>min–max across sets`;
+    legend.appendChild(bandItem);
+  }
+
+  document.getElementById('perSetHint').textContent = view === 'sets'
+    ? `Ranked by retention at month ${RANK_MONTH} (best first). Click a legend entry to show/hide that set.`
+    : '';
+
+  document.getElementById('c1sub').textContent = adj === 'adj'
+    ? 'Market effect removed — this isolates the release-decay itself. The market factor is built from every mid-life set, which contains no release decay by construction.'
+    : 'Raw prices — what you would actually have experienced, release-decay and market moves combined.';
+}
+
+function table() {
+  const names = filteredSetNames();
+  const p = pooledFrom(names, 'curve_adj');
+  const rIR = pooledFrom(names, 'curve_adj_IR');
+  const rSIR = pooledFrom(names, 'curve_adj_SIR');
+  let h = '<thead><tr><th>Series</th>';
+  for (let m = 0; m < MONTHS; m++) h += `<th>M${m}</th>`;
+  h += '</tr></thead><tbody>';
+  const row = (label, obj, bold) => {
+    let t = `<tr><td${bold ? ' style="font-weight:600"' : ''}>${label}</td>`;
+    for (let m = 0; m < MONTHS; m++) {
+      const v = obj[m];
+      if (v === undefined) { t += '<td class="dim">—</td>'; continue; }
+      const ns = v.n_sets ?? v.n ?? 99;
+      t += `<td${ns < 4 ? ' class="dim"' : ''}>${v.p50.toFixed(0)}%</td>`;
+    }
+    return t + '</tr>';
+  };
+  h += row(`Cohort median (${names.length} sets)`, p, true);
+  h += row('— Illustration Rare', rIR);
+  h += row('— Special Illustration Rare', rSIR);
+  names.forEach(name => { h += row(name, D.sets[name].curve_adj); });
+  let nr = '<tr><td class="nsets">sets contributing</td>';
+  for (let m = 0; m < MONTHS; m++) nr += `<td class="nsets">${p[m] ? p[m].n_sets : '—'}</td>`;
+  h += nr + '</tr></tbody>';
+  document.getElementById('tbl').innerHTML = h;
+}
+
+function renderAll() { draw(); table(); updateHero(); }
+
+document.querySelectorAll('[data-adj]').forEach(b => b.addEventListener('click', () => {
+  adj = b.dataset.adj;
+  document.querySelectorAll('[data-adj]').forEach(o => o.classList.toggle('on', o === b));
+  renderAll();
+}));
+document.querySelectorAll('[data-view]').forEach(b => b.addEventListener('click', () => {
+  view = b.dataset.view;
+  document.querySelectorAll('[data-view]').forEach(o => o.classList.toggle('on', o === b));
+  draw(); table();
+}));
+document.getElementById('eraFilter').addEventListener('change', e => {
+  eraSel = e.target.value;
+  hiddenSets.clear(); // set list changes with era, stale hide-state would be confusing
+  renderAll();
+});
+
+document.querySelector('[data-adj="adj"]').classList.add('on');
+document.querySelector('[data-view="sets"]').classList.add('on');
+renderAll();
+</script>

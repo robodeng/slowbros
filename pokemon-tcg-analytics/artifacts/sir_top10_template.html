@@ -1,0 +1,303 @@
+<title>Top 10 SIR/IR — Price Trend &amp; Momentum</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+  .viz-root{color-scheme:light;--surface-1:#fcfcfb;--page:#f9f9f7;--text-primary:#0b0b0b;--text-secondary:#52514e;
+  --text-muted:#898781;--gridline:#e1e0d9;--baseline:#c3c2b7;--border:rgba(11,11,11,0.10);
+  --good:#006300;--good-bg:#e8f3e8;--warning-bg:#fdf3de;--warning-text:#8a5c00;
+  --critical:#d03b3b;--critical-bg:#fbe9e8;--series:#2a78d6;--series-fill:rgba(42,120,214,0.10);--muted-bg:#eeede9;}
+  @media (prefers-color-scheme:dark){:root:where(:not([data-theme="light"])) .viz-root{color-scheme:dark;
+  --surface-1:#1a1a19;--page:#0d0d0d;--text-primary:#fff;--text-secondary:#c3c2b7;--text-muted:#898781;
+  --gridline:#2c2c2a;--baseline:#383835;--border:rgba(255,255,255,0.10);--good:#0ca30c;--good-bg:#123312;
+  --warning-bg:#332a10;--warning-text:#eac16a;--critical:#e66767;--critical-bg:#3a1616;--series:#3987e5;
+  --series-fill:rgba(57,135,229,0.14);--muted-bg:#262625;}}
+  :root[data-theme="dark"] .viz-root{color-scheme:dark;--surface-1:#1a1a19;--page:#0d0d0d;--text-primary:#fff;
+  --text-secondary:#c3c2b7;--text-muted:#898781;--gridline:#2c2c2a;--baseline:#383835;--border:rgba(255,255,255,0.10);
+  --good:#0ca30c;--good-bg:#123312;--warning-bg:#332a10;--warning-text:#eac16a;--critical:#e66767;
+  --critical-bg:#3a1616;--series:#3987e5;--series-fill:rgba(57,135,229,0.14);--muted-bg:#262625;}
+
+  /* color-scheme must also be declared on the true document root, not just
+     .viz-root (an inner wrapper div) — some mobile browsers' automatic
+     dark-mode heuristics key off the root element, and elements with no
+     explicit color/background of their own (text relying on inheritance,
+     e.g. price numbers) are exactly what gets inconsistently auto-darkened
+     when that root-level signal is missing. */
+  :root{color-scheme:light}
+  @media (prefers-color-scheme:dark){:root:where(:not([data-theme="light"])){color-scheme:dark}}
+  :root[data-theme="dark"]{color-scheme:dark}
+
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--page);font-family:system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--text-primary)}
+  .viz-root{padding:28px 24px 40px;max-width:1180px;margin:0 auto}
+  .page-head{margin-bottom:8px}
+  .page-head h1{font-size:20px;font-weight:600;margin:0 0 4px}
+  .page-head p{font-size:13px;color:var(--text-secondary);margin:0}
+
+  .callout{display:flex;gap:10px;align-items:flex-start;border-radius:8px;padding:10px 12px;font-size:12.5px;
+  line-height:1.5;background:var(--warning-bg);color:var(--warning-text);margin:12px 0 18px}
+  .callout .ic{flex:none;font-size:14px;line-height:1.4}
+  .callout .bd{color:var(--text-secondary)}
+  .callout .bd strong{color:var(--warning-text)}
+
+  .stat-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px;margin-bottom:18px}
+  .stat-tile{border:1px solid var(--border);border-radius:8px;padding:10px 12px;background:var(--surface-1)}
+  .stat-label{font-size:11px;color:var(--text-muted);margin-bottom:3px}
+  .stat-value{font-size:20px;font-weight:600;font-variant-numeric:tabular-nums;color:var(--text-primary)}
+  .stat-value.good{color:var(--good)}
+
+  .legend-box{border:1px solid var(--border);border-radius:8px;padding:12px 14px;margin-bottom:20px;
+  background:var(--surface-1);font-size:12px;color:var(--text-secondary)}
+  .legend-title{font-weight:600;color:var(--text-primary);margin-bottom:8px;font-size:12.5px}
+  .legend-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:8px 16px}
+  .legend-def{display:flex;align-items:baseline;gap:6px}
+
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(460px,1fr));gap:16px}
+  .card{background:var(--surface-1);border:1px solid var(--border);border-radius:10px;padding:16px 16px 10px;position:relative}
+  .card-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:8px}
+  .card-title-wrap{min-width:0}
+  .card-title{font-size:13.5px;font-weight:600;color:var(--text-primary);text-decoration:none;
+  display:inline-flex;align-items:center;gap:4px}
+  .card-title:hover{color:var(--series);text-decoration:underline}
+  .card-title::after{content:"↗";font-size:10px;font-weight:400;color:var(--text-muted);text-decoration:none}
+  .card-title:hover::after{color:var(--series)}
+  .card-sub{font-size:11.5px;color:var(--text-muted);margin-top:1px}
+  .rank-badge{flex:none;width:20px;height:20px;border-radius:5px;background:var(--gridline);color:var(--text-secondary);
+  font-size:11px;font-weight:700;display:flex;align-items:center;justify-content:center;margin-right:8px}
+  .card-head-left{display:flex;align-items:flex-start;min-width:0}
+  .card-metrics{flex:none;text-align:right}
+  .price-now{font-size:16px;font-weight:600;font-variant-numeric:tabular-nums;color:var(--text-primary)}
+
+  .badge-row{display:flex;gap:6px;margin:8px 0 4px;flex-wrap:wrap}
+  .coverage-badge,.urgency-badge{display:inline-flex;align-items:center;gap:3px;font-size:10.5px;font-weight:700;
+  padding:2px 8px;border-radius:20px;font-variant-numeric:tabular-nums}
+  .coverage-badge.good{background:var(--good-bg);color:var(--good)}
+  .coverage-badge.warning{background:var(--warning-bg);color:var(--warning-text)}
+  .coverage-badge.critical{background:var(--critical-bg);color:var(--critical)}
+  .urgency-badge.breakout{background:var(--good-bg);color:var(--good)}
+  .urgency-badge.rising{background:rgba(42,120,214,0.12);color:var(--series)}
+  .urgency-badge.flat{background:var(--muted-bg);color:var(--text-muted)}
+  .urgency-badge.declining{background:var(--critical-bg);color:var(--critical)}
+
+  svg.chart{display:block;width:100%;height:148px;overflow:visible}
+  .gridline{stroke:var(--gridline);stroke-width:1}
+  .baseline{stroke:var(--baseline);stroke-width:1}
+  .line-path{fill:none;stroke:var(--series);stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+  .area-path{fill:var(--series-fill);stroke:none}
+  .end-dot-ring{fill:var(--surface-1)}
+  .end-dot{fill:var(--series)}
+  .axis-label{fill:var(--text-muted);font-size:10px}
+  .momentum-band{fill:var(--warning-text);opacity:.08}
+  .momentum-band-label{fill:var(--warning-text);font-size:8.5px;font-weight:700;opacity:.85}
+  .crosshair{stroke:var(--baseline);stroke-width:1;pointer-events:none;opacity:0}
+  .hover-dot{fill:var(--series);stroke:var(--surface-1);stroke-width:2;pointer-events:none;opacity:0}
+  .hit-layer{fill:transparent;cursor:crosshair}
+
+  .momentum-row{display:flex;justify-content:space-between;align-items:center;font-size:11px;color:var(--text-secondary);
+  margin-top:8px;padding-top:8px;border-top:1px solid var(--gridline)}
+  .m-item{display:flex;gap:4px;align-items:baseline}
+  .m-val{font-weight:700;font-variant-numeric:tabular-nums;color:var(--text-primary)}
+  .m-val.pos{color:var(--good)}
+  .m-val.neg{color:var(--critical)}
+
+  .tooltip{position:absolute;pointer-events:none;background:var(--surface-1);border:1px solid var(--border);
+  border-radius:6px;padding:6px 9px;font-size:11.5px;box-shadow:0 4px 14px rgba(0,0,0,.16);opacity:0;
+  transform:translate(-50%,-100%);white-space:nowrap;z-index:5}
+  .tt-date{color:var(--text-muted);font-size:10.5px;margin-bottom:2px}
+  .tt-val{color:var(--text-primary);font-weight:700;font-variant-numeric:tabular-nums}
+</style>
+
+<div class="viz-root">
+  <div class="page-head">
+    <h1>Top 10 SIR/IR — 1-year price trend &amp; momentum</h1>
+    <p>NM Holofoil, JustTCG daily close.</p>
+  </div>
+
+  <div class="callout" id="windowNote">
+    <span class="ic">ⓘ</span>
+    <span class="bd"></span>
+  </div>
+
+  <div class="stat-row" id="statsRow"></div>
+
+  <div class="legend-box">
+    <div class="legend-title">Momentum legend</div>
+    <div class="legend-grid">
+      <div class="legend-def"><span class="urgency-badge breakout">🔥 Breakout (7d)</span> rising fast (7d ≥ +1.5%) and speeding up</div>
+      <div class="legend-def"><span class="urgency-badge rising">↑ Rising (7d)</span> rising but not yet accelerating</div>
+      <div class="legend-def"><span class="urgency-badge flat">→ Flat (7d)</span> under ±1.5% over 7 days</div>
+      <div class="legend-def"><span class="urgency-badge declining">↓ Declining (7d)</span> falling ≥1.5% over 7 days</div>
+    </div>
+  </div>
+
+  <div class="grid" id="grid"></div>
+</div>
+
+<div class="tooltip" id="tooltip">
+  <div class="tt-date" id="ttDate"></div>
+  <div class="tt-val" id="ttVal"></div>
+</div>
+
+<script>
+const DATA = __DATA_JSON__;
+
+const fmtUSD = v => v.toLocaleString('en-US',{style:'currency',currency:'USD',maximumFractionDigits: v>=100?0:2});
+const fmtDate = s => new Date(s+'T00:00:00').toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'});
+const fmtAxisMonth = s => new Date(s+'T00:00:00').toLocaleDateString('en-US',{month:'short'});
+const fmtPct = v => (v==null?'n/a':(v>0?'+':'')+v.toFixed(1)+'%');
+const fmtAccel = v => (v==null?'n/a':(v>0?'+':'')+v.toFixed(2));
+const URGENCY_LABEL = {breakout:'🔥 Breakout (7d)',rising:'↑ Rising (7d)',flat:'→ Flat (7d)',declining:'↓ Declining (7d)'};
+function coverageClass(p){return p>=90?'good':p>=50?'warning':'critical';}
+
+const overallFirst = DATA.reduce((a,c)=>c.window_first_date<a?c.window_first_date:a, DATA[0].window_first_date);
+const overallLast = DATA.reduce((a,c)=>c.window_last_date>a?c.window_last_date:a, DATA[0].window_last_date);
+document.querySelector('#windowNote .bd').innerHTML =
+  `<strong>Full daily history, ${fmtDate(overallFirst)} to ${fmtDate(overallLast)}.</strong> Velocity = 7-day price return; acceleration = change in that return over the last 4 weeks (positive = the rise is speeding up).`;
+
+const breakoutCount = DATA.filter(d=>d.urgency==='breakout').length;
+document.getElementById('statsRow').innerHTML = `
+  <div class="stat-tile"><div class="stat-label">Cards shown</div><div class="stat-value">${DATA.length}</div></div>
+  <div class="stat-tile"><div class="stat-label">Combined value</div><div class="stat-value">${fmtUSD(DATA.reduce((a,d)=>a+d.current_price,0))}</div></div>
+  <div class="stat-tile"><div class="stat-label">🔥 Breakout right now</div><div class="stat-value good">${breakoutCount}</div></div>`;
+
+const W=420,H=148,PAD={top:10,right:12,bottom:20,left:46};
+const plotW=W-PAD.left-PAD.right, plotH=H-PAD.top-PAD.bottom;
+
+function niceTicks(min,max,count){
+  const range=max-min||1, rawStep=range/count;
+  const mag=Math.pow(10,Math.floor(Math.log10(rawStep))), norm=rawStep/mag;
+  let step = norm<1.5?1*mag:norm<3?2*mag:norm<7?5*mag:10*mag;
+  const lo=Math.floor(min/step)*step, hi=Math.ceil(max/step)*step;
+  const t=[]; for(let v=lo;v<=hi+1e-9;v+=step) t.push(Math.round(v*100)/100);
+  return t;
+}
+
+const tooltip=document.getElementById('tooltip'), ttDate=document.getElementById('ttDate'), ttVal=document.getElementById('ttVal');
+
+function buildCard(card){
+  const series=card.series.filter(d=>d.price!=null);
+  const prices=series.map(d=>d.price);
+  const ticks=niceTicks(Math.min(...prices),Math.max(...prices),4);
+  const yMin=ticks[0], yMax=ticks[ticks.length-1], n=series.length;
+  const t0=new Date(card.window_first_date+'T00:00:00').getTime();
+  const t1=new Date(card.window_last_date+'T00:00:00').getTime();
+  const x = i => n<2 ? PAD.left+plotW/2 : PAD.left+(i/(n-1))*plotW;
+  function xForDate(ds){ return PAD.left + ((new Date(ds+'T00:00:00').getTime()-t0)/(t1-t0||1))*plotW; }
+  const y = v => PAD.top+plotH-((v-yMin)/(yMax-yMin||1))*plotH;
+
+  const linePts=series.map((d,i)=>`${x(i)},${y(d.price)}`).join(' L ');
+  const linePath=`M ${linePts}`;
+  const areaPath=`M ${x(0)},${y(series[0].price)} L ${linePts} L ${x(n-1)},${PAD.top+plotH} L ${x(0)},${PAD.top+plotH} Z`;
+
+  const monthTickIdx=[]; let lastMonth=null;
+  series.forEach((d,i)=>{const m=d.date.slice(0,7); if(m!==lastMonth){monthTickIdx.push(i); lastMonth=m;}});
+  const shownMonthTicks=monthTickIdx.filter((_,k)=>k%2===0);
+
+  const wrap=document.createElement('div');
+  wrap.className='card';
+  const velClass=card.velocity_7d_pct>0?'pos':card.velocity_7d_pct<0?'neg':'';
+  const accelClass=card.accel_momentum>0?'pos':card.accel_momentum<0?'neg':'';
+
+  wrap.innerHTML=`
+    <div class="card-head">
+      <div class="card-head-left">
+        <div class="rank-badge">${card.rank}</div>
+        <div class="card-title-wrap">
+          <a class="card-title" target="_blank" rel="noopener noreferrer"></a>
+          <div class="card-sub"></div>
+        </div>
+      </div>
+      <div class="card-metrics"><div class="price-now"></div></div>
+    </div>
+    <div class="badge-row">
+      <span class="coverage-badge ${coverageClass(card.coverage_pct)}">${card.actual_days}/${card.window_days}d</span>
+      <span class="urgency-badge ${card.urgency}">${URGENCY_LABEL[card.urgency]}</span>
+    </div>
+    <svg class="chart" viewBox="0 0 ${W} ${H}" preserveAspectRatio="none">
+      <g class="grid-g"></g>
+      <g class="band-g"></g>
+      <path class="area-path" d="${areaPath}"></path>
+      <path class="line-path" d="${linePath}"></path>
+      <g class="axis-g"></g>
+      <circle class="end-dot-ring" r="6" cx="${x(n-1)}" cy="${y(series[n-1].price)}"></circle>
+      <circle class="end-dot" r="4" cx="${x(n-1)}" cy="${y(series[n-1].price)}"></circle>
+      <line class="crosshair" x1="0" x2="0" y1="${PAD.top}" y2="${PAD.top+plotH}"></line>
+      <circle class="hover-dot" r="4.5"></circle>
+      <rect class="hit-layer" x="${PAD.left}" y="0" width="${plotW}" height="${H}"></rect>
+    </svg>
+    <div class="momentum-row">
+      <div class="m-item">7d velocity <span class="m-val ${velClass}">${fmtPct(card.velocity_7d_pct)}</span></div>
+      <div class="m-item">4wk acceleration <span class="m-val ${accelClass}">${fmtAccel(card.accel_momentum)}</span></div>
+    </div>`;
+
+  const titleLink=wrap.querySelector('.card-title');
+  titleLink.textContent=card.card_name;
+  titleLink.href=`https://www.tcgplayer.com/product/${card.tcgplayer_id}`;
+  titleLink.title='View on TCGplayer';
+  wrap.querySelector('.card-sub').textContent=`${card.set_name} · ${card.rarity}`;
+  wrap.querySelector('.price-now').textContent=fmtUSD(card.current_price);
+
+  const gridG=wrap.querySelector('.grid-g'), bandG=wrap.querySelector('.band-g'), axisG=wrap.querySelector('.axis-g');
+
+  const last7Start=new Date(t1-7*86400000);
+  const bandX=Math.max(PAD.left, xForDate(last7Start.toISOString().slice(0,10)));
+  const bandW=(PAD.left+plotW)-bandX;
+  if(bandW>0){
+    const r=document.createElementNS('http://www.w3.org/2000/svg','rect');
+    r.setAttribute('class','momentum-band'); r.setAttribute('x',bandX); r.setAttribute('y',PAD.top);
+    r.setAttribute('width',bandW); r.setAttribute('height',plotH); bandG.appendChild(r);
+    const l=document.createElementNS('http://www.w3.org/2000/svg','text');
+    l.setAttribute('class','momentum-band-label'); l.setAttribute('x',bandX+bandW/2); l.setAttribute('y',PAD.top+8);
+    l.setAttribute('text-anchor','middle'); l.textContent='7d'; bandG.appendChild(l);
+  }
+
+  ticks.forEach(t=>{
+    const yy=y(t);
+    const gl=document.createElementNS('http://www.w3.org/2000/svg','line');
+    gl.setAttribute('class',t===yMin?'baseline':'gridline');
+    gl.setAttribute('x1',PAD.left); gl.setAttribute('x2',W-PAD.right);
+    gl.setAttribute('y1',yy); gl.setAttribute('y2',yy); gridG.appendChild(gl);
+    const lbl=document.createElementNS('http://www.w3.org/2000/svg','text');
+    lbl.setAttribute('class','axis-label'); lbl.setAttribute('x',PAD.left-6); lbl.setAttribute('y',yy+3);
+    lbl.setAttribute('text-anchor','end');
+    lbl.textContent = t>=1000 ? `$${Math.round(t/1000*10)/10}k` : `$${Math.round(t)}`;
+    axisG.appendChild(lbl);
+  });
+  shownMonthTicks.forEach(i=>{
+    const lbl=document.createElementNS('http://www.w3.org/2000/svg','text');
+    lbl.setAttribute('class','axis-label'); lbl.setAttribute('x',x(i)); lbl.setAttribute('y',H-4);
+    lbl.setAttribute('text-anchor','middle'); lbl.textContent=fmtAxisMonth(series[i].date);
+    axisG.appendChild(lbl);
+  });
+
+  const svg=wrap.querySelector('svg.chart');
+  const crosshair=wrap.querySelector('.crosshair'), hoverDot=wrap.querySelector('.hover-dot'), hitLayer=wrap.querySelector('.hit-layer');
+
+  function nearestIndex(mouseX){
+    const t=(mouseX-PAD.left)/plotW;
+    return Math.max(0,Math.min(n-1,Math.round(t*(n-1))));
+  }
+
+  hitLayer.addEventListener('pointermove',evt=>{
+    const rect=svg.getBoundingClientRect();
+    const scaleX=W/rect.width;
+    const mouseX=(evt.clientX-rect.left)*scaleX;
+    const idx=nearestIndex(mouseX);
+    const d=series[idx];
+    const px=x(idx), py=y(d.price);
+    crosshair.setAttribute('x1',px); crosshair.setAttribute('x2',px); crosshair.style.opacity=1;
+    hoverDot.setAttribute('cx',px); hoverDot.setAttribute('cy',py); hoverDot.style.opacity=1;
+    ttDate.textContent=fmtDate(d.date); ttVal.textContent=fmtUSD(d.price);
+    const svgRect=svg.getBoundingClientRect();
+    tooltip.style.left=(svgRect.left+(px/W)*svgRect.width+window.scrollX)+'px';
+    tooltip.style.top=(svgRect.top+(py/H)*svgRect.height+window.scrollY-10)+'px';
+    tooltip.style.opacity=1;
+  });
+  hitLayer.addEventListener('pointerleave',()=>{
+    crosshair.style.opacity=0; hoverDot.style.opacity=0; tooltip.style.opacity=0;
+  });
+
+  return wrap;
+}
+
+const grid=document.getElementById('grid');
+DATA.forEach(card=>grid.appendChild(buildCard(card)));
+</script>
