@@ -183,6 +183,12 @@ run_job "11. Pull-rate board (no API)"           "$BASE/pokemon tcg analytics"  
 # .gitignore); a failed push is logged but doesn't fail the day.
 echo ""
 echo "--- 21. GitHub sync ---"
+# One-line status pushed with the code (ops/last_run.txt) so the claude.ai Scheduled-tab
+# monitor can tell whether today's refresh finished without seeing this Mac.
+if [ "$QUOTA_SPENT" -eq 1 ]; then STATUS="waiting for JustTCG quota reset"
+elif [ ${#FAILED[@]} -eq 0 ]; then STATUS="all jobs OK"
+else STATUS="failed: ${FAILED[*]}"; fi
+printf 'date=%s\ntime=%s\nstatus=%s\n' "$DATE" "$(date +%H:%M:%S%z)" "$STATUS" > "$LOG_DIR/last_run.txt"
 /bin/bash "$HOME/Library/Scripts/pokemon_github_sync.sh" || echo "[WARN] GitHub sync failed — retried next run"
 
 echo ""

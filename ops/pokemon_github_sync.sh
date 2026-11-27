@@ -22,6 +22,7 @@ done
 mkdir -p ops
 cp "$HOME/Library/Scripts/pokemon_daily_refresh.sh" "$HOME/Library/Scripts/pokemon_github_sync.sh" ops/
 cp "$HOME/Library/LaunchAgents/com.bobatious.pokemon-tcg-daily.plist" ops/
+[ -f "$SRC/logs/last_run.txt" ] && cp "$SRC/logs/last_run.txt" ops/
 # Safety net: refuse to push anything that looks like a JustTCG key.
 if git add -A && git diff --cached -z --name-only | xargs -0 grep -lIE 'tcg_[0-9a-f]{20,}' 2>/dev/null; then
   echo "Refusing to push: a file above contains what looks like an API key."; git reset -q; exit 1
