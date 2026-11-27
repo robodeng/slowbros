@@ -1,0 +1,439 @@
+{
+ "eras": [
+  {
+   "key": "ORIG",
+   "name": "Original series",
+   "order": 1,
+   "source": "vintage",
+   "exclude_rarities": [
+    "Common",
+    "Uncommon",
+    "Code Card",
+    "Energy"
+   ],
+   "sets": [
+    "base-set-pokemon",
+    "base-set-shadowless-pokemon",
+    "jungle-pokemon",
+    "fossil-pokemon",
+    "base-set-2-pokemon",
+    "team-rocket-pokemon",
+    "gym-heroes-pokemon",
+    "gym-challenge-pokemon",
+    "wotc-promo-pokemon"
+   ],
+   "rarities": [
+    "Holo Rare",
+    "None",
+    "Promo",
+    "Rare",
+    "Secret Rare",
+    "Ultra Rare"
+   ],
+   "rarities_excluded_seen": [
+    "Common",
+    "Uncommon"
+   ],
+   "refresh_days": 3
+  },
+  {
+   "key": "NEO",
+   "name": "Neo series",
+   "order": 2,
+   "source": "vintage",
+   "exclude_rarities": [
+    "Common",
+    "Uncommon",
+    "Code Card",
+    "Energy"
+   ],
+   "sets": [
+    "neo-genesis-pokemon",
+    "neo-discovery-pokemon",
+    "neo-revelation-pokemon",
+    "neo-destiny-pokemon",
+    "southern-islands-pokemon"
+   ],
+   "rarities": [
+    "Holo Rare",
+    "None",
+    "Rare",
+    "Secret Rare"
+   ],
+   "rarities_excluded_seen": [
+    "Common",
+    "Uncommon"
+   ],
+   "refresh_days": 3
+  },
+  {
+   "key": "PLAT",
+   "name": "Platinum series",
+   "order": 3,
+   "source": "vintage",
+   "exclude_rarities": [
+    "Common",
+    "Uncommon",
+    "Code Card",
+    "Energy",
+    "Rare"
+   ],
+   "sets": [
+    "platinum-pokemon",
+    "rising-rivals-pokemon",
+    "supreme-victors-pokemon",
+    "arceus-pokemon"
+   ],
+   "rarities": [
+    "Holo Rare",
+    "None",
+    "Secret Rare",
+    "Shiny Holo Rare",
+    "Ultra Rare"
+   ],
+   "rarities_excluded_seen": [
+    "Common",
+    "Rare",
+    "Uncommon"
+   ],
+   "refresh_days": 3
+  },
+  {
+   "key": "HGSS",
+   "name": "HeartGold & SoulSilver series",
+   "order": 4,
+   "source": "vintage",
+   "exclude_rarities": [
+    "Common",
+    "Uncommon",
+    "Code Card",
+    "Energy",
+    "Rare"
+   ],
+   "sets": [
+    "heartgold-soulsilver-pokemon",
+    "unleashed-pokemon",
+    "undaunted-pokemon",
+    "triumphant-pokemon",
+    "call-of-legends-pokemon",
+    "hgss-promos-pokemon"
+   ],
+   "rarities": [
+    "Holo Rare",
+    "None",
+    "Promo",
+    "Shiny Holo Rare",
+    "Ultra Rare"
+   ],
+   "rarities_excluded_seen": [
+    "Common",
+    "Rare",
+    "Uncommon"
+   ],
+   "refresh_days": 3
+  },
+  {
+   "key": "XY",
+   "name": "XY series",
+   "order": 5,
+   "source": "vintage",
+   "exclude_rarities": [
+    "Common",
+    "Uncommon",
+    "Code Card",
+    "Energy",
+    "Rare"
+   ],
+   "sets": [
+    "kalos-starter-set-pokemon",
+    "xy-base-set-pokemon",
+    "xy-flashfire-pokemon",
+    "xy-furious-fists-pokemon",
+    "xy-phantom-forces-pokemon",
+    "xy-primal-clash-pokemon",
+    "double-crisis-pokemon",
+    "xy-roaring-skies-pokemon",
+    "xy-ancient-origins-pokemon",
+    "xy-breakthrough-pokemon",
+    "xy-breakpoint-pokemon",
+    "generations-pokemon",
+    "generations-radiant-collection-pokemon",
+    "xy-fates-collide-pokemon",
+    "xy-steam-siege-pokemon",
+    "xy-evolutions-pokemon",
+    "xy-promos-pokemon"
+   ],
+   "rarities": [
+    "Holo Rare",
+    "None",
+    "Promo",
+    "Rare BREAK",
+    "Secret Rare",
+    "Ultra Rare"
+   ],
+   "rarities_excluded_seen": [
+    "Code Card",
+    "Common",
+    "Rare",
+    "Uncommon"
+   ],
+   "refresh_days": 3
+  },
+  {
+   "key": "SM",
+   "name": "Sun & Moon series",
+   "order": 6,
+   "source": "vintage",
+   "exclude_rarities": [
+    "Common",
+    "Uncommon",
+    "Code Card",
+    "Energy",
+    "Rare"
+   ],
+   "sets": [
+    "sm-base-set-pokemon",
+    "sm-guardians-rising-pokemon",
+    "sm-burning-shadows-pokemon",
+    "shining-legends-pokemon",
+    "sm-crimson-invasion-pokemon",
+    "sm-ultra-prism-pokemon",
+    "sm-forbidden-light-pokemon",
+    "sm-celestial-storm-pokemon",
+    "dragon-majesty-pokemon",
+    "sm-lost-thunder-pokemon",
+    "sm-team-up-pokemon",
+    "detective-pikachu-pokemon",
+    "sm-unbroken-bonds-pokemon",
+    "sm-unified-minds-pokemon",
+    "hidden-fates-pokemon",
+    "hidden-fates-shiny-vault-pokemon",
+    "sm-cosmic-eclipse-pokemon",
+    "sm-promos-pokemon"
+   ],
+   "rarities": [
+    "Holo Rare",
+    "None",
+    "Prism Rare",
+    "Promo",
+    "Rainbow Rare",
+    "Secret Rare",
+    "Shiny Holo Rare",
+    "Ultra Rare"
+   ],
+   "rarities_excluded_seen": [
+    "Code Card",
+    "Common",
+    "Rare",
+    "Uncommon"
+   ],
+   "refresh_days": 1
+  },
+  {
+   "key": "MISC",
+   "name": "Promos & specials",
+   "order": 7,
+   "source": "vintage",
+   "exclude_rarities": [
+    "Common",
+    "Uncommon",
+    "Code Card",
+    "Energy"
+   ],
+   "sets": [
+    "legendary-collection-pokemon",
+    "best-of-promos-pokemon",
+    "e-reader-sample-cards-pokemon",
+    "nintendo-promos-pokemon",
+    "kids-wb-promos-pokemon",
+    "diamond-and-pearl-promos-pokemon",
+    "countdown-calendar-promos-pokemon",
+    "rumble-pokemon",
+    "black-and-white-promos-pokemon",
+    "dragon-vault-pokemon",
+    "pikachu-world-collection-promos-pokemon",
+    "professor-program-promos-pokemon",
+    "burger-king-promos-pokemon",
+    "pop-series-1-pokemon",
+    "pop-series-2-pokemon",
+    "pop-series-3-pokemon",
+    "pop-series-4-pokemon",
+    "pop-series-5-pokemon",
+    "pop-series-6-pokemon",
+    "pop-series-7-pokemon",
+    "pop-series-8-pokemon",
+    "pop-series-9-pokemon",
+    "mcdonald-s-promos-2011-pokemon",
+    "mcdonald-s-promos-2012-pokemon",
+    "mcdonald-s-promos-2014-pokemon",
+    "mcdonald-s-promos-2015-pokemon",
+    "mcdonald-s-promos-2016-pokemon",
+    "mcdonald-s-promos-2017-pokemon",
+    "mcdonald-s-promos-2018-pokemon",
+    "mcdonald-s-promos-2019-pokemon",
+    "mcdonald-s-25th-anniversary-promos-pokemon"
+   ],
+   "rarities": [
+    "Holo Rare",
+    "None",
+    "Promo",
+    "Rare",
+    "Ultra Rare"
+   ],
+   "rarities_excluded_seen": [
+    "Common",
+    "Uncommon"
+   ],
+   "refresh_days": 3
+  },
+  {
+   "key": "SWSH",
+   "name": "Sword & Shield",
+   "order": 8,
+   "source": "existing",
+   "sets": [],
+   "rarities": [],
+   "refresh_days": 1
+  },
+  {
+   "key": "SV",
+   "name": "Scarlet & Violet",
+   "order": 9,
+   "source": "existing",
+   "sets": [],
+   "rarities": [],
+   "refresh_days": 1
+  },
+  {
+   "key": "ME",
+   "name": "Mega Evolution",
+   "order": 10,
+   "source": "existing",
+   "sets": [],
+   "rarities": [],
+   "refresh_days": 1
+  }
+ ],
+ "set_to_era": {
+  "base-set-pokemon": "ORIG",
+  "base-set-shadowless-pokemon": "ORIG",
+  "jungle-pokemon": "ORIG",
+  "fossil-pokemon": "ORIG",
+  "base-set-2-pokemon": "ORIG",
+  "team-rocket-pokemon": "ORIG",
+  "gym-heroes-pokemon": "ORIG",
+  "gym-challenge-pokemon": "ORIG",
+  "wotc-promo-pokemon": "ORIG",
+  "neo-genesis-pokemon": "NEO",
+  "neo-discovery-pokemon": "NEO",
+  "neo-revelation-pokemon": "NEO",
+  "neo-destiny-pokemon": "NEO",
+  "platinum-pokemon": "PLAT",
+  "rising-rivals-pokemon": "PLAT",
+  "supreme-victors-pokemon": "PLAT",
+  "arceus-pokemon": "PLAT",
+  "heartgold-soulsilver-pokemon": "HGSS",
+  "unleashed-pokemon": "HGSS",
+  "undaunted-pokemon": "HGSS",
+  "triumphant-pokemon": "HGSS",
+  "call-of-legends-pokemon": "HGSS",
+  "hgss-promos-pokemon": "HGSS",
+  "kalos-starter-set-pokemon": "XY",
+  "xy-base-set-pokemon": "XY",
+  "xy-flashfire-pokemon": "XY",
+  "xy-furious-fists-pokemon": "XY",
+  "xy-phantom-forces-pokemon": "XY",
+  "xy-primal-clash-pokemon": "XY",
+  "double-crisis-pokemon": "XY",
+  "xy-roaring-skies-pokemon": "XY",
+  "xy-ancient-origins-pokemon": "XY",
+  "xy-breakthrough-pokemon": "XY",
+  "xy-breakpoint-pokemon": "XY",
+  "generations-pokemon": "XY",
+  "generations-radiant-collection-pokemon": "XY",
+  "xy-fates-collide-pokemon": "XY",
+  "xy-steam-siege-pokemon": "XY",
+  "xy-evolutions-pokemon": "XY",
+  "xy-promos-pokemon": "XY",
+  "sm-base-set-pokemon": "SM",
+  "sm-guardians-rising-pokemon": "SM",
+  "sm-burning-shadows-pokemon": "SM",
+  "shining-legends-pokemon": "SM",
+  "sm-crimson-invasion-pokemon": "SM",
+  "sm-ultra-prism-pokemon": "SM",
+  "sm-forbidden-light-pokemon": "SM",
+  "sm-celestial-storm-pokemon": "SM",
+  "dragon-majesty-pokemon": "SM",
+  "sm-lost-thunder-pokemon": "SM",
+  "sm-team-up-pokemon": "SM",
+  "detective-pikachu-pokemon": "SM",
+  "sm-unbroken-bonds-pokemon": "SM",
+  "sm-unified-minds-pokemon": "SM",
+  "hidden-fates-pokemon": "SM",
+  "hidden-fates-shiny-vault-pokemon": "SM",
+  "sm-cosmic-eclipse-pokemon": "SM",
+  "sm-promos-pokemon": "SM",
+  "southern-islands-pokemon": "NEO",
+  "legendary-collection-pokemon": "MISC",
+  "best-of-promos-pokemon": "MISC",
+  "e-reader-sample-cards-pokemon": "MISC",
+  "nintendo-promos-pokemon": "MISC",
+  "kids-wb-promos-pokemon": "MISC",
+  "diamond-and-pearl-promos-pokemon": "MISC",
+  "countdown-calendar-promos-pokemon": "MISC",
+  "rumble-pokemon": "MISC",
+  "black-and-white-promos-pokemon": "MISC",
+  "dragon-vault-pokemon": "MISC",
+  "pikachu-world-collection-promos-pokemon": "MISC",
+  "professor-program-promos-pokemon": "MISC",
+  "burger-king-promos-pokemon": "MISC",
+  "pop-series-1-pokemon": "MISC",
+  "pop-series-2-pokemon": "MISC",
+  "pop-series-3-pokemon": "MISC",
+  "pop-series-4-pokemon": "MISC",
+  "pop-series-5-pokemon": "MISC",
+  "pop-series-6-pokemon": "MISC",
+  "pop-series-7-pokemon": "MISC",
+  "pop-series-8-pokemon": "MISC",
+  "pop-series-9-pokemon": "MISC",
+  "mcdonald-s-promos-2011-pokemon": "MISC",
+  "mcdonald-s-promos-2012-pokemon": "MISC",
+  "mcdonald-s-promos-2014-pokemon": "MISC",
+  "mcdonald-s-promos-2015-pokemon": "MISC",
+  "mcdonald-s-promos-2016-pokemon": "MISC",
+  "mcdonald-s-promos-2017-pokemon": "MISC",
+  "mcdonald-s-promos-2018-pokemon": "MISC",
+  "mcdonald-s-promos-2019-pokemon": "MISC",
+  "mcdonald-s-25th-anniversary-promos-pokemon": "MISC"
+ },
+ "not_tracked": {
+  "series_not_requested": [
+   "e-Card (Expedition, Aquapolis, Skyridge)",
+   "EX series (Ruby & Sapphire .. Power Keepers, EX trainer kits)",
+   "Diamond & Pearl (DP .. Stormfront, DP trainer kit)",
+   "Black & White (BW .. Legendary Treasures incl. Radiant Collection, BW trainer kit)"
+  ],
+  "excluded_specials": {
+   "world-championship-decks-pokemon": "gold-bordered, not tournament-legal deck reprints (1,972 cards)",
+   "jumbo-cards-pokemon": "oversize cards",
+   "deck-exclusives-pokemon": "theme-deck reprints (508)",
+   "league-championship-cards-pokemon": "league/championship reprint stamps (616)",
+   "miscellaneous-cards-products-pokemon": "catch-all product bucket (876)",
+   "xy/sm/hgss/bw trainer kits": "half-deck products, no chase rarities",
+   "ash-vs-team-rocket-deck-kit-jp-exclusive-pokemon": "Japanese-exclusive",
+   "alternate-art-promos/blister-exclusives/first-partner-pack": "undated modern-era products",
+   "mcdonald-s-promos-2022+": "belong to SWSH/SV eras (existing tabs track only main sets)"
+  }
+ },
+ "notes": [
+  "Bulbapedia blocked automated fetch (403); grouping follows Bulbapedia's standard series list.",
+  "WoTC Black Star promos -> ORIG (Bulbapedia's Wizards promos began with the Original Series).",
+  "Call of Legends is its own 'series' on Bulbapedia; grouped into HGSS (same era, HGSS-styled set) as requested.",
+  "HGSS/XY/SM Black Star promos -> their own era. Nintendo (EX-era), DP and BW Black Star promos -> MISC because EX/DP/BW are not tracked.",
+  "Kalos Starter Set, Double Crisis, Generations (+Radiant Collection) -> XY; Shining Legends, Dragon Majesty, Detective Pikachu, Hidden Fates (+Shiny Vault) -> SM (Bulbapedia lists them as special sets of those series).",
+  "Southern Islands, Legendary Collection, Best of Game promos, e-Reader sample, POP 1-9, McDonald's 2011-2019 + 25th Anniversary (2021), Rumble, Kids WB, Countdown Calendar, Pikachu World Collection, Professor Program, Burger King, Dragon Vault -> MISC.",
+  "Rarity rule: ORIG/NEO/MISC keep every rarity except Common/Uncommon/Code Card/Energy (all rares holo + non-holo, Shining, promos). PLAT/HGSS/XY/SM also drop plain 'Rare' (holo and above + promos). 'rarities' lists the exact JustTCG strings actually kept.",
+  "Printings: each NM printing is its own line item (1st Edition / Unlimited / Shadowless / Holofoil); Reverse Holofoil tracked only when it is the card's only printing.",
+  "2026-11-26 validation: Southern Islands moved MISC -> NEO (Bulbapedia lists it within the Neo series, released between Neo Discovery and Neo Revelation)."
+ ]
+}

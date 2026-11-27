@@ -1,0 +1,600 @@
+frozen_date,frozen_rank,card_id,card_name,set_name,rarity,price_at_freeze
+2026-11-26,1,pokemon-swsh07-evolving-skies-umbreon-vmax-alternate-art-secret-secret-rare,Umbreon VMAX (Alternate Art Secret),SWSH07: Evolving Skies,Secret Rare,2077.68
+2026-11-26,2,pokemon-swsh07-evolving-skies-rayquaza-vmax-alternate-art-secret-secret-rare,Rayquaza VMAX (Alternate Art Secret),SWSH07: Evolving Skies,Secret Rare,1121.46
+2026-11-26,3,pokemon-swsh08-fusion-strike-gengar-vmax-alternate-art-secret-secret-rare,Gengar VMAX (Alternate Art Secret),SWSH08: Fusion Strike,Secret Rare,988.41
+2026-11-26,4,pokemon-swsh11-lost-origin-giratina-v-alternate-full-art-ultra-rare,Giratina V (Alternate Full Art),SWSH11: Lost Origin,Ultra Rare,757.0
+2026-11-26,5,pokemon-swsh07-evolving-skies-rayquaza-v-alternate-full-art-ultra-rare,Rayquaza V (Alternate Full Art),SWSH07: Evolving Skies,Ultra Rare,461.24
+2026-11-26,6,pokemon-swsh07-evolving-skies-dragonite-v-alternate-full-art-ultra-rare,Dragonite V (Alternate Full Art),SWSH07: Evolving Skies,Ultra Rare,455.35
+2026-11-26,7,pokemon-swsh12-silver-tempest-lugia-v-alternate-full-art-ultra-rare,Lugia V (Alternate Full Art),SWSH12: Silver Tempest,Ultra Rare,423.22
+2026-11-26,8,pokemon-swsh07-evolving-skies-umbreon-v-alternate-full-art-ultra-rare,Umbreon V (Alternate Full Art),SWSH07: Evolving Skies,Ultra Rare,369.08
+2026-11-26,9,pokemon-swsh06-chilling-reign-blaziken-vmax-alternate-art-secret-secret-rare,Blaziken VMAX (Alternate Art Secret),SWSH06: Chilling Reign,Secret Rare,364.07
+2026-11-26,10,pokemon-swsh07-evolving-skies-leafeon-vmax-alternate-art-secret-secret-rare,Leafeon VMAX (Alternate Art Secret),SWSH07: Evolving Skies,Secret Rare,359.88
+2026-11-26,11,pokemon-swsh07-evolving-skies-sylveon-vmax-alternate-art-secret-secret-rare,Sylveon VMAX (Alternate Art Secret),SWSH07: Evolving Skies,Secret Rare,338.06
+2026-11-26,12,pokemon-swsh08-fusion-strike-espeon-vmax-alternate-art-secret-secret-rare,Espeon VMAX (Alternate Art Secret),SWSH08: Fusion Strike,Secret Rare,331.81
+2026-11-26,13,pokemon-swsh07-evolving-skies-glaceon-vmax-alternate-art-secret-secret-rare,Glaceon VMAX (Alternate Art Secret),SWSH07: Evolving Skies,Secret Rare,285.93
+2026-11-26,14,pokemon-swsh09-brilliant-stars-charizard-v-alternate-full-art-ultra-rare,Charizard V (Alternate Full Art),SWSH09: Brilliant Stars,Ultra Rare,236.3
+2026-11-26,15,pokemon-swsh06-chilling-reign-galarian-moltres-v-alternate-full-art-ultra-rare,Galarian Moltres V (Alternate Full Art),SWSH06: Chilling Reign,Ultra Rare,234.71
+2026-11-26,16,pokemon-swsh05-battle-styles-tyranitar-v-alternate-full-art-ultra-rare,Tyranitar V (Alternate Full Art),SWSH05: Battle Styles,Ultra Rare,218.97
+2026-11-26,17,pokemon-champion-s-path-charizard-v-secret-secret-rare,Charizard V (Secret),Champion's Path,Secret Rare,218.52
+2026-11-26,18,pokemon-swsh08-fusion-strike-mew-vmax-alternate-art-secret-secret-rare,Mew VMAX (Alternate Art Secret),SWSH08: Fusion Strike,Secret Rare,216.59
+2026-11-26,19,pokemon-swsh07-evolving-skies-espeon-v-alternate-full-art-ultra-rare,Espeon V (Alternate Full Art),SWSH07: Evolving Skies,Ultra Rare,195.87
+2026-11-26,20,pokemon-swsh11-lost-origin-aerodactyl-v-alternate-full-art-ultra-rare,Aerodactyl V (Alternate Full Art),SWSH11: Lost Origin,Ultra Rare,195.51
+2026-11-26,21,pokemon-swsh10-astral-radiance-machamp-v-alternate-full-art-ultra-rare,Machamp V (Alternate Full Art),SWSH10: Astral Radiance,Ultra Rare,181.44
+2026-11-26,22,pokemon-champion-s-path-charizard-vmax-secret-secret-rare,Charizard VMAX (Secret),Champion's Path,Secret Rare,166.77
+2026-11-26,23,pokemon-swsh07-evolving-skies-sylveon-v-alternate-full-art-ultra-rare,Sylveon V (Alternate Full Art),SWSH07: Evolving Skies,Ultra Rare,164.31
+2026-11-26,24,pokemon-swsh04-vivid-voltage-pikachu-vmax-secret-secret-rare,Pikachu VMAX (Secret),SWSH04: Vivid Voltage,Secret Rare,160.81
+2026-11-26,25,pokemon-swsh07-evolving-skies-glaceon-v-alternate-full-art-ultra-rare,Glaceon V (Alternate Full Art),SWSH07: Evolving Skies,Ultra Rare,141.3
+2026-11-26,26,pokemon-swsh06-chilling-reign-snorlax-secret-secret-rare,Snorlax (Secret),SWSH06: Chilling Reign,Secret Rare,140.49
+2026-11-26,27,pokemon-swsh07-evolving-skies-leafeon-v-alternate-full-art-ultra-rare,Leafeon V (Alternate Full Art),SWSH07: Evolving Skies,Ultra Rare,131.91
+2026-11-26,28,pokemon-swsh06-chilling-reign-galarian-slowking-v-alternate-full-art-ultra-rare,Galarian Slowking V (Alternate Full Art),SWSH06: Chilling Reign,Ultra Rare,107.81
+2026-11-26,29,pokemon-swsh01-sword-shield-base-set-snorlax-vmax-secret-secret-rare,Snorlax VMAX (Secret),SWSH01: Sword & Shield Base Set,Secret Rare,105.84
+2026-11-26,30,pokemon-swsh08-fusion-strike-mew-v-alternate-full-art-ultra-rare,Mew V (Alternate Full Art),SWSH08: Fusion Strike,Ultra Rare,95.99
+2026-11-26,31,pokemon-swsh07-evolving-skies-rayquaza-vmax-secret-secret-rare,Rayquaza VMAX (Secret),SWSH07: Evolving Skies,Secret Rare,95.41
+2026-11-26,32,pokemon-swsh06-chilling-reign-zeraora-v-alternate-full-art-ultra-rare,Zeraora V (Alternate Full Art),SWSH06: Chilling Reign,Ultra Rare,91.02
+2026-11-26,33,pokemon-swsh08-fusion-strike-mew-vmax-secret-secret-rare,Mew VMAX (Secret),SWSH08: Fusion Strike,Secret Rare,89.72
+2026-11-26,34,pokemon-swsh10-astral-radiance-origin-forme-palkia-v-alternate-full-art-ultra-rare,Origin Forme Palkia V (Alternate Full Art),SWSH10: Astral Radiance,Ultra Rare,88.01
+2026-11-26,35,pokemon-swsh06-chilling-reign-galarian-rapidash-v-alternate-full-art-ultra-rare,Galarian Rapidash V (Alternate Full Art),SWSH06: Chilling Reign,Ultra Rare,87.38
+2026-11-26,36,pokemon-swsh07-evolving-skies-umbreon-vmax-secret-secret-rare,Umbreon VMAX (Secret),SWSH07: Evolving Skies,Secret Rare,77.68
+2026-11-26,37,pokemon-swsh07-evolving-skies-noivern-v-alternate-full-art-ultra-rare,Noivern V (Alternate Full Art),SWSH07: Evolving Skies,Ultra Rare,75.03
+2026-11-26,38,pokemon-swsh08-fusion-strike-celebi-v-alternate-full-art-ultra-rare,Celebi V (Alternate Full Art),SWSH08: Fusion Strike,Ultra Rare,72.78
+2026-11-26,39,pokemon-swsh05-battle-styles-rapid-strike-urshifu-vmax-alternate-art-secret-secret-rare,Rapid Strike Urshifu VMAX (Alternate Art Secret),SWSH05: Battle Styles,Secret Rare,70.24
+2026-11-26,40,pokemon-swsh10-astral-radiance-beedrill-v-alternate-full-art-ultra-rare,Beedrill V (Alternate Full Art),SWSH10: Astral Radiance,Ultra Rare,67.62
+2026-11-26,41,pokemon-swsh06-chilling-reign-galarian-articuno-v-alternate-full-art-ultra-rare,Galarian Articuno V (Alternate Full Art),SWSH06: Chilling Reign,Ultra Rare,63.18
+2026-11-26,42,pokemon-swsh05-battle-styles-empoleon-v-alternate-full-art-ultra-rare,Empoleon V (Alternate Full Art),SWSH05: Battle Styles,Ultra Rare,60.82
+2026-11-26,43,pokemon-swsh07-evolving-skies-rayquaza-v-full-art-ultra-rare,Rayquaza V (Full Art),SWSH07: Evolving Skies,Ultra Rare,58.91
+2026-11-26,44,pokemon-swsh06-chilling-reign-shadow-rider-calyrex-vmax-alternate-art-secret-secret-rare,Shadow Rider Calyrex VMAX (Alternate Art Secret),SWSH06: Chilling Reign,Secret Rare,58.64
+2026-11-26,45,pokemon-swsh06-chilling-reign-galarian-zapdos-v-alternate-full-art-ultra-rare,Galarian Zapdos V (Alternate Full Art),SWSH06: Chilling Reign,Ultra Rare,57.86
+2026-11-26,46,pokemon-swsh09-brilliant-stars-arceus-v-alternate-full-art-ultra-rare,Arceus V (Alternate Full Art),SWSH09: Brilliant Stars,Ultra Rare,57.23
+2026-11-26,47,pokemon-swsh10-astral-radiance-origin-forme-dialga-v-alternate-full-art-ultra-rare,Origin Forme Dialga V (Alternate Full Art),SWSH10: Astral Radiance,Ultra Rare,56.69
+2026-11-26,48,pokemon-swsh07-evolving-skies-umbreon-v-full-art-ultra-rare,Umbreon V (Full Art),SWSH07: Evolving Skies,Ultra Rare,56.45
+2026-11-26,49,pokemon-swsh09-brilliant-stars-charizard-vstar-secret-secret-rare,Charizard VSTAR (Secret),SWSH09: Brilliant Stars,Secret Rare,53.96
+2026-11-26,50,pokemon-swsh07-evolving-skies-sylveon-vmax-secret-secret-rare,Sylveon VMAX (Secret),SWSH07: Evolving Skies,Secret Rare,53.76
+2026-11-26,51,pokemon-swsh02-rebel-clash-boss-s-orders-full-art-ultra-rare,Boss's Orders (Full Art),SWSH02: Rebel Clash,Ultra Rare,50.97
+2026-11-26,52,pokemon-swsh05-battle-styles-mimikyu-v-full-art-ultra-rare,Mimikyu V (Full Art),SWSH05: Battle Styles,Ultra Rare,49.26
+2026-11-26,53,pokemon-swsh01-sword-shield-base-set-snorlax-vmax-ultra-rare,Snorlax VMAX,SWSH01: Sword & Shield Base Set,Ultra Rare,48.53
+2026-11-26,54,pokemon-pokemon-go-mewtwo-v-alternate-full-art-ultra-rare,Mewtwo V (Alternate Full Art),Pokemon GO,Ultra Rare,47.53
+2026-11-26,55,pokemon-celebrations-mew-secret-secret-rare,Mew (Secret),Celebrations,Secret Rare,46.88
+2026-11-26,56,pokemon-pokemon-go-mewtwo-vstar-79-secret-secret-rare,Mewtwo VSTAR (79) (Secret),Pokemon GO,Secret Rare,44.97
+2026-11-26,57,pokemon-swsh07-evolving-skies-gyarados-vmax-secret-secret-rare,Gyarados VMAX (Secret),SWSH07: Evolving Skies,Secret Rare,43.43
+2026-11-26,58,pokemon-swsh07-evolving-skies-leafeon-vmax-secret-secret-rare,Leafeon VMAX (Secret),SWSH07: Evolving Skies,Secret Rare,43.23
+2026-11-26,59,pokemon-swsh08-fusion-strike-gengar-vmax-ultra-rare,Gengar VMAX,SWSH08: Fusion Strike,Ultra Rare,42.04
+2026-11-26,60,pokemon-swsh02-rebel-clash-boss-s-orders-secret-secret-rare,Boss's Orders (Secret),SWSH02: Rebel Clash,Secret Rare,40.95
+2026-11-26,61,pokemon-pokemon-go-dragonite-vstar-secret-secret-rare,Dragonite VSTAR (Secret),Pokemon GO,Secret Rare,40.51
+2026-11-26,62,pokemon-swsh02-rebel-clash-ninetales-v-full-art-ultra-rare,Ninetales V (Full Art),SWSH02: Rebel Clash,Ultra Rare,40.0
+2026-11-26,63,pokemon-swsh12-silver-tempest-lugia-vstar-secret-202-secret-rare,Lugia VSTAR (Secret) (202),SWSH12: Silver Tempest,Secret Rare,39.75
+2026-11-26,64,pokemon-swsh07-evolving-skies-dragonite-v-full-art-ultra-rare,Dragonite V (Full Art),SWSH07: Evolving Skies,Ultra Rare,38.9
+2026-11-26,65,pokemon-swsh08-fusion-strike-mew-v-full-art-ultra-rare,Mew V (Full Art),SWSH08: Fusion Strike,Ultra Rare,38.83
+2026-11-26,66,pokemon-swsh06-chilling-reign-ice-rider-calyrex-vmax-alternate-art-secret-secret-rare,Ice Rider Calyrex VMAX (Alternate Art Secret),SWSH06: Chilling Reign,Secret Rare,38.51
+2026-11-26,67,pokemon-swsh07-evolving-skies-sylveon-v-full-art-ultra-rare,Sylveon V (Full Art),SWSH07: Evolving Skies,Ultra Rare,38.28
+2026-11-26,68,pokemon-swsh04-vivid-voltage-pikachu-v-full-art-ultra-rare,Pikachu V (Full Art),SWSH04: Vivid Voltage,Ultra Rare,38.19
+2026-11-26,69,pokemon-swsh06-chilling-reign-blissey-v-alternate-full-art-ultra-rare,Blissey V (Alternate Full Art),SWSH06: Chilling Reign,Ultra Rare,37.75
+2026-11-26,70,pokemon-swsh07-evolving-skies-glaceon-vmax-secret-secret-rare,Glaceon VMAX (Secret),SWSH07: Evolving Skies,Secret Rare,35.9
+2026-11-26,71,pokemon-swsh03-darkness-ablaze-charizard-vmax-ultra-rare,Charizard VMAX,SWSH03: Darkness Ablaze,Ultra Rare,35.88
+2026-11-26,72,pokemon-swsh-crown-zenith-pikachu-secret-secret-rare,Pikachu (Secret),SWSH: Crown Zenith,Secret Rare,35.25
+2026-11-26,73,pokemon-swsh07-evolving-skies-golurk-v-alternate-full-art-ultra-rare,Golurk V (Alternate Full Art),SWSH07: Evolving Skies,Ultra Rare,34.41
+2026-11-26,74,pokemon-swsh07-evolving-skies-vaporeon-v-full-art-ultra-rare,Vaporeon V (Full Art),SWSH07: Evolving Skies,Ultra Rare,32.31
+2026-11-26,75,pokemon-pokemon-go-mewtwo-vstar-86-secret-secret-rare,Mewtwo VSTAR (86) (Secret),Pokemon GO,Secret Rare,32.05
+2026-11-26,76,pokemon-swsh10-astral-radiance-hisuian-sneasler-v-alternate-full-art-ultra-rare,Hisuian Sneasler V (Alternate Full Art),SWSH10: Astral Radiance,Ultra Rare,31.73
+2026-11-26,77,pokemon-swsh01-sword-shield-base-set-snorlax-v-full-art-ultra-rare,Snorlax V (Full Art),SWSH01: Sword & Shield Base Set,Ultra Rare,31.4
+2026-11-26,78,pokemon-swsh01-sword-shield-base-set-marnie-full-art-ultra-rare,Marnie (Full Art),SWSH01: Sword & Shield Base Set,Ultra Rare,31.11
+2026-11-26,79,pokemon-swsh09-brilliant-stars-charizard-v-full-art-ultra-rare,Charizard V (Full Art),SWSH09: Brilliant Stars,Ultra Rare,31.0
+2026-11-26,80,pokemon-swsh06-chilling-reign-blaziken-vmax-secret-secret-rare,Blaziken VMAX (Secret),SWSH06: Chilling Reign,Secret Rare,29.9
+2026-11-26,81,pokemon-swsh05-battle-styles-single-strike-urshifu-vmax-alternate-art-secret-secret-rare,Single Strike Urshifu VMAX (Alternate Art Secret),SWSH05: Battle Styles,Secret Rare,29.44
+2026-11-26,82,pokemon-swsh05-battle-styles-houndoom-secret-secret-rare,Houndoom (Secret),SWSH05: Battle Styles,Secret Rare,28.87
+2026-11-26,83,pokemon-swsh12-silver-tempest-unown-v-alternate-full-art-ultra-rare,Unown V (Alternate Full Art),SWSH12: Silver Tempest,Ultra Rare,28.05
+2026-11-26,84,pokemon-swsh08-fusion-strike-genesect-v-alternate-full-art-ultra-rare,Genesect V (Alternate Full Art),SWSH08: Fusion Strike,Ultra Rare,27.72
+2026-11-26,85,pokemon-swsh12-silver-tempest-lugia-vstar-secret-211-secret-rare,Lugia VSTAR (Secret) (211),SWSH12: Silver Tempest,Secret Rare,27.31
+2026-11-26,86,pokemon-swsh06-chilling-reign-tornadus-v-alternate-full-art-ultra-rare,Tornadus V (Alternate Full Art),SWSH06: Chilling Reign,Ultra Rare,27.17
+2026-11-26,87,pokemon-swsh10-astral-radiance-hisuian-lilligant-v-alternate-full-art-ultra-rare,Hisuian Lilligant V (Alternate Full Art),SWSH10: Astral Radiance,Ultra Rare,26.92
+2026-11-26,88,pokemon-swsh07-evolving-skies-umbreon-vmax-ultra-rare,Umbreon VMAX,SWSH07: Evolving Skies,Ultra Rare,26.81
+2026-11-26,89,pokemon-swsh07-evolving-skies-glaceon-v-full-art-ultra-rare,Glaceon V (Full Art),SWSH07: Evolving Skies,Ultra Rare,26.57
+2026-11-26,90,pokemon-swsh06-chilling-reign-celebi-vmax-secret-secret-rare,Celebi VMAX (Secret),SWSH06: Chilling Reign,Secret Rare,26.39
+2026-11-26,91,pokemon-swsh07-evolving-skies-espeon-v-full-art-ultra-rare,Espeon V (Full Art),SWSH07: Evolving Skies,Ultra Rare,26.33
+2026-11-26,92,pokemon-swsh01-sword-shield-base-set-morpeko-vmax-secret-secret-rare,Morpeko VMAX (Secret),SWSH01: Sword & Shield Base Set,Secret Rare,25.78
+2026-11-26,93,pokemon-swsh11-lost-origin-rotom-v-alternate-full-art-ultra-rare,Rotom V (Alternate Full Art),SWSH11: Lost Origin,Ultra Rare,25.73
+2026-11-26,94,pokemon-swsh08-fusion-strike-inteleon-vmax-alternate-art-secret-secret-rare,Inteleon VMAX (Alternate Art Secret),SWSH08: Fusion Strike,Secret Rare,25.59
+2026-11-26,95,pokemon-swsh11-lost-origin-giratina-vstar-201-secret-secret-rare,Giratina VSTAR (201) (Secret),SWSH11: Lost Origin,Secret Rare,25.52
+2026-11-26,96,pokemon-swsh04-vivid-voltage-rayquaza-amazing-rare,Rayquaza,SWSH04: Vivid Voltage,Amazing Rare,25.23
+2026-11-26,97,pokemon-swsh02-rebel-clash-toxtricity-vmax-secret-secret-rare,Toxtricity VMAX (Secret),SWSH02: Rebel Clash,Secret Rare,24.85
+2026-11-26,98,pokemon-swsh06-chilling-reign-shadow-rider-calyrex-v-alternate-full-art-ultra-rare,Shadow Rider Calyrex V (Alternate Full Art),SWSH06: Chilling Reign,Ultra Rare,24.76
+2026-11-26,99,pokemon-swsh10-astral-radiance-jirachi-v-full-art-ultra-rare,Jirachi V (Full Art),SWSH10: Astral Radiance,Ultra Rare,24.66
+2026-11-26,100,pokemon-swsh07-evolving-skies-leafeon-v-full-art-ultra-rare,Leafeon V (Full Art),SWSH07: Evolving Skies,Ultra Rare,24.52
+2026-11-26,101,pokemon-swsh09-brilliant-stars-pikachu-v-full-art-ultra-rare,Pikachu V (Full Art),SWSH09: Brilliant Stars,Ultra Rare,23.89
+2026-11-26,102,pokemon-swsh06-chilling-reign-ice-rider-calyrex-v-alternate-full-art-ultra-rare,Ice Rider Calyrex V (Alternate Full Art),SWSH06: Chilling Reign,Ultra Rare,23.51
+2026-11-26,103,pokemon-swsh02-rebel-clash-dragapult-vmax-secret-secret-rare,Dragapult VMAX (Secret),SWSH02: Rebel Clash,Secret Rare,22.68
+2026-11-26,104,pokemon-swsh11-lost-origin-galarian-perrserker-v-alternate-full-art-ultra-rare,Galarian Perrserker V (Alternate Full Art),SWSH11: Lost Origin,Ultra Rare,21.96
+2026-11-26,105,pokemon-swsh01-sword-shield-base-set-lapras-vmax-secret-secret-rare,Lapras VMAX (Secret),SWSH01: Sword & Shield Base Set,Secret Rare,21.74
+2026-11-26,106,pokemon-swsh07-evolving-skies-flareon-v-full-art-ultra-rare,Flareon V (Full Art),SWSH07: Evolving Skies,Ultra Rare,21.45
+2026-11-26,107,pokemon-swsh12-silver-tempest-alolan-vulpix-vstar-secret-secret-rare,Alolan Vulpix VSTAR (Secret),SWSH12: Silver Tempest,Secret Rare,21.33
+2026-11-26,108,pokemon-swsh12-silver-tempest-regidrago-v-alternate-full-art-ultra-rare,Regidrago V (Alternate Full Art),SWSH12: Silver Tempest,Ultra Rare,20.18
+2026-11-26,109,pokemon-swsh06-chilling-reign-caitlin-full-art-ultra-rare,Caitlin (Full Art),SWSH06: Chilling Reign,Ultra Rare,19.91
+2026-11-26,110,pokemon-pokemon-go-bidoof-peelable-ditto-common,Bidoof (Peelable Ditto),Pokemon GO,Common,19.86
+2026-11-26,111,pokemon-swsh02-rebel-clash-magikarp-common,Magikarp,SWSH02: Rebel Clash,Common,19.86
+2026-11-26,112,pokemon-champion-s-path-gardevoir-vmax-secret-secret-rare,Gardevoir VMAX (Secret),Champion's Path,Secret Rare,19.79
+2026-11-26,113,pokemon-swsh07-evolving-skies-gyarados-v-full-art-ultra-rare,Gyarados V (Full Art),SWSH07: Evolving Skies,Ultra Rare,19.52
+2026-11-26,114,pokemon-swsh02-rebel-clash-sonia-full-art-ultra-rare,Sonia (Full Art),SWSH02: Rebel Clash,Ultra Rare,19.38
+2026-11-26,115,pokemon-pokemon-go-radiant-charizard-radiant-rare,Radiant Charizard,Pokemon GO,Radiant Rare,19.37
+2026-11-26,116,pokemon-swsh07-evolving-skies-sylveon-vmax-ultra-rare,Sylveon VMAX,SWSH07: Evolving Skies,Ultra Rare,19.35
+2026-11-26,117,pokemon-swsh07-evolving-skies-jolteon-v-full-art-ultra-rare,Jolteon V (Full Art),SWSH07: Evolving Skies,Ultra Rare,19.26
+2026-11-26,118,pokemon-swsh05-battle-styles-victini-vmax-secret-secret-rare,Victini VMAX (Secret),SWSH05: Battle Styles,Secret Rare,18.89
+2026-11-26,119,pokemon-swsh11-lost-origin-giratina-v-full-art-ultra-rare,Giratina V (Full Art),SWSH11: Lost Origin,Ultra Rare,18.77
+2026-11-26,120,pokemon-swsh07-evolving-skies-darkness-energy-secret-secret-rare,Darkness Energy (Secret),SWSH07: Evolving Skies,Secret Rare,18.52
+2026-11-26,121,pokemon-swsh01-sword-shield-base-set-zacian-v-secret-secret-rare,Zacian V (Secret),SWSH01: Sword & Shield Base Set,Secret Rare,18.5
+2026-11-26,122,pokemon-swsh09-brilliant-stars-arceus-vstar-secret-184-secret-rare,Arceus VSTAR (Secret) (184),SWSH09: Brilliant Stars,Secret Rare,18.36
+2026-11-26,123,pokemon-swsh02-rebel-clash-ninetales-rare,Ninetales,SWSH02: Rebel Clash,Rare,18.18
+2026-11-26,124,pokemon-swsh06-chilling-reign-celebi-v-full-art-ultra-rare,Celebi V (Full Art),SWSH06: Chilling Reign,Ultra Rare,18.16
+2026-11-26,125,pokemon-swsh09-brilliant-stars-galarian-moltres-v-secret-secret-rare,Galarian Moltres V (Secret),SWSH09: Brilliant Stars,Secret Rare,18.14
+2026-11-26,126,pokemon-swsh01-sword-shield-base-set-marnie-secret-secret-rare,Marnie (Secret),SWSH01: Sword & Shield Base Set,Secret Rare,18.02
+2026-11-26,127,pokemon-swsh04-vivid-voltage-pokemon-center-lady-full-art-ultra-rare,Pokemon Center Lady (Full Art),SWSH04: Vivid Voltage,Ultra Rare,17.66
+2026-11-26,128,pokemon-swsh10-astral-radiance-machamp-vmax-secret-secret-rare,Machamp VMAX (Secret),SWSH10: Astral Radiance,Secret Rare,17.62
+2026-11-26,129,pokemon-swsh05-battle-styles-single-strike-urshifu-v-alternate-full-art-ultra-rare,Single Strike Urshifu V (Alternate Full Art),SWSH05: Battle Styles,Ultra Rare,17.14
+2026-11-26,130,pokemon-swsh11-lost-origin-giratina-vstar-212-secret-secret-rare,Giratina VSTAR (212) (Secret),SWSH11: Lost Origin,Secret Rare,17.01
+2026-11-26,131,pokemon-swsh03-darkness-ablaze-butterfree-vmax-secret-secret-rare,Butterfree VMAX (Secret),SWSH03: Darkness Ablaze,Secret Rare,16.92
+2026-11-26,132,pokemon-swsh07-evolving-skies-medicham-v-alternate-full-art-ultra-rare,Medicham V (Alternate Full Art),SWSH07: Evolving Skies,Ultra Rare,16.91
+2026-11-26,133,pokemon-swsh07-evolving-skies-cresselia-secret-secret-rare,Cresselia (Secret),SWSH07: Evolving Skies,Secret Rare,16.82
+2026-11-26,134,pokemon-swsh06-chilling-reign-galarian-moltres-v-full-art-ultra-rare,Galarian Moltres V (Full Art),SWSH06: Chilling Reign,Ultra Rare,16.8
+2026-11-26,135,pokemon-swsh02-rebel-clash-milotic-v-full-art-ultra-rare,Milotic V (Full Art),SWSH02: Rebel Clash,Ultra Rare,16.57
+2026-11-26,136,pokemon-swsh10-astral-radiance-hisuian-typhlosion-vstar-secret-secret-rare,Hisuian Typhlosion VSTAR (Secret),SWSH10: Astral Radiance,Secret Rare,16.52
+2026-11-26,137,pokemon-swsh02-rebel-clash-cinderace-vmax-secret-secret-rare,Cinderace VMAX (Secret),SWSH02: Rebel Clash,Secret Rare,16.26
+2026-11-26,138,pokemon-swsh12-silver-tempest-lugia-v-full-art-ultra-rare,Lugia V (Full Art),SWSH12: Silver Tempest,Ultra Rare,16.23
+2026-11-26,139,pokemon-swsh07-evolving-skies-duraludon-v-alternate-full-art-ultra-rare,Duraludon V (Alternate Full Art),SWSH07: Evolving Skies,Ultra Rare,16.14
+2026-11-26,140,pokemon-swsh05-battle-styles-victini-v-full-art-ultra-rare,Victini V (Full Art),SWSH05: Battle Styles,Ultra Rare,15.85
+2026-11-26,141,pokemon-swsh09-brilliant-stars-arceus-vstar-secret-176-secret-rare,Arceus VSTAR (Secret) (176),SWSH09: Brilliant Stars,Secret Rare,15.72
+2026-11-26,142,pokemon-pokemon-go-numel-peelable-ditto-common,Numel (Peelable Ditto),Pokemon GO,Common,15.69
+2026-11-26,143,pokemon-swsh09-brilliant-stars-galarian-zapdos-v-secret-secret-rare,Galarian Zapdos V (Secret),SWSH09: Brilliant Stars,Secret Rare,15.67
+2026-11-26,144,pokemon-pokemon-go-spinarak-peelable-ditto-common,Spinarak (Peelable Ditto),Pokemon GO,Common,15.66
+2026-11-26,145,pokemon-swsh02-rebel-clash-frosmoth-secret-secret-rare,Frosmoth (Secret),SWSH02: Rebel Clash,Secret Rare,15.61
+2026-11-26,146,pokemon-swsh06-chilling-reign-galarian-rapidash-v-full-art-ultra-rare,Galarian Rapidash V (Full Art),SWSH06: Chilling Reign,Ultra Rare,15.52
+2026-11-26,147,pokemon-swsh06-chilling-reign-electrode-secret-secret-rare,Electrode (Secret),SWSH06: Chilling Reign,Secret Rare,15.44
+2026-11-26,148,pokemon-swsh10-astral-radiance-origin-forme-dialga-vstar-198-189-secret-secret-rare,Origin Forme Dialga VSTAR - 198/189 (Secret),SWSH10: Astral Radiance,Secret Rare,15.06
+2026-11-26,149,pokemon-swsh05-battle-styles-phoebe-full-art-ultra-rare,Phoebe (Full Art),SWSH05: Battle Styles,Ultra Rare,15.06
+2026-11-26,150,pokemon-swsh07-evolving-skies-espeon-vmax-ultra-rare,Espeon VMAX,SWSH07: Evolving Skies,Ultra Rare,14.99
+2026-11-26,151,pokemon-swsh05-battle-styles-rapid-strike-urshifu-v-alternate-full-art-ultra-rare,Rapid Strike Urshifu V (Alternate Full Art),SWSH05: Battle Styles,Ultra Rare,14.96
+2026-11-26,152,pokemon-swsh06-chilling-reign-metagross-vmax-secret-secret-rare,Metagross VMAX (Secret),SWSH06: Chilling Reign,Secret Rare,14.84
+2026-11-26,153,pokemon-swsh10-astral-radiance-origin-forme-palkia-vstar-secret-192-secret-rare,Origin Forme Palkia VSTAR (Secret) (192),SWSH10: Astral Radiance,Secret Rare,14.68
+2026-11-26,154,pokemon-swsh06-chilling-reign-caitlin-secret-secret-rare,Caitlin (Secret),SWSH06: Chilling Reign,Secret Rare,14.64
+2026-11-26,155,pokemon-swsh09-brilliant-stars-mimikyu-vmax-ultra-rare,Mimikyu VMAX,SWSH09: Brilliant Stars,Ultra Rare,14.59
+2026-11-26,156,pokemon-pokemon-go-dragonite-v-full-art-ultra-rare,Dragonite V (Full Art),Pokemon GO,Ultra Rare,14.53
+2026-11-26,157,pokemon-swsh07-evolving-skies-duraludon-vmax-alternate-art-secret-secret-rare,Duraludon VMAX (Alternate Art Secret),SWSH07: Evolving Skies,Secret Rare,14.45
+2026-11-26,158,pokemon-swsh11-lost-origin-aerodactyl-vstar-secret-secret-rare,Aerodactyl VSTAR (Secret),SWSH11: Lost Origin,Secret Rare,14.37
+2026-11-26,159,pokemon-swsh01-sword-shield-base-set-zamazenta-v-secret-secret-rare,Zamazenta V (Secret),SWSH01: Sword & Shield Base Set,Secret Rare,14.14
+2026-11-26,160,pokemon-swsh12-silver-tempest-serena-secret-secret-rare,Serena (Secret),SWSH12: Silver Tempest,Secret Rare,14.12
+2026-11-26,161,pokemon-swsh01-sword-shield-base-set-morpeko-v-full-art-ultra-rare,Morpeko V (Full Art),SWSH01: Sword & Shield Base Set,Ultra Rare,14.1
+2026-11-26,162,pokemon-swsh02-rebel-clash-sonia-secret-secret-rare,Sonia (Secret),SWSH02: Rebel Clash,Secret Rare,14.08
+2026-11-26,163,pokemon-swsh10-astral-radiance-origin-forme-dialga-vstar-210-189-secret-secret-rare,Origin Forme Dialga VSTAR - 210/189 (Secret),SWSH10: Astral Radiance,Secret Rare,13.88
+2026-11-26,164,pokemon-swsh05-battle-styles-single-strike-urshifu-vmax-secret-secret-rare,Single Strike Urshifu VMAX (Secret),SWSH05: Battle Styles,Secret Rare,13.82
+2026-11-26,165,pokemon-swsh-crown-zenith-elesa-s-sparkle-full-art-ultra-rare,Elesa's Sparkle (Full Art),SWSH: Crown Zenith,Ultra Rare,13.8
+2026-11-26,166,pokemon-swsh09-brilliant-stars-lumineon-v-alternate-full-art-ultra-rare,Lumineon V (Alternate Full Art),SWSH09: Brilliant Stars,Ultra Rare,13.73
+2026-11-26,167,pokemon-swsh08-fusion-strike-mew-vmax-ultra-rare,Mew VMAX,SWSH08: Fusion Strike,Ultra Rare,13.71
+2026-11-26,168,pokemon-swsh02-rebel-clash-galarian-perrserker-secret-secret-rare,Galarian Perrserker (Secret),SWSH02: Rebel Clash,Secret Rare,13.56
+2026-11-26,169,pokemon-swsh02-rebel-clash-inteleon-vmax-secret-secret-rare,Inteleon VMAX (Secret),SWSH02: Rebel Clash,Secret Rare,13.53
+2026-11-26,170,pokemon-swsh04-vivid-voltage-togekiss-vmax-secret-secret-rare,Togekiss VMAX (Secret),SWSH04: Vivid Voltage,Secret Rare,13.47
+2026-11-26,171,pokemon-swsh08-fusion-strike-greedent-v-alternate-full-art-ultra-rare,Greedent V (Alternate Full Art),SWSH08: Fusion Strike,Ultra Rare,13.44
+2026-11-26,172,pokemon-swsh09-brilliant-stars-ultra-ball-secret-secret-rare,Ultra Ball (Secret),SWSH09: Brilliant Stars,Secret Rare,13.36
+2026-11-26,173,pokemon-swsh06-chilling-reign-karen-s-conviction-full-art-ultra-rare,Karen's Conviction (Full Art),SWSH06: Chilling Reign,Ultra Rare,13.33
+2026-11-26,174,pokemon-swsh12-silver-tempest-alolan-vulpix-v-full-art-ultra-rare,Alolan Vulpix V (Full Art),SWSH12: Silver Tempest,Ultra Rare,13.29
+2026-11-26,175,pokemon-swsh03-darkness-ablaze-scizor-vmax-secret-secret-rare,Scizor VMAX (Secret),SWSH03: Darkness Ablaze,Secret Rare,13.26
+2026-11-26,176,pokemon-swsh06-chilling-reign-klara-full-art-ultra-rare,Klara (Full Art),SWSH06: Chilling Reign,Ultra Rare,13.26
+2026-11-26,177,pokemon-swsh05-battle-styles-corviknight-vmax-secret-secret-rare,Corviknight VMAX (Secret),SWSH05: Battle Styles,Secret Rare,13.14
+2026-11-26,178,pokemon-swsh-crown-zenith-radiant-charizard-radiant-rare,Radiant Charizard,SWSH: Crown Zenith,Radiant Rare,13.04
+2026-11-26,179,pokemon-swsh08-fusion-strike-chandelure-vmax-secret-secret-rare,Chandelure VMAX (Secret),SWSH08: Fusion Strike,Secret Rare,13.02
+2026-11-26,180,pokemon-swsh06-chilling-reign-zeraora-v-full-art-ultra-rare,Zeraora V (Full Art),SWSH06: Chilling Reign,Ultra Rare,12.98
+2026-11-26,181,pokemon-swsh03-darkness-ablaze-salamence-vmax-secret-secret-rare,Salamence VMAX (Secret),SWSH03: Darkness Ablaze,Secret Rare,12.88
+2026-11-26,182,pokemon-swsh06-chilling-reign-flannery-full-art-ultra-rare,Flannery (Full Art),SWSH06: Chilling Reign,Ultra Rare,12.86
+2026-11-26,183,pokemon-swsh-crown-zenith-snorlax-rare,Snorlax,SWSH: Crown Zenith,Rare,12.84
+2026-11-26,184,pokemon-swsh12-silver-tempest-lugia-v-ultra-rare,Lugia V,SWSH12: Silver Tempest,Ultra Rare,12.75
+2026-11-26,185,pokemon-swsh07-evolving-skies-flareon-vmax-ultra-rare,Flareon VMAX,SWSH07: Evolving Skies,Ultra Rare,12.72
+2026-11-26,186,pokemon-swsh07-evolving-skies-rayquaza-vmax-ultra-rare,Rayquaza VMAX,SWSH07: Evolving Skies,Ultra Rare,12.71
+2026-11-26,187,pokemon-swsh06-chilling-reign-water-energy-secret-secret-rare,Water Energy (Secret),SWSH06: Chilling Reign,Secret Rare,12.62
+2026-11-26,188,pokemon-swsh10-astral-radiance-origin-forme-palkia-vstar-secret-208-secret-rare,Origin Forme Palkia VSTAR (Secret) (208),SWSH10: Astral Radiance,Secret Rare,12.62
+2026-11-26,189,pokemon-pokemon-go-melmetal-vmax-secret-secret-rare,Melmetal VMAX (Secret),Pokemon GO,Secret Rare,12.62
+2026-11-26,190,pokemon-swsh06-chilling-reign-blaziken-v-full-art-ultra-rare,Blaziken V (Full Art),SWSH06: Chilling Reign,Ultra Rare,12.49
+2026-11-26,191,pokemon-swsh06-chilling-reign-galarian-articuno-v-full-art-ultra-rare,Galarian Articuno V (Full Art),SWSH06: Chilling Reign,Ultra Rare,12.41
+2026-11-26,192,pokemon-swsh10-astral-radiance-path-to-the-peak-secret-secret-rare,Path to the Peak (Secret),SWSH10: Astral Radiance,Secret Rare,12.36
+2026-11-26,193,pokemon-swsh09-brilliant-stars-galarian-articuno-v-secret-secret-rare,Galarian Articuno V (Secret),SWSH09: Brilliant Stars,Secret Rare,12.32
+2026-11-26,194,pokemon-swsh02-rebel-clash-rillaboom-vmax-secret-secret-rare,Rillaboom VMAX (Secret),SWSH02: Rebel Clash,Secret Rare,12.15
+2026-11-26,195,pokemon-swsh05-battle-styles-tyranitar-v-full-art-ultra-rare,Tyranitar V (Full Art),SWSH05: Battle Styles,Ultra Rare,12.12
+2026-11-26,196,pokemon-swsh01-sword-shield-base-set-sableye-v-full-art-ultra-rare,Sableye V (Full Art),SWSH01: Sword & Shield Base Set,Ultra Rare,12.05
+2026-11-26,197,pokemon-swsh06-chilling-reign-galarian-slowking-vmax-secret-secret-rare,Galarian Slowking VMAX (Secret),SWSH06: Chilling Reign,Secret Rare,11.95
+2026-11-26,198,pokemon-swsh-crown-zenith-rayquaza-vmax-102-ultra-rare,Rayquaza VMAX (102),SWSH: Crown Zenith,Ultra Rare,11.87
+2026-11-26,199,pokemon-swsh08-fusion-strike-gengar-v-ultra-rare,Gengar V,SWSH08: Fusion Strike,Ultra Rare,11.79
+2026-11-26,200,pokemon-swsh01-sword-shield-base-set-snorlax-v-ultra-rare,Snorlax V,SWSH01: Sword & Shield Base Set,Ultra Rare,11.74
+2026-11-26,201,pokemon-swsh05-battle-styles-flapple-vmax-secret-secret-rare,Flapple VMAX (Secret),SWSH05: Battle Styles,Secret Rare,11.7
+2026-11-26,202,pokemon-swsh09-brilliant-stars-honchkrow-v-alternate-full-art-ultra-rare,Honchkrow V (Alternate Full Art),SWSH09: Brilliant Stars,Ultra Rare,11.63
+2026-11-26,203,pokemon-swsh06-chilling-reign-ice-rider-calyrex-vmax-secret-secret-rare,Ice Rider Calyrex VMAX (Secret),SWSH06: Chilling Reign,Secret Rare,11.59
+2026-11-26,204,pokemon-swsh12-silver-tempest-serena-full-art-ultra-rare,Serena (Full Art),SWSH12: Silver Tempest,Ultra Rare,11.53
+2026-11-26,205,pokemon-swsh07-evolving-skies-aroma-lady-full-art-ultra-rare,Aroma Lady (Full Art),SWSH07: Evolving Skies,Ultra Rare,11.45
+2026-11-26,206,pokemon-swsh12-silver-tempest-unown-vstar-secret-secret-rare,Unown VSTAR (Secret),SWSH12: Silver Tempest,Secret Rare,11.32
+2026-11-26,207,pokemon-swsh04-vivid-voltage-nessa-secret-secret-rare,Nessa (Secret),SWSH04: Vivid Voltage,Secret Rare,11.28
+2026-11-26,208,pokemon-swsh06-chilling-reign-psychic-energy-secret-secret-rare,Psychic Energy (Secret),SWSH06: Chilling Reign,Secret Rare,11.17
+2026-11-26,209,pokemon-swsh-crown-zenith-charizard-vstar-ultra-rare,Charizard VSTAR,SWSH: Crown Zenith,Ultra Rare,11.16
+2026-11-26,210,pokemon-swsh-crown-zenith-rayquaza-vmax-101-ultra-rare,Rayquaza VMAX (101),SWSH: Crown Zenith,Ultra Rare,11.08
+2026-11-26,211,pokemon-swsh04-vivid-voltage-pikachu-vmax-ultra-rare,Pikachu VMAX,SWSH04: Vivid Voltage,Ultra Rare,11.04
+2026-11-26,212,pokemon-swsh02-rebel-clash-dragapult-v-full-art-ultra-rare,Dragapult V (Full Art),SWSH02: Rebel Clash,Ultra Rare,10.97
+2026-11-26,213,pokemon-swsh10-astral-radiance-machamp-v-full-art-ultra-rare,Machamp V (Full Art),SWSH10: Astral Radiance,Ultra Rare,10.76
+2026-11-26,214,pokemon-swsh01-sword-shield-base-set-air-balloon-secret-secret-rare,Air Balloon (Secret),SWSH01: Sword & Shield Base Set,Secret Rare,10.67
+2026-11-26,215,pokemon-swsh07-evolving-skies-vaporeon-vmax-ultra-rare,Vaporeon VMAX,SWSH07: Evolving Skies,Ultra Rare,10.65
+2026-11-26,216,pokemon-swsh04-vivid-voltage-jirachi-amazing-rare,Jirachi,SWSH04: Vivid Voltage,Amazing Rare,10.62
+2026-11-26,217,pokemon-swsh01-sword-shield-base-set-quick-ball-secret-secret-rare,Quick Ball (Secret),SWSH01: Sword & Shield Base Set,Secret Rare,10.58
+2026-11-26,218,pokemon-swsh09-brilliant-stars-charizard-vstar-ultra-rare,Charizard VSTAR,SWSH09: Brilliant Stars,Ultra Rare,10.51
+2026-11-26,219,pokemon-swsh09-brilliant-stars-arceus-v-full-art-ultra-rare,Arceus V (Full Art),SWSH09: Brilliant Stars,Ultra Rare,10.41
+2026-11-26,220,pokemon-swsh09-brilliant-stars-cynthia-s-ambition-full-art-ultra-rare,Cynthia's Ambition (Full Art),SWSH09: Brilliant Stars,Ultra Rare,10.36
+2026-11-26,221,pokemon-swsh06-chilling-reign-shadow-rider-calyrex-vmax-secret-secret-rare,Shadow Rider Calyrex VMAX (Secret),SWSH06: Chilling Reign,Secret Rare,10.29
+2026-11-26,222,pokemon-pokemon-go-radiant-blastoise-radiant-rare,Radiant Blastoise,Pokemon GO,Radiant Rare,10.27
+2026-11-26,223,pokemon-swsh07-evolving-skies-jolteon-vmax-ultra-rare,Jolteon VMAX,SWSH07: Evolving Skies,Ultra Rare,10.27
+2026-11-26,224,pokemon-swsh07-evolving-skies-inteleon-secret-secret-rare,Inteleon (Secret),SWSH07: Evolving Skies,Secret Rare,10.11
+2026-11-26,225,pokemon-swsh01-sword-shield-base-set-gengar-holo-rare,Gengar,SWSH01: Sword & Shield Base Set,Holo Rare,10.09
+2026-11-26,226,pokemon-swsh10-astral-radiance-garchomp-v-full-art-ultra-rare,Garchomp V (Full Art),SWSH10: Astral Radiance,Ultra Rare,10.05
+2026-11-26,227,pokemon-swsh12-silver-tempest-skuntank-v-alternate-full-art-ultra-rare,Skuntank V (Alternate Full Art),SWSH12: Silver Tempest,Ultra Rare,9.91
+2026-11-26,228,pokemon-swsh07-evolving-skies-suicune-v-full-art-ultra-rare,Suicune V (Full Art),SWSH07: Evolving Skies,Ultra Rare,9.75
+2026-11-26,229,pokemon-swsh11-lost-origin-hisuian-goodra-vstar-secret-secret-rare,Hisuian Goodra VSTAR (Secret),SWSH11: Lost Origin,Secret Rare,9.72
+2026-11-26,230,pokemon-swsh07-evolving-skies-lycanroc-vmax-secret-secret-rare,Lycanroc VMAX (Secret),SWSH07: Evolving Skies,Secret Rare,9.69
+2026-11-26,231,pokemon-swsh07-evolving-skies-froslass-secret-secret-rare,Froslass (Secret),SWSH07: Evolving Skies,Secret Rare,9.69
+2026-11-26,232,pokemon-swsh09-brilliant-stars-marnie-s-pride-full-art-ultra-rare,Marnie's Pride (Full Art),SWSH09: Brilliant Stars,Ultra Rare,9.65
+2026-11-26,233,pokemon-swsh03-darkness-ablaze-eternatus-vmax-secret-secret-rare,Eternatus VMAX (Secret),SWSH03: Darkness Ablaze,Secret Rare,9.61
+2026-11-26,234,pokemon-swsh05-battle-styles-rapid-strike-urshifu-vmax-secret-secret-rare,Rapid Strike Urshifu VMAX (Secret),SWSH05: Battle Styles,Secret Rare,9.61
+2026-11-26,235,pokemon-swsh07-evolving-skies-garbodor-vmax-secret-secret-rare,Garbodor VMAX (Secret),SWSH07: Evolving Skies,Secret Rare,9.46
+2026-11-26,236,pokemon-swsh12-silver-tempest-ho-oh-v-full-art-ultra-rare,Ho-Oh V (Full Art),SWSH12: Silver Tempest,Ultra Rare,9.4
+2026-11-26,237,pokemon-swsh11-lost-origin-hisuian-zoroark-vstar-secret-secret-rare,Hisuian Zoroark VSTAR (Secret),SWSH11: Lost Origin,Secret Rare,9.36
+2026-11-26,238,pokemon-pokemon-go-radiant-venusaur-radiant-rare,Radiant Venusaur,Pokemon GO,Radiant Rare,9.26
+2026-11-26,239,pokemon-swsh06-chilling-reign-karen-s-conviction-secret-secret-rare,Karen's Conviction (Secret),SWSH06: Chilling Reign,Secret Rare,9.25
+2026-11-26,240,pokemon-swsh05-battle-styles-cheryl-secret-secret-rare,Cheryl (Secret),SWSH05: Battle Styles,Secret Rare,9.24
+2026-11-26,241,pokemon-swsh06-chilling-reign-fighting-energy-secret-secret-rare,Fighting Energy (Secret),SWSH06: Chilling Reign,Secret Rare,9.15
+2026-11-26,242,pokemon-swsh07-evolving-skies-metal-energy-secret-secret-rare,Metal Energy (Secret),SWSH07: Evolving Skies,Secret Rare,9.11
+2026-11-26,243,pokemon-swsh02-rebel-clash-oleana-secret-secret-rare,Oleana (Secret),SWSH02: Rebel Clash,Secret Rare,9.06
+2026-11-26,244,pokemon-swsh-crown-zenith-eevee-v-ultra-rare,Eevee V,SWSH: Crown Zenith,Ultra Rare,9.05
+2026-11-26,245,pokemon-swsh04-vivid-voltage-celebi-amazing-rare,Celebi,SWSH04: Vivid Voltage,Amazing Rare,9.01
+2026-11-26,246,pokemon-swsh07-evolving-skies-glaceon-vmax-ultra-rare,Glaceon VMAX,SWSH07: Evolving Skies,Ultra Rare,8.99
+2026-11-26,247,pokemon-swsh06-chilling-reign-peonia-full-art-ultra-rare,Peonia (Full Art),SWSH06: Chilling Reign,Ultra Rare,8.97
+2026-11-26,248,pokemon-swsh10-astral-radiance-irida-secret-secret-rare,Irida (Secret),SWSH10: Astral Radiance,Secret Rare,8.89
+2026-11-26,249,pokemon-swsh01-sword-shield-base-set-lapras-v-full-art-ultra-rare,Lapras V (Full Art),SWSH01: Sword & Shield Base Set,Ultra Rare,8.84
+2026-11-26,250,pokemon-swsh07-evolving-skies-leafeon-vmax-ultra-rare,Leafeon VMAX,SWSH07: Evolving Skies,Ultra Rare,8.82
+2026-11-26,251,pokemon-swsh10-astral-radiance-hisuian-samurott-vstar-secret-209-secret-rare,Hisuian Samurott VSTAR (Secret) (209),SWSH10: Astral Radiance,Secret Rare,8.77
+2026-11-26,252,pokemon-swsh11-lost-origin-kyurem-vmax-secret-secret-rare,Kyurem VMAX (Secret),SWSH11: Lost Origin,Secret Rare,8.74
+2026-11-26,253,pokemon-swsh10-astral-radiance-hisuian-samurott-vstar-secret-secret-rare,Hisuian Samurott VSTAR (Secret),SWSH10: Astral Radiance,Secret Rare,8.69
+2026-11-26,254,pokemon-shining-fates-poke-kid-full-art-ultra-rare,Poke Kid (Full Art),Shining Fates,Ultra Rare,8.69
+2026-11-26,255,pokemon-swsh06-chilling-reign-melony-secret-secret-rare,Melony (Secret),SWSH06: Chilling Reign,Secret Rare,8.67
+2026-11-26,256,pokemon-pokemon-go-spark-secret-secret-rare,Spark (Secret),Pokemon GO,Secret Rare,8.59
+2026-11-26,257,pokemon-pokemon-go-professor-s-research-professor-willow-secret-secret-rare,Professor's Research [Professor Willow] (Secret),Pokemon GO,Secret Rare,8.57
+2026-11-26,258,pokemon-pokemon-go-blanche-secret-secret-rare,Blanche (Secret),Pokemon GO,Secret Rare,8.52
+2026-11-26,259,pokemon-swsh02-rebel-clash-malamar-vmax-secret-secret-rare,Malamar VMAX (Secret),SWSH02: Rebel Clash,Secret Rare,8.51
+2026-11-26,260,pokemon-swsh07-evolving-skies-gyarados-vmax-ultra-rare,Gyarados VMAX,SWSH07: Evolving Skies,Ultra Rare,8.49
+2026-11-26,261,pokemon-swsh02-rebel-clash-copperajah-vmax-secret-secret-rare,Copperajah VMAX (Secret),SWSH02: Rebel Clash,Secret Rare,8.44
+2026-11-26,262,pokemon-swsh05-battle-styles-phoebe-secret-secret-rare,Phoebe (Secret),SWSH05: Battle Styles,Secret Rare,8.28
+2026-11-26,263,pokemon-swsh06-chilling-reign-galarian-zapdos-v-full-art-ultra-rare,Galarian Zapdos V (Full Art),SWSH06: Chilling Reign,Ultra Rare,8.27
+2026-11-26,264,pokemon-swsh04-vivid-voltage-nessa-full-art-ultra-rare,Nessa (Full Art),SWSH04: Vivid Voltage,Ultra Rare,8.26
+2026-11-26,265,pokemon-swsh12-silver-tempest-reshiram-v-full-art-ultra-rare,Reshiram V (Full Art),SWSH12: Silver Tempest,Ultra Rare,8.26
+2026-11-26,266,pokemon-swsh07-evolving-skies-umbreon-v-ultra-rare,Umbreon V,SWSH07: Evolving Skies,Ultra Rare,8.18
+2026-11-26,267,pokemon-swsh10-astral-radiance-kleavor-vstar-secret-secret-rare,Kleavor VSTAR (Secret),SWSH10: Astral Radiance,Secret Rare,8.09
+2026-11-26,268,pokemon-swsh12-silver-tempest-regidrago-vstar-secret-secret-rare,Regidrago VSTAR (Secret),SWSH12: Silver Tempest,Secret Rare,8.06
+2026-11-26,269,pokemon-swsh10-astral-radiance-hisuian-lilligant-vstar-secret-secret-rare,Hisuian Lilligant VSTAR (Secret),SWSH10: Astral Radiance,Secret Rare,8.01
+2026-11-26,270,pokemon-swsh06-chilling-reign-doctor-full-art-ultra-rare,Doctor (Full Art),SWSH06: Chilling Reign,Ultra Rare,7.99
+2026-11-26,271,pokemon-swsh02-rebel-clash-cinderace-v-full-art-ultra-rare,Cinderace V (Full Art),SWSH02: Rebel Clash,Ultra Rare,7.96
+2026-11-26,272,pokemon-swsh03-darkness-ablaze-charizard-v-ultra-rare,Charizard V,SWSH03: Darkness Ablaze,Ultra Rare,7.96
+2026-11-26,273,pokemon-swsh07-evolving-skies-lightning-energy-secret-secret-rare,Lightning Energy (Secret),SWSH07: Evolving Skies,Secret Rare,7.73
+2026-11-26,274,pokemon-swsh02-rebel-clash-oleana-full-art-ultra-rare,Oleana (Full Art),SWSH02: Rebel Clash,Ultra Rare,7.72
+2026-11-26,275,pokemon-swsh10-astral-radiance-machamp-vmax-ultra-rare,Machamp VMAX,SWSH10: Astral Radiance,Ultra Rare,7.68
+2026-11-26,276,pokemon-swsh08-fusion-strike-greedent-vmax-secret-secret-rare,Greedent VMAX (Secret),SWSH08: Fusion Strike,Secret Rare,7.65
+2026-11-26,277,pokemon-swsh10-astral-radiance-hisuian-decidueye-vstar-secret-secret-rare,Hisuian Decidueye VSTAR (Secret),SWSH10: Astral Radiance,Secret Rare,7.59
+2026-11-26,278,pokemon-swsh04-vivid-voltage-galarian-darmanitan-vmax-secret-secret-rare,Galarian Darmanitan VMAX (Secret),SWSH04: Vivid Voltage,Secret Rare,7.55
+2026-11-26,279,pokemon-swsh08-fusion-strike-boltund-vmax-secret-secret-rare,Boltund VMAX (Secret),SWSH08: Fusion Strike,Secret Rare,7.55
+2026-11-26,280,pokemon-swsh07-evolving-skies-trevenant-vmax-secret-secret-rare,Trevenant VMAX (Secret),SWSH07: Evolving Skies,Secret Rare,7.47
+2026-11-26,281,pokemon-swsh06-chilling-reign-klara-secret-secret-rare,Klara (Secret),SWSH06: Chilling Reign,Secret Rare,7.4
+2026-11-26,282,pokemon-pokemon-go-candela-secret-secret-rare,Candela (Secret),Pokemon GO,Secret Rare,7.37
+2026-11-26,283,pokemon-swsh05-battle-styles-corviknight-v-full-art-ultra-rare,Corviknight V (Full Art),SWSH05: Battle Styles,Ultra Rare,7.36
+2026-11-26,284,pokemon-shining-fates-skyla-full-art-ultra-rare,Skyla (Full Art),Shining Fates,Ultra Rare,7.28
+2026-11-26,285,pokemon-swsh06-chilling-reign-blissey-v-full-art-ultra-rare,Blissey V (Full Art),SWSH06: Chilling Reign,Ultra Rare,7.25
+2026-11-26,286,pokemon-swsh12-silver-tempest-regieleki-vmax-secret-secret-rare,Regieleki VMAX (Secret),SWSH12: Silver Tempest,Secret Rare,7.18
+2026-11-26,287,pokemon-swsh10-astral-radiance-heatran-vmax-secret-secret-rare,Heatran VMAX (Secret),SWSH10: Astral Radiance,Secret Rare,7.15
+2026-11-26,288,pokemon-swsh04-vivid-voltage-ampharos-v-full-art-ultra-rare,Ampharos V (Full Art),SWSH04: Vivid Voltage,Ultra Rare,7.06
+2026-11-26,289,pokemon-swsh11-lost-origin-hisuian-zoroark-vstar-213-secret-secret-rare,Hisuian Zoroark VSTAR (213) (Secret),SWSH11: Lost Origin,Secret Rare,7.06
+2026-11-26,290,pokemon-swsh10-astral-radiance-gardenia-s-vigor-full-art-ultra-rare,Gardenia's Vigor (Full Art),SWSH10: Astral Radiance,Ultra Rare,7.05
+2026-11-26,291,pokemon-swsh04-vivid-voltage-aegislash-vmax-secret-secret-rare,Aegislash VMAX (Secret),SWSH04: Vivid Voltage,Secret Rare,7.04
+2026-11-26,292,pokemon-swsh05-battle-styles-korrina-s-focus-secret-secret-rare,Korrina's Focus (Secret),SWSH05: Battle Styles,Secret Rare,7.03
+2026-11-26,293,pokemon-swsh06-chilling-reign-tornadus-vmax-secret-secret-rare,Tornadus VMAX (Secret),SWSH06: Chilling Reign,Secret Rare,7.03
+2026-11-26,294,pokemon-swsh06-chilling-reign-peonia-secret-secret-rare,Peonia (Secret),SWSH06: Chilling Reign,Secret Rare,7.03
+2026-11-26,295,pokemon-swsh04-vivid-voltage-bea-full-art-ultra-rare,Bea (Full Art),SWSH04: Vivid Voltage,Ultra Rare,7.01
+2026-11-26,296,pokemon-swsh12-silver-tempest-mawile-vstar-secret-secret-rare,Mawile VSTAR (Secret),SWSH12: Silver Tempest,Secret Rare,6.99
+2026-11-26,297,pokemon-swsh10-astral-radiance-irida-full-art-ultra-rare,Irida (Full Art),SWSH10: Astral Radiance,Ultra Rare,6.95
+2026-11-26,298,pokemon-swsh-crown-zenith-friends-in-sinnoh-full-art-ultra-rare,Friends in Sinnoh (Full Art),SWSH: Crown Zenith,Ultra Rare,6.93
+2026-11-26,299,pokemon-swsh08-fusion-strike-flaaffy-secret-secret-rare,Flaaffy (Secret),SWSH08: Fusion Strike,Secret Rare,6.9
+2026-11-26,300,pokemon-swsh10-astral-radiance-roxanne-secret-secret-rare,Roxanne (Secret),SWSH10: Astral Radiance,Secret Rare,6.89
+2026-11-26,301,pokemon-swsh05-battle-styles-cheryl-full-art-ultra-rare,Cheryl (Full Art),SWSH05: Battle Styles,Ultra Rare,6.88
+2026-11-26,302,pokemon-swsh06-chilling-reign-avery-secret-secret-rare,Avery (Secret),SWSH06: Chilling Reign,Secret Rare,6.86
+2026-11-26,303,pokemon-swsh03-darkness-ablaze-rillaboom-secret-secret-rare,Rillaboom (Secret),SWSH03: Darkness Ablaze,Secret Rare,6.84
+2026-11-26,304,pokemon-swsh09-brilliant-stars-charizard-v-ultra-rare,Charizard V,SWSH09: Brilliant Stars,Ultra Rare,6.84
+2026-11-26,305,pokemon-swsh06-chilling-reign-sandaconda-vmax-secret-secret-rare,Sandaconda VMAX (Secret),SWSH06: Chilling Reign,Secret Rare,6.84
+2026-11-26,306,pokemon-swsh-crown-zenith-charizard-v-ultra-rare,Charizard V,SWSH: Crown Zenith,Ultra Rare,6.84
+2026-11-26,307,pokemon-swsh05-battle-styles-tapu-koko-vmax-secret-secret-rare,Tapu Koko VMAX (Secret),SWSH05: Battle Styles,Secret Rare,6.81
+2026-11-26,308,pokemon-swsh07-evolving-skies-dracozolt-vmax-secret-secret-rare,Dracozolt VMAX (Secret),SWSH07: Evolving Skies,Secret Rare,6.8
+2026-11-26,309,pokemon-swsh05-battle-styles-octillery-secret-secret-rare,Octillery (Secret),SWSH05: Battle Styles,Secret Rare,6.7
+2026-11-26,310,pokemon-swsh04-vivid-voltage-galarian-obstagoon-secret-secret-rare,Galarian Obstagoon (Secret),SWSH04: Vivid Voltage,Secret Rare,6.65
+2026-11-26,311,pokemon-swsh04-vivid-voltage-coalossal-vmax-secret-secret-rare,Coalossal VMAX (Secret),SWSH04: Vivid Voltage,Secret Rare,6.64
+2026-11-26,312,pokemon-swsh07-evolving-skies-zinnia-s-resolve-secret-secret-rare,Zinnia's Resolve (Secret),SWSH07: Evolving Skies,Secret Rare,6.55
+2026-11-26,313,pokemon-swsh04-vivid-voltage-bea-secret-secret-rare,Bea (Secret),SWSH04: Vivid Voltage,Secret Rare,6.54
+2026-11-26,314,pokemon-swsh04-vivid-voltage-raikou-amazing-rare,Raikou,SWSH04: Vivid Voltage,Amazing Rare,6.48
+2026-11-26,315,pokemon-swsh09-brilliant-stars-shaymin-vstar-secret-secret-rare,Shaymin VSTAR (Secret),SWSH09: Brilliant Stars,Secret Rare,6.47
+2026-11-26,316,pokemon-champion-s-path-drednaw-vmax-secret-secret-rare,Drednaw VMAX (Secret),Champion's Path,Secret Rare,6.45
+2026-11-26,317,pokemon-swsh03-darkness-ablaze-mew-v-ultra-rare,Mew V,SWSH03: Darkness Ablaze,Ultra Rare,6.42
+2026-11-26,318,pokemon-swsh06-chilling-reign-doctor-secret-secret-rare,Doctor (Secret),SWSH06: Chilling Reign,Secret Rare,6.42
+2026-11-26,319,pokemon-swsh05-battle-styles-level-ball-secret-secret-rare,Level Ball (Secret),SWSH05: Battle Styles,Secret Rare,6.42
+2026-11-26,320,pokemon-swsh03-darkness-ablaze-houndoom-v-full-art-ultra-rare,Houndoom V (Full Art),SWSH03: Darkness Ablaze,Ultra Rare,6.34
+2026-11-26,321,pokemon-swsh03-darkness-ablaze-centiskorch-vmax-secret-secret-rare,Centiskorch VMAX (Secret),SWSH03: Darkness Ablaze,Secret Rare,6.32
+2026-11-26,322,pokemon-swsh12-silver-tempest-furisode-girl-secret-secret-rare,Furisode Girl (Secret),SWSH12: Silver Tempest,Secret Rare,6.3
+2026-11-26,323,pokemon-swsh02-rebel-clash-milo-secret-secret-rare,Milo (Secret),SWSH02: Rebel Clash,Secret Rare,6.29
+2026-11-26,324,pokemon-swsh07-evolving-skies-aroma-lady-secret-secret-rare,Aroma Lady (Secret),SWSH07: Evolving Skies,Secret Rare,6.28
+2026-11-26,325,pokemon-swsh01-sword-shield-base-set-lapras-vmax-ultra-rare,Lapras VMAX,SWSH01: Sword & Shield Base Set,Ultra Rare,6.25
+2026-11-26,326,pokemon-swsh04-vivid-voltage-leon-full-art-ultra-rare,Leon (Full Art),SWSH04: Vivid Voltage,Ultra Rare,6.16
+2026-11-26,327,pokemon-swsh12-silver-tempest-serperior-vstar-secret-210-secret-rare,Serperior VSTAR (Secret) (210),SWSH12: Silver Tempest,Secret Rare,6.14
+2026-11-26,328,pokemon-swsh-crown-zenith-mew-v-ultra-rare,Mew V,SWSH: Crown Zenith,Ultra Rare,6.13
+2026-11-26,329,pokemon-swsh12-silver-tempest-wallace-full-art-ultra-rare,Wallace (Full Art),SWSH12: Silver Tempest,Ultra Rare,6.13
+2026-11-26,330,pokemon-swsh05-battle-styles-empoleon-v-full-art-ultra-rare,Empoleon V (Full Art),SWSH05: Battle Styles,Ultra Rare,6.12
+2026-11-26,331,pokemon-swsh01-sword-shield-base-set-zacian-v-full-art-ultra-rare,Zacian V (Full Art),SWSH01: Sword & Shield Base Set,Ultra Rare,6.12
+2026-11-26,332,pokemon-swsh08-fusion-strike-grass-energy-secret-secret-rare,Grass Energy (Secret),SWSH08: Fusion Strike,Secret Rare,6.09
+2026-11-26,333,pokemon-swsh01-sword-shield-base-set-stonjourner-vmax-secret-secret-rare,Stonjourner VMAX (Secret),SWSH01: Sword & Shield Base Set,Secret Rare,6.09
+2026-11-26,334,pokemon-swsh03-darkness-ablaze-butterfree-v-full-art-ultra-rare,Butterfree V (Full Art),SWSH03: Darkness Ablaze,Ultra Rare,6.07
+2026-11-26,335,pokemon-swsh12-silver-tempest-lugia-vstar-ultra-rare,Lugia VSTAR,SWSH12: Silver Tempest,Ultra Rare,6.05
+2026-11-26,336,pokemon-swsh07-evolving-skies-volcarona-v-full-art-ultra-rare,Volcarona V (Full Art),SWSH07: Evolving Skies,Ultra Rare,6.02
+2026-11-26,337,pokemon-swsh07-evolving-skies-sylveon-v-ultra-rare,Sylveon V,SWSH07: Evolving Skies,Ultra Rare,6.02
+2026-11-26,338,pokemon-swsh12-silver-tempest-serperior-vstar-secret-secret-rare,Serperior VSTAR (Secret),SWSH12: Silver Tempest,Secret Rare,6.01
+2026-11-26,339,pokemon-swsh10-astral-radiance-hisuian-typhlosion-v-full-art-ultra-rare,Hisuian Typhlosion V (Full Art),SWSH10: Astral Radiance,Ultra Rare,5.97
+2026-11-26,340,pokemon-pokemon-go-mewtwo-vstar-ultra-rare,Mewtwo VSTAR,Pokemon GO,Ultra Rare,5.96
+2026-11-26,341,pokemon-swsh09-brilliant-stars-raichu-v-full-art-ultra-rare,Raichu V (Full Art),SWSH09: Brilliant Stars,Ultra Rare,5.92
+2026-11-26,342,pokemon-swsh03-darkness-ablaze-butterfree-vmax-ultra-rare,Butterfree VMAX,SWSH03: Darkness Ablaze,Ultra Rare,5.92
+2026-11-26,343,pokemon-swsh05-battle-styles-bruno-secret-secret-rare,Bruno (Secret),SWSH05: Battle Styles,Secret Rare,5.91
+2026-11-26,344,pokemon-swsh11-lost-origin-magnezone-vstar-secret-secret-rare,Magnezone VSTAR (Secret),SWSH11: Lost Origin,Secret Rare,5.91
+2026-11-26,345,pokemon-swsh09-brilliant-stars-whimsicott-vstar-secret-secret-rare,Whimsicott VSTAR (Secret),SWSH09: Brilliant Stars,Secret Rare,5.89
+2026-11-26,346,pokemon-shining-fates-ditto-vmax-ultra-rare,Ditto VMAX,Shining Fates,Ultra Rare,5.85
+2026-11-26,347,pokemon-champion-s-path-alcremie-vmax-ultra-rare,Alcremie VMAX,Champion's Path,Ultra Rare,5.85
+2026-11-26,348,pokemon-swsh08-fusion-strike-fire-energy-secret-secret-rare,Fire Energy (Secret),SWSH08: Fusion Strike,Secret Rare,5.79
+2026-11-26,349,pokemon-swsh06-chilling-reign-metagross-v-full-art-ultra-rare,Metagross V (Full Art),SWSH06: Chilling Reign,Ultra Rare,5.78
+2026-11-26,350,pokemon-swsh04-vivid-voltage-leon-secret-secret-rare,Leon (Secret),SWSH04: Vivid Voltage,Secret Rare,5.75
+2026-11-26,351,pokemon-swsh11-lost-origin-drapion-vstar-secret-secret-rare,Drapion VSTAR (Secret),SWSH11: Lost Origin,Secret Rare,5.7
+2026-11-26,352,pokemon-swsh07-evolving-skies-duraludon-vmax-secret-secret-rare,Duraludon VMAX (Secret),SWSH07: Evolving Skies,Secret Rare,5.68
+2026-11-26,353,pokemon-swsh02-rebel-clash-toxtricity-v-full-art-ultra-rare,Toxtricity V (Full Art),SWSH02: Rebel Clash,Ultra Rare,5.68
+2026-11-26,354,pokemon-swsh07-evolving-skies-raihan-full-art-ultra-rare,Raihan (Full Art),SWSH07: Evolving Skies,Ultra Rare,5.68
+2026-11-26,355,pokemon-swsh07-evolving-skies-noivern-v-full-art-ultra-rare,Noivern V (Full Art),SWSH07: Evolving Skies,Ultra Rare,5.66
+2026-11-26,356,pokemon-swsh07-evolving-skies-zinnia-s-resolve-full-art-ultra-rare,Zinnia's Resolve (Full Art),SWSH07: Evolving Skies,Ultra Rare,5.65
+2026-11-26,357,pokemon-swsh10-astral-radiance-gardenia-s-vigor-secret-secret-rare,Gardenia's Vigor (Secret),SWSH10: Astral Radiance,Secret Rare,5.65
+2026-11-26,358,pokemon-swsh01-sword-shield-base-set-wobbuffet-v-full-art-ultra-rare,Wobbuffet V (Full Art),SWSH01: Sword & Shield Base Set,Ultra Rare,5.58
+2026-11-26,359,pokemon-swsh06-chilling-reign-brawly-secret-secret-rare,Brawly (Secret),SWSH06: Chilling Reign,Secret Rare,5.57
+2026-11-26,360,pokemon-swsh06-chilling-reign-galarian-slowking-v-full-art-ultra-rare,Galarian Slowking V (Full Art),SWSH06: Chilling Reign,Ultra Rare,5.56
+2026-11-26,361,pokemon-swsh09-brilliant-stars-cynthia-s-ambition-secret-secret-rare,Cynthia's Ambition (Secret),SWSH09: Brilliant Stars,Secret Rare,5.56
+2026-11-26,362,pokemon-swsh04-vivid-voltage-allister-full-art-ultra-rare,Allister (Full Art),SWSH04: Vivid Voltage,Ultra Rare,5.52
+2026-11-26,363,pokemon-swsh12-silver-tempest-candice-full-art-ultra-rare,Candice (Full Art),SWSH12: Silver Tempest,Ultra Rare,5.51
+2026-11-26,364,pokemon-swsh04-vivid-voltage-orbeetle-vmax-secret-secret-rare,Orbeetle VMAX (Secret),SWSH04: Vivid Voltage,Secret Rare,5.5
+2026-11-26,365,pokemon-swsh06-chilling-reign-flannery-secret-secret-rare,Flannery (Secret),SWSH06: Chilling Reign,Secret Rare,5.47
+2026-11-26,366,pokemon-celebrations-surfing-pikachu-vmax-ultra-rare,Surfing Pikachu VMAX,Celebrations,Ultra Rare,5.46
+2026-11-26,367,pokemon-swsh10-astral-radiance-temple-of-sinnoh-secret-secret-rare,Temple of Sinnoh (Secret),SWSH10: Astral Radiance,Secret Rare,5.46
+2026-11-26,368,pokemon-swsh04-vivid-voltage-zacian-amazing-rare,Zacian,SWSH04: Vivid Voltage,Amazing Rare,5.45
+2026-11-26,369,pokemon-swsh11-lost-origin-gengar-holo-rare,Gengar,SWSH11: Lost Origin,Holo Rare,5.45
+2026-11-26,370,pokemon-swsh07-evolving-skies-code-card-mewtwo-v-union-special-collection-code-card,Code Card - Mewtwo V-UNION Special Collection,SWSH07: Evolving Skies,Code Card,5.44
+2026-11-26,371,pokemon-pokemon-go-ditto-holo-rare,Ditto,Pokemon GO,Holo Rare,5.42
+2026-11-26,372,pokemon-swsh02-rebel-clash-malamar-v-full-art-ultra-rare,Malamar V (Full Art),SWSH02: Rebel Clash,Ultra Rare,5.41
+2026-11-26,373,pokemon-swsh06-chilling-reign-agatha-full-art-ultra-rare,Agatha (Full Art),SWSH06: Chilling Reign,Ultra Rare,5.41
+2026-11-26,374,pokemon-swsh06-chilling-reign-shadow-rider-calyrex-v-full-art-ultra-rare,Shadow Rider Calyrex V (Full Art),SWSH06: Chilling Reign,Ultra Rare,5.41
+2026-11-26,375,pokemon-swsh10-astral-radiance-luxray-v-full-art-ultra-rare,Luxray V (Full Art),SWSH10: Astral Radiance,Ultra Rare,5.4
+2026-11-26,376,pokemon-swsh08-fusion-strike-sandaconda-v-alternate-full-art-ultra-rare,Sandaconda V (Alternate Full Art),SWSH08: Fusion Strike,Ultra Rare,5.39
+2026-11-26,377,pokemon-swsh06-chilling-reign-melony-full-art-ultra-rare,Melony (Full Art),SWSH06: Chilling Reign,Ultra Rare,5.38
+2026-11-26,378,pokemon-swsh06-chilling-reign-bronzong-secret-secret-rare,Bronzong (Secret),SWSH06: Chilling Reign,Secret Rare,5.35
+2026-11-26,379,pokemon-shining-fates-alcremie-v-full-art-ultra-rare,Alcremie V (Full Art),Shining Fates,Ultra Rare,5.34
+2026-11-26,380,pokemon-swsh12-silver-tempest-candice-secret-secret-rare,Candice (Secret),SWSH12: Silver Tempest,Secret Rare,5.33
+2026-11-26,381,pokemon-swsh02-rebel-clash-scoop-up-net-secret-secret-rare,Scoop Up Net (Secret),SWSH02: Rebel Clash,Secret Rare,5.29
+2026-11-26,382,pokemon-swsh12-silver-tempest-lance-secret-secret-rare,Lance (Secret),SWSH12: Silver Tempest,Secret Rare,5.26
+2026-11-26,383,pokemon-swsh06-chilling-reign-agatha-secret-secret-rare,Agatha (Secret),SWSH06: Chilling Reign,Secret Rare,5.26
+2026-11-26,384,pokemon-pokemon-go-mewtwo-v-ultra-rare,Mewtwo V,Pokemon GO,Ultra Rare,5.26
+2026-11-26,385,pokemon-swsh11-lost-origin-pikachu-common,Pikachu,SWSH11: Lost Origin,Common,5.24
+2026-11-26,386,pokemon-swsh03-darkness-ablaze-coalossal-secret-secret-rare,Coalossal (Secret),SWSH03: Darkness Ablaze,Secret Rare,5.24
+2026-11-26,387,pokemon-pokemon-go-dragonite-v-ultra-rare,Dragonite V,Pokemon GO,Ultra Rare,5.23
+2026-11-26,388,pokemon-swsh01-sword-shield-base-set-galarian-rapidash-rare,Galarian Rapidash,SWSH01: Sword & Shield Base Set,Rare,5.21
+2026-11-26,389,pokemon-swsh11-lost-origin-volo-secret-secret-rare,Volo (Secret),SWSH11: Lost Origin,Secret Rare,5.17
+2026-11-26,390,pokemon-swsh12-silver-tempest-energy-switch-secret-secret-rare,Energy Switch (Secret),SWSH12: Silver Tempest,Secret Rare,5.16
+2026-11-26,391,pokemon-swsh04-vivid-voltage-allister-secret-secret-rare,Allister (Secret),SWSH04: Vivid Voltage,Secret Rare,5.13
+2026-11-26,392,pokemon-swsh06-chilling-reign-ice-rider-calyrex-v-full-art-ultra-rare,Ice Rider Calyrex V (Full Art),SWSH06: Chilling Reign,Ultra Rare,5.12
+2026-11-26,393,pokemon-celebrations-flying-pikachu-vmax-ultra-rare,Flying Pikachu VMAX,Celebrations,Ultra Rare,5.1
+2026-11-26,394,pokemon-swsh05-battle-styles-necrozma-v-full-art-ultra-rare,Necrozma V (Full Art),SWSH05: Battle Styles,Ultra Rare,5.09
+2026-11-26,395,pokemon-swsh08-fusion-strike-elesa-s-sparkle-secret-secret-rare,Elesa's Sparkle (Secret),SWSH08: Fusion Strike,Secret Rare,5.08
+2026-11-26,396,pokemon-swsh01-sword-shield-base-set-torkoal-v-full-art-ultra-rare,Torkoal V (Full Art),SWSH01: Sword & Shield Base Set,Ultra Rare,5.08
+2026-11-26,397,pokemon-swsh10-astral-radiance-hisuian-sneasler-v-full-art-ultra-rare,Hisuian Sneasler V (Full Art),SWSH10: Astral Radiance,Ultra Rare,5.01
+2026-11-26,398,pokemon-swsh12-silver-tempest-hisuian-arcanine-v-full-art-ultra-rare,Hisuian Arcanine V (Full Art),SWSH12: Silver Tempest,Ultra Rare,5.01
+2026-11-26,399,pokemon-swsh08-fusion-strike-mew-v-ultra-rare,Mew V,SWSH08: Fusion Strike,Ultra Rare,4.99
+2026-11-26,400,pokemon-swsh06-chilling-reign-honey-full-art-ultra-rare,Honey (Full Art),SWSH06: Chilling Reign,Ultra Rare,4.96
+2026-11-26,401,pokemon-swsh06-chilling-reign-siebold-secret-secret-rare,Siebold (Secret),SWSH06: Chilling Reign,Secret Rare,4.96
+2026-11-26,402,pokemon-swsh02-rebel-clash-ninetales-v-ultra-rare,Ninetales V,SWSH02: Rebel Clash,Ultra Rare,4.96
+2026-11-26,403,pokemon-champion-s-path-gardevoir-vmax-ultra-rare,Gardevoir VMAX,Champion's Path,Ultra Rare,4.96
+2026-11-26,404,pokemon-swsh09-brilliant-stars-arceus-vstar-ultra-rare,Arceus VSTAR,SWSH09: Brilliant Stars,Ultra Rare,4.96
+2026-11-26,405,pokemon-swsh02-rebel-clash-tool-scrapper-secret-secret-rare,Tool Scrapper (Secret),SWSH02: Rebel Clash,Secret Rare,4.95
+2026-11-26,406,pokemon-swsh11-lost-origin-lady-secret-secret-rare,Lady (Secret),SWSH11: Lost Origin,Secret Rare,4.93
+2026-11-26,407,pokemon-swsh04-vivid-voltage-togekiss-v-full-art-ultra-rare,Togekiss V (Full Art),SWSH04: Vivid Voltage,Ultra Rare,4.92
+2026-11-26,408,pokemon-swsh01-sword-shield-base-set-snorlax-rare,Snorlax,SWSH01: Sword & Shield Base Set,Rare,4.86
+2026-11-26,409,pokemon-swsh01-sword-shield-base-set-professor-s-research-professor-magnolia-full-art-ultra-rare,Professor's Research [Professor Magnolia] (Full Art),SWSH01: Sword & Shield Base Set,Ultra Rare,4.86
+2026-11-26,410,pokemon-swsh01-sword-shield-base-set-bede-secret-secret-rare,Bede (Secret),SWSH01: Sword & Shield Base Set,Secret Rare,4.84
+2026-11-26,411,pokemon-swsh07-evolving-skies-copycat-secret-secret-rare,Copycat (Secret),SWSH07: Evolving Skies,Secret Rare,4.8
+2026-11-26,412,pokemon-swsh01-sword-shield-base-set-morpeko-vmax-ultra-rare,Morpeko VMAX,SWSH01: Sword & Shield Base Set,Ultra Rare,4.79
+2026-11-26,413,pokemon-swsh10-astral-radiance-jubilife-village-secret-secret-rare,Jubilife Village (Secret),SWSH10: Astral Radiance,Secret Rare,4.75
+2026-11-26,414,pokemon-swsh01-sword-shield-base-set-team-yell-grunt-secret-secret-rare,Team Yell Grunt (Secret),SWSH01: Sword & Shield Base Set,Secret Rare,4.75
+2026-11-26,415,pokemon-swsh02-rebel-clash-toxtricity-vmax-ultra-rare,Toxtricity VMAX,SWSH02: Rebel Clash,Ultra Rare,4.73
+2026-11-26,416,pokemon-swsh10-astral-radiance-adaman-secret-secret-rare,Adaman (Secret),SWSH10: Astral Radiance,Secret Rare,4.71
+2026-11-26,417,pokemon-swsh06-chilling-reign-gengar-holo-rare,Gengar,SWSH06: Chilling Reign,Holo Rare,4.67
+2026-11-26,418,pokemon-swsh08-fusion-strike-shauna-secret-secret-rare,Shauna (Secret),SWSH08: Fusion Strike,Secret Rare,4.65
+2026-11-26,419,pokemon-swsh03-darkness-ablaze-scizor-vmax-ultra-rare,Scizor VMAX,SWSH03: Darkness Ablaze,Ultra Rare,4.63
+2026-11-26,420,pokemon-shining-fates-alcremie-vmax-secret-secret-rare,Alcremie VMAX (Secret),Shining Fates,Secret Rare,4.61
+2026-11-26,421,pokemon-swsh-crown-zenith-friends-in-hisui-full-art-ultra-rare,Friends in Hisui (Full Art),SWSH: Crown Zenith,Ultra Rare,4.59
+2026-11-26,422,pokemon-swsh12-silver-tempest-worker-secret-secret-rare,Worker (Secret),SWSH12: Silver Tempest,Secret Rare,4.58
+2026-11-26,423,pokemon-swsh03-darkness-ablaze-salamence-v-full-art-ultra-rare,Salamence V (Full Art),SWSH03: Darkness Ablaze,Ultra Rare,4.54
+2026-11-26,424,pokemon-swsh04-vivid-voltage-oranguru-secret-secret-rare,Oranguru (Secret),SWSH04: Vivid Voltage,Secret Rare,4.5
+2026-11-26,425,pokemon-swsh07-evolving-skies-garbodor-v-full-art-ultra-rare,Garbodor V (Full Art),SWSH07: Evolving Skies,Ultra Rare,4.49
+2026-11-26,426,pokemon-swsh02-rebel-clash-metapod-uncommon,Metapod,SWSH02: Rebel Clash,Uncommon,4.44
+2026-11-26,427,pokemon-swsh07-evolving-skies-crystal-cave-secret-secret-rare,Crystal Cave (Secret),SWSH07: Evolving Skies,Secret Rare,4.42
+2026-11-26,428,pokemon-swsh11-lost-origin-delphox-v-full-art-ultra-rare,Delphox V (Full Art),SWSH11: Lost Origin,Ultra Rare,4.41
+2026-11-26,429,pokemon-swsh04-vivid-voltage-beauty-secret-secret-rare,Beauty (Secret),SWSH04: Vivid Voltage,Secret Rare,4.41
+2026-11-26,430,pokemon-swsh12-silver-tempest-wallace-secret-secret-rare,Wallace (Secret),SWSH12: Silver Tempest,Secret Rare,4.38
+2026-11-26,431,pokemon-swsh01-sword-shield-base-set-fairy-energy-common,Fairy Energy,SWSH01: Sword & Shield Base Set,Common,4.38
+2026-11-26,432,pokemon-swsh-crown-zenith-darkness-energy-texture-full-art-ultra-rare,Darkness Energy (Texture Full Art),SWSH: Crown Zenith,Ultra Rare,4.37
+2026-11-26,433,pokemon-swsh10-astral-radiance-roxanne-full-art-ultra-rare,Roxanne (Full Art),SWSH10: Astral Radiance,Ultra Rare,4.36
+2026-11-26,434,pokemon-swsh07-evolving-skies-raihan-secret-secret-rare,Raihan (Secret),SWSH07: Evolving Skies,Secret Rare,4.34
+2026-11-26,435,pokemon-swsh02-rebel-clash-dragapult-vmax-ultra-rare,Dragapult VMAX,SWSH02: Rebel Clash,Ultra Rare,4.34
+2026-11-26,436,pokemon-swsh05-battle-styles-single-strike-urshifu-v-full-art-ultra-rare,Single Strike Urshifu V (Full Art),SWSH05: Battle Styles,Ultra Rare,4.34
+2026-11-26,437,pokemon-swsh05-battle-styles-rapid-strike-style-mustard-secret-secret-rare,Rapid Strike Style Mustard (Secret),SWSH05: Battle Styles,Secret Rare,4.32
+2026-11-26,438,pokemon-swsh12-silver-tempest-furisode-girl-full-art-ultra-rare,Furisode Girl (Full Art),SWSH12: Silver Tempest,Ultra Rare,4.3
+2026-11-26,439,pokemon-pokemon-go-conkeldurr-v-alternate-full-art-ultra-rare,Conkeldurr V (Alternate Full Art),Pokemon GO,Ultra Rare,4.3
+2026-11-26,440,pokemon-swsh03-darkness-ablaze-scizor-v-full-art-ultra-rare,Scizor V (Full Art),SWSH03: Darkness Ablaze,Ultra Rare,4.3
+2026-11-26,441,pokemon-swsh02-rebel-clash-dubwool-v-full-art-ultra-rare,Dubwool V (Full Art),SWSH02: Rebel Clash,Ultra Rare,4.28
+2026-11-26,442,pokemon-swsh02-rebel-clash-inteleon-v-full-art-ultra-rare,Inteleon V (Full Art),SWSH02: Rebel Clash,Ultra Rare,4.26
+2026-11-26,443,pokemon-swsh11-lost-origin-fantina-secret-secret-rare,Fantina (Secret),SWSH11: Lost Origin,Secret Rare,4.26
+2026-11-26,444,pokemon-swsh12-silver-tempest-brandon-secret-secret-rare,Brandon (Secret),SWSH12: Silver Tempest,Secret Rare,4.26
+2026-11-26,445,pokemon-shining-fates-morpeko-vmax-ultra-rare,Morpeko VMAX,Shining Fates,Ultra Rare,4.26
+2026-11-26,446,pokemon-swsh10-astral-radiance-hisuian-lilligant-v-full-art-ultra-rare,Hisuian Lilligant V (Full Art),SWSH10: Astral Radiance,Ultra Rare,4.25
+2026-11-26,447,pokemon-swsh07-evolving-skies-golurk-v-full-art-ultra-rare,Golurk V (Full Art),SWSH07: Evolving Skies,Ultra Rare,4.24
+2026-11-26,448,pokemon-swsh07-evolving-skies-dracozolt-v-full-art-ultra-rare,Dracozolt V (Full Art),SWSH07: Evolving Skies,Ultra Rare,4.24
+2026-11-26,449,pokemon-swsh06-chilling-reign-peony-secret-secret-rare,Peony (Secret),SWSH06: Chilling Reign,Secret Rare,4.23
+2026-11-26,450,pokemon-swsh08-fusion-strike-sidney-secret-secret-rare,Sidney (Secret),SWSH08: Fusion Strike,Secret Rare,4.22
+2026-11-26,451,pokemon-swsh-crown-zenith-leafeon-vstar-ultra-rare,Leafeon VSTAR,SWSH: Crown Zenith,Ultra Rare,4.19
+2026-11-26,452,pokemon-swsh06-chilling-reign-blaziken-vmax-ultra-rare,Blaziken VMAX,SWSH06: Chilling Reign,Ultra Rare,4.19
+2026-11-26,453,pokemon-swsh06-chilling-reign-fog-crystal-secret-secret-rare,Fog Crystal (Secret),SWSH06: Chilling Reign,Secret Rare,4.18
+2026-11-26,454,pokemon-swsh02-rebel-clash-milotic-v-ultra-rare,Milotic V,SWSH02: Rebel Clash,Ultra Rare,4.18
+2026-11-26,455,pokemon-pokemon-go-dragonite-vstar-ultra-rare,Dragonite VSTAR,Pokemon GO,Ultra Rare,4.16
+2026-11-26,456,pokemon-swsh04-vivid-voltage-steelix-v-full-art-ultra-rare,Steelix V (Full Art),SWSH04: Vivid Voltage,Ultra Rare,4.13
+2026-11-26,457,pokemon-swsh01-sword-shield-base-set-professor-s-research-professor-magnolia-secret-secret-rare,Professor's Research [Professor Magnolia] (Secret),SWSH01: Sword & Shield Base Set,Secret Rare,4.13
+2026-11-26,458,pokemon-swsh09-brilliant-stars-mimikyu-v-ultra-rare,Mimikyu V,SWSH09: Brilliant Stars,Ultra Rare,4.12
+2026-11-26,459,pokemon-swsh10-astral-radiance-kamado-secret-secret-rare,Kamado (Secret),SWSH10: Astral Radiance,Secret Rare,4.12
+2026-11-26,460,pokemon-swsh10-astral-radiance-cyllene-secret-secret-rare,Cyllene (Secret),SWSH10: Astral Radiance,Secret Rare,4.11
+2026-11-26,461,pokemon-swsh01-sword-shield-base-set-ordinary-rod-secret-secret-rare,Ordinary Rod (Secret),SWSH01: Sword & Shield Base Set,Secret Rare,4.09
+2026-11-26,462,pokemon-swsh01-sword-shield-base-set-zamazenta-v-full-art-ultra-rare,Zamazenta V (Full Art),SWSH01: Sword & Shield Base Set,Ultra Rare,4.09
+2026-11-26,463,pokemon-swsh11-lost-origin-lady-full-art-ultra-rare,Lady (Full Art),SWSH11: Lost Origin,Ultra Rare,4.09
+2026-11-26,464,pokemon-swsh02-rebel-clash-falinks-v-full-art-ultra-rare,Falinks V (Full Art),SWSH02: Rebel Clash,Ultra Rare,4.09
+2026-11-26,465,pokemon-swsh10-astral-radiance-beedrill-v-full-art-ultra-rare,Beedrill V (Full Art),SWSH10: Astral Radiance,Ultra Rare,4.09
+2026-11-26,466,pokemon-pokemon-go-charizard-holo-rare,Charizard,Pokemon GO,Holo Rare,4.05
+2026-11-26,467,pokemon-swsh05-battle-styles-korrina-s-focus-full-art-ultra-rare,Korrina's Focus (Full Art),SWSH05: Battle Styles,Ultra Rare,4.04
+2026-11-26,468,pokemon-swsh02-rebel-clash-snorlax-rare,Snorlax,SWSH02: Rebel Clash,Rare,3.99
+2026-11-26,469,pokemon-champion-s-path-gardevoir-v-full-art-ultra-rare,Gardevoir V (Full Art),Champion's Path,Ultra Rare,3.98
+2026-11-26,470,pokemon-swsh04-vivid-voltage-alakazam-v-full-art-ultra-rare,Alakazam V (Full Art),SWSH04: Vivid Voltage,Ultra Rare,3.97
+2026-11-26,471,pokemon-swsh11-lost-origin-arezu-secret-secret-rare,Arezu (Secret),SWSH11: Lost Origin,Secret Rare,3.97
+2026-11-26,472,pokemon-swsh05-battle-styles-single-strike-style-mustard-secret-secret-rare,Single Strike Style Mustard (Secret),SWSH05: Battle Styles,Secret Rare,3.95
+2026-11-26,473,pokemon-swsh05-battle-styles-flapple-v-full-art-ultra-rare,Flapple V (Full Art),SWSH05: Battle Styles,Ultra Rare,3.95
+2026-11-26,474,pokemon-swsh05-battle-styles-rapid-strike-urshifu-v-full-art-ultra-rare,Rapid Strike Urshifu V (Full Art),SWSH05: Battle Styles,Ultra Rare,3.93
+2026-11-26,475,pokemon-swsh07-evolving-skies-lycanroc-v-full-art-ultra-rare,Lycanroc V (Full Art),SWSH07: Evolving Skies,Ultra Rare,3.92
+2026-11-26,476,pokemon-swsh07-evolving-skies-stormy-mountains-secret-secret-rare,Stormy Mountains (Secret),SWSH07: Evolving Skies,Secret Rare,3.87
+2026-11-26,477,pokemon-swsh10-astral-radiance-zisu-secret-secret-rare,Zisu (Secret),SWSH10: Astral Radiance,Secret Rare,3.85
+2026-11-26,478,pokemon-swsh04-vivid-voltage-talonflame-v-full-art-ultra-rare,Talonflame V (Full Art),SWSH04: Vivid Voltage,Ultra Rare,3.82
+2026-11-26,479,pokemon-swsh06-chilling-reign-celebi-vmax-ultra-rare,Celebi VMAX,SWSH06: Chilling Reign,Ultra Rare,3.82
+2026-11-26,480,pokemon-swsh07-evolving-skies-turffield-stadium-secret-secret-rare,Turffield Stadium (Secret),SWSH07: Evolving Skies,Secret Rare,3.81
+2026-11-26,481,pokemon-swsh03-darkness-ablaze-eternatus-vmax-ultra-rare,Eternatus VMAX,SWSH03: Darkness Ablaze,Ultra Rare,3.79
+2026-11-26,482,pokemon-swsh08-fusion-strike-chili-cilan-cress-secret-secret-rare,Chili & Cilan & Cress (Secret),SWSH08: Fusion Strike,Secret Rare,3.78
+2026-11-26,483,pokemon-swsh07-evolving-skies-leafeon-v-ultra-rare,Leafeon V,SWSH07: Evolving Skies,Ultra Rare,3.77
+2026-11-26,484,pokemon-swsh08-fusion-strike-dancer-secret-secret-rare,Dancer (Secret),SWSH08: Fusion Strike,Secret Rare,3.77
+2026-11-26,485,pokemon-swsh08-fusion-strike-chandelure-v-full-art-ultra-rare,Chandelure V (Full Art),SWSH08: Fusion Strike,Ultra Rare,3.76
+2026-11-26,486,pokemon-swsh04-vivid-voltage-opal-secret-secret-rare,Opal (Secret),SWSH04: Vivid Voltage,Secret Rare,3.73
+2026-11-26,487,pokemon-swsh04-vivid-voltage-charizard-rare,Charizard,SWSH04: Vivid Voltage,Rare,3.72
+2026-11-26,488,pokemon-celebrations-pikachu-holo-rare,Pikachu,Celebrations,Holo Rare,3.71
+2026-11-26,489,pokemon-swsh04-vivid-voltage-zamazenta-amazing-rare,Zamazenta,SWSH04: Vivid Voltage,Amazing Rare,3.67
+2026-11-26,490,pokemon-swsh10-astral-radiance-grant-secret-secret-rare,Grant (Secret),SWSH10: Astral Radiance,Secret Rare,3.65
+2026-11-26,491,pokemon-swsh12-silver-tempest-unown-v-full-art-ultra-rare,Unown V (Full Art),SWSH12: Silver Tempest,Ultra Rare,3.65
+2026-11-26,492,pokemon-swsh06-chilling-reign-liepard-v-full-art-ultra-rare,Liepard V (Full Art),SWSH06: Chilling Reign,Ultra Rare,3.63
+2026-11-26,493,pokemon-swsh08-fusion-strike-schoolboy-secret-secret-rare,Schoolboy (Secret),SWSH08: Fusion Strike,Secret Rare,3.6
+2026-11-26,494,pokemon-swsh08-fusion-strike-elesa-s-sparkle-full-art-ultra-rare,Elesa's Sparkle (Full Art),SWSH08: Fusion Strike,Ultra Rare,3.58
+2026-11-26,495,pokemon-shining-fates-kyogre-amazing-rare,Kyogre,Shining Fates,Amazing Rare,3.58
+2026-11-26,496,pokemon-swsh11-lost-origin-miss-fortune-sisters-secret-secret-rare,Miss Fortune Sisters (Secret),SWSH11: Lost Origin,Secret Rare,3.56
+2026-11-26,497,pokemon-swsh-crown-zenith-psychic-energy-texture-full-art-ultra-rare,Psychic Energy (Texture Full Art),SWSH: Crown Zenith,Ultra Rare,3.55
+2026-11-26,498,pokemon-shining-fates-ball-guy-full-art-ultra-rare,Ball Guy (Full Art),Shining Fates,Ultra Rare,3.53
+2026-11-26,499,pokemon-swsh06-chilling-reign-avery-full-art-ultra-rare,Avery (Full Art),SWSH06: Chilling Reign,Ultra Rare,3.52
+2026-11-26,500,pokemon-champion-s-path-lucario-v-ultra-rare,Lucario V,Champion's Path,Ultra Rare,3.5
+2026-11-26,501,pokemon-swsh09-brilliant-stars-roseanne-s-backup-secret-secret-rare,Roseanne's Backup (Secret),SWSH09: Brilliant Stars,Secret Rare,3.49
+2026-11-26,502,pokemon-swsh10-astral-radiance-starmie-v-full-art-ultra-rare,Starmie V (Full Art),SWSH10: Astral Radiance,Ultra Rare,3.49
+2026-11-26,503,pokemon-swsh03-darkness-ablaze-pokemon-breeder-s-nurturing-secret-secret-rare,Pokemon Breeder's Nurturing (Secret),SWSH03: Darkness Ablaze,Secret Rare,3.47
+2026-11-26,504,pokemon-swsh03-darkness-ablaze-lugia-rare,Lugia,SWSH03: Darkness Ablaze,Rare,3.47
+2026-11-26,505,pokemon-swsh12-silver-tempest-brandon-full-art-ultra-rare,Brandon (Full Art),SWSH12: Silver Tempest,Ultra Rare,3.47
+2026-11-26,506,pokemon-swsh10-astral-radiance-adaman-full-art-ultra-rare,Adaman (Full Art),SWSH10: Astral Radiance,Ultra Rare,3.46
+2026-11-26,507,pokemon-swsh08-fusion-strike-schoolgirl-secret-secret-rare,Schoolgirl (Secret),SWSH08: Fusion Strike,Secret Rare,3.45
+2026-11-26,508,pokemon-swsh04-vivid-voltage-snorlax-holo-rare,Snorlax,SWSH04: Vivid Voltage,Holo Rare,3.44
+2026-11-26,509,pokemon-swsh07-evolving-skies-gordie-secret-secret-rare,Gordie (Secret),SWSH07: Evolving Skies,Secret Rare,3.43
+2026-11-26,510,pokemon-swsh07-evolving-skies-eevee-common,Eevee,SWSH07: Evolving Skies,Common,3.43
+2026-11-26,511,pokemon-swsh02-rebel-clash-rillaboom-v-full-art-ultra-rare,Rillaboom V (Full Art),SWSH02: Rebel Clash,Ultra Rare,3.41
+2026-11-26,512,pokemon-swsh11-lost-origin-colress-s-experiment-secret-secret-rare,Colress's Experiment (Secret),SWSH11: Lost Origin,Secret Rare,3.38
+2026-11-26,513,pokemon-swsh02-rebel-clash-milo-full-art-ultra-rare,Milo (Full Art),SWSH02: Rebel Clash,Ultra Rare,3.38
+2026-11-26,514,pokemon-swsh05-battle-styles-stoutland-v-full-art-ultra-rare,Stoutland V (Full Art),SWSH05: Battle Styles,Ultra Rare,3.38
+2026-11-26,515,pokemon-swsh12-silver-tempest-omastar-v-full-art-ultra-rare,Omastar V (Full Art),SWSH12: Silver Tempest,Ultra Rare,3.37
+2026-11-26,516,pokemon-swsh11-lost-origin-iscan-secret-secret-rare,Iscan (Secret),SWSH11: Lost Origin,Secret Rare,3.35
+2026-11-26,517,pokemon-swsh10-astral-radiance-choy-secret-secret-rare,Choy (Secret),SWSH10: Astral Radiance,Secret Rare,3.35
+2026-11-26,518,pokemon-swsh11-lost-origin-thorton-secret-secret-rare,Thorton (Secret),SWSH11: Lost Origin,Secret Rare,3.34
+2026-11-26,519,pokemon-swsh05-battle-styles-victini-vmax-ultra-rare,Victini VMAX,SWSH05: Battle Styles,Ultra Rare,3.33
+2026-11-26,520,pokemon-swsh-crown-zenith-water-energy-texture-full-art-ultra-rare,Water Energy (Texture Full Art),SWSH: Crown Zenith,Ultra Rare,3.33
+2026-11-26,521,pokemon-swsh07-evolving-skies-trevenant-v-full-art-ultra-rare,Trevenant V (Full Art),SWSH07: Evolving Skies,Ultra Rare,3.31
+2026-11-26,522,pokemon-swsh03-darkness-ablaze-salamence-vmax-ultra-rare,Salamence VMAX,SWSH03: Darkness Ablaze,Ultra Rare,3.3
+2026-11-26,523,pokemon-swsh12-silver-tempest-lance-full-art-ultra-rare,Lance (Full Art),SWSH12: Silver Tempest,Ultra Rare,3.3
+2026-11-26,524,pokemon-swsh08-fusion-strike-pikachu-v-ultra-rare,Pikachu V,SWSH08: Fusion Strike,Ultra Rare,3.29
+2026-11-26,525,pokemon-swsh08-fusion-strike-greninja-v-ultra-rare,Greninja V,SWSH08: Fusion Strike,Ultra Rare,3.27
+2026-11-26,526,pokemon-swsh04-vivid-voltage-zarude-v-full-art-ultra-rare,Zarude V (Full Art),SWSH04: Vivid Voltage,Ultra Rare,3.27
+2026-11-26,527,pokemon-champion-s-path-piers-secret-secret-rare,Piers (Secret),Champion's Path,Secret Rare,3.27
+2026-11-26,528,pokemon-swsh10-astral-radiance-double-turbo-energy-secret-secret-rare,Double Turbo Energy (Secret),SWSH10: Astral Radiance,Secret Rare,3.26
+2026-11-26,529,pokemon-swsh04-vivid-voltage-aegislash-v-full-art-ultra-rare,Aegislash V (Full Art),SWSH04: Vivid Voltage,Ultra Rare,3.24
+2026-11-26,530,pokemon-swsh11-lost-origin-arezu-full-art-ultra-rare,Arezu (Full Art),SWSH11: Lost Origin,Ultra Rare,3.23
+2026-11-26,531,pokemon-swsh04-vivid-voltage-beauty-full-art-ultra-rare,Beauty (Full Art),SWSH04: Vivid Voltage,Ultra Rare,3.21
+2026-11-26,532,pokemon-swsh02-rebel-clash-boltund-v-full-art-ultra-rare,Boltund V (Full Art),SWSH02: Rebel Clash,Ultra Rare,3.19
+2026-11-26,533,pokemon-swsh02-rebel-clash-cinderace-vmax-ultra-rare,Cinderace VMAX,SWSH02: Rebel Clash,Ultra Rare,3.19
+2026-11-26,534,pokemon-swsh03-darkness-ablaze-rose-secret-secret-rare,Rose (Secret),SWSH03: Darkness Ablaze,Secret Rare,3.19
+2026-11-26,535,pokemon-swsh10-astral-radiance-radiant-greninja-radiant-rare,Radiant Greninja,SWSH10: Astral Radiance,Radiant Rare,3.18
+2026-11-26,536,pokemon-swsh08-fusion-strike-genesect-v-full-art-ultra-rare,Genesect V (Full Art),SWSH08: Fusion Strike,Ultra Rare,3.15
+2026-11-26,537,pokemon-swsh01-sword-shield-base-set-dhelmise-v-full-art-ultra-rare,Dhelmise V (Full Art),SWSH01: Sword & Shield Base Set,Ultra Rare,3.12
+2026-11-26,538,pokemon-swsh01-sword-shield-base-set-team-yell-grunt-full-art-ultra-rare,Team Yell Grunt (Full Art),SWSH01: Sword & Shield Base Set,Ultra Rare,3.12
+2026-11-26,539,pokemon-swsh06-chilling-reign-peony-full-art-ultra-rare,Peony (Full Art),SWSH06: Chilling Reign,Ultra Rare,3.09
+2026-11-26,540,pokemon-swsh08-fusion-strike-chandelure-vmax-ultra-rare,Chandelure VMAX,SWSH08: Fusion Strike,Ultra Rare,3.09
+2026-11-26,541,pokemon-swsh11-lost-origin-kyurem-v-full-art-ultra-rare,Kyurem V (Full Art),SWSH11: Lost Origin,Ultra Rare,3.08
+2026-11-26,542,pokemon-swsh12-silver-tempest-ho-oh-v-ultra-rare,Ho-Oh V,SWSH12: Silver Tempest,Ultra Rare,3.05
+2026-11-26,543,pokemon-swsh05-battle-styles-mimikyu-v-ultra-rare,Mimikyu V,SWSH05: Battle Styles,Ultra Rare,3.03
+2026-11-26,544,pokemon-swsh08-fusion-strike-shauna-full-art-ultra-rare,Shauna (Full Art),SWSH08: Fusion Strike,Ultra Rare,3.02
+2026-11-26,545,pokemon-swsh06-chilling-reign-siebold-full-art-ultra-rare,Siebold (Full Art),SWSH06: Chilling Reign,Ultra Rare,3.01
+2026-11-26,546,pokemon-champion-s-path-kabu-secret-secret-rare,Kabu (Secret),Champion's Path,Secret Rare,3.0
+2026-11-26,547,pokemon-pokemon-go-lure-module-secret-secret-rare,Lure Module (Secret),Pokemon GO,Secret Rare,3.0
+2026-11-26,548,pokemon-swsh05-battle-styles-kricketune-v-full-art-ultra-rare,Kricketune V (Full Art),SWSH05: Battle Styles,Ultra Rare,2.99
+2026-11-26,549,pokemon-swsh01-sword-shield-base-set-bede-full-art-ultra-rare,Bede (Full Art),SWSH01: Sword & Shield Base Set,Ultra Rare,2.98
+2026-11-26,550,pokemon-swsh-crown-zenith-metal-energy-texture-full-art-ultra-rare,Metal Energy (Texture Full Art),SWSH: Crown Zenith,Ultra Rare,2.96
+2026-11-26,551,pokemon-pokemon-go-egg-incubator-secret-secret-rare,Egg Incubator (Secret),Pokemon GO,Secret Rare,2.94
+2026-11-26,552,pokemon-swsh11-lost-origin-miss-fortune-sisters-full-art-ultra-rare,Miss Fortune Sisters (Full Art),SWSH11: Lost Origin,Ultra Rare,2.93
+2026-11-26,553,pokemon-swsh01-sword-shield-base-set-pikachu-common,Pikachu,SWSH01: Sword & Shield Base Set,Common,2.93
+2026-11-26,554,pokemon-swsh07-evolving-skies-glaceon-v-ultra-rare,Glaceon V,SWSH07: Evolving Skies,Ultra Rare,2.9
+2026-11-26,555,pokemon-celebrations-code-card-celebrations-ultra-premium-collection-code-card,Code Card - Celebrations Ultra-Premium Collection,Celebrations,Code Card,2.88
+2026-11-26,556,pokemon-swsh05-battle-styles-tapu-koko-v-full-art-ultra-rare,Tapu Koko V (Full Art),SWSH05: Battle Styles,Ultra Rare,2.88
+2026-11-26,557,pokemon-swsh09-brilliant-stars-cheren-s-care-secret-secret-rare,Cheren's Care (Secret),SWSH09: Brilliant Stars,Secret Rare,2.87
+2026-11-26,558,pokemon-swsh07-evolving-skies-arctovish-v-full-art-ultra-rare,Arctovish V (Full Art),SWSH07: Evolving Skies,Ultra Rare,2.83
+2026-11-26,559,pokemon-swsh06-chilling-reign-metagross-vmax-ultra-rare,Metagross VMAX,SWSH06: Chilling Reign,Ultra Rare,2.83
+2026-11-26,560,pokemon-swsh01-sword-shield-base-set-lapras-v-ultra-rare,Lapras V,SWSH01: Sword & Shield Base Set,Ultra Rare,2.83
+2026-11-26,561,pokemon-swsh07-evolving-skies-espeon-v-ultra-rare,Espeon V,SWSH07: Evolving Skies,Ultra Rare,2.82
+2026-11-26,562,pokemon-swsh02-rebel-clash-spiritomb-rare,Spiritomb,SWSH02: Rebel Clash,Rare,2.81
+2026-11-26,563,pokemon-swsh-crown-zenith-fighting-energy-texture-full-art-ultra-rare,Fighting Energy (Texture Full Art),SWSH: Crown Zenith,Ultra Rare,2.8
+2026-11-26,564,pokemon-swsh09-brilliant-stars-magma-basin-secret-secret-rare,Magma Basin (Secret),SWSH09: Brilliant Stars,Secret Rare,2.79
+2026-11-26,565,pokemon-swsh11-lost-origin-gallade-v-full-art-ultra-rare,Gallade V (Full Art),SWSH11: Lost Origin,Ultra Rare,2.77
+2026-11-26,566,pokemon-celebrations-flying-pikachu-v-ultra-rare,Flying Pikachu V,Celebrations,Ultra Rare,2.77
+2026-11-26,567,pokemon-swsh11-lost-origin-hisuian-goodra-v-full-art-ultra-rare,Hisuian Goodra V (Full Art),SWSH11: Lost Origin,Ultra Rare,2.77
+2026-11-26,568,pokemon-swsh10-astral-radiance-luxray-v-ultra-rare,Luxray V,SWSH10: Astral Radiance,Ultra Rare,2.76
+2026-11-26,569,pokemon-swsh09-brilliant-stars-kindler-secret-secret-rare,Kindler (Secret),SWSH09: Brilliant Stars,Secret Rare,2.75
+2026-11-26,570,pokemon-swsh02-rebel-clash-arcanine-rare,Arcanine,SWSH02: Rebel Clash,Rare,2.75
+2026-11-26,571,pokemon-swsh-crown-zenith-zeraora-vmax-ultra-rare,Zeraora VMAX,SWSH: Crown Zenith,Ultra Rare,2.75
+2026-11-26,572,pokemon-shining-fates-reshiram-amazing-rare,Reshiram,Shining Fates,Amazing Rare,2.73
+2026-11-26,573,pokemon-swsh03-darkness-ablaze-crobat-v-full-art-ultra-rare,Crobat V (Full Art),SWSH03: Darkness Ablaze,Ultra Rare,2.72
+2026-11-26,574,pokemon-swsh09-brilliant-stars-arceus-v-ultra-rare,Arceus V,SWSH09: Brilliant Stars,Ultra Rare,2.71
+2026-11-26,575,pokemon-swsh06-chilling-reign-tornadus-v-full-art-ultra-rare,Tornadus V (Full Art),SWSH06: Chilling Reign,Ultra Rare,2.71
+2026-11-26,576,pokemon-swsh01-sword-shield-base-set-psychic-energy-common,Psychic Energy,SWSH01: Sword & Shield Base Set,Common,2.71
+2026-11-26,577,pokemon-swsh11-lost-origin-collapsed-stadium-secret-secret-rare,Collapsed Stadium (Secret),SWSH11: Lost Origin,Secret Rare,2.71
+2026-11-26,578,pokemon-champion-s-path-venusaur-v-ultra-rare,Venusaur V,Champion's Path,Ultra Rare,2.7
+2026-11-26,579,pokemon-swsh11-lost-origin-aerodactyl-v-full-art-ultra-rare,Aerodactyl V (Full Art),SWSH11: Lost Origin,Ultra Rare,2.67
+2026-11-26,580,pokemon-swsh11-lost-origin-pidgeot-v-full-art-ultra-rare,Pidgeot V (Full Art),SWSH11: Lost Origin,Ultra Rare,2.65
+2026-11-26,581,pokemon-swsh08-fusion-strike-wigglytuff-uncommon,Wigglytuff,SWSH08: Fusion Strike,Uncommon,2.64
+2026-11-26,582,pokemon-swsh02-rebel-clash-twin-energy-secret-secret-rare,Twin Energy (Secret),SWSH02: Rebel Clash,Secret Rare,2.64
+2026-11-26,583,pokemon-swsh10-astral-radiance-trekking-shoes-secret-secret-rare,Trekking Shoes (Secret),SWSH10: Astral Radiance,Secret Rare,2.62
+2026-11-26,584,pokemon-swsh10-astral-radiance-hisuian-samurott-v-full-art-ultra-rare,Hisuian Samurott V (Full Art),SWSH10: Astral Radiance,Ultra Rare,2.61
+2026-11-26,585,pokemon-celebrations-surfing-pikachu-v-ultra-rare,Surfing Pikachu V,Celebrations,Ultra Rare,2.61
+2026-11-26,586,pokemon-swsh11-lost-origin-dark-patch-secret-secret-rare,Dark Patch (Secret),SWSH11: Lost Origin,Secret Rare,2.58
+2026-11-26,587,pokemon-swsh01-sword-shield-base-set-evolution-incense-uncommon,Evolution Incense,SWSH01: Sword & Shield Base Set,Uncommon,2.57
+2026-11-26,588,pokemon-swsh12-silver-tempest-regidrago-v-full-art-ultra-rare,Regidrago V (Full Art),SWSH12: Silver Tempest,Ultra Rare,2.57
+2026-11-26,589,pokemon-swsh05-battle-styles-corviknight-vmax-ultra-rare,Corviknight VMAX,SWSH05: Battle Styles,Ultra Rare,2.56
+2026-11-26,590,pokemon-swsh03-darkness-ablaze-rhyperior-v-full-art-ultra-rare,Rhyperior V (Full Art),SWSH03: Darkness Ablaze,Ultra Rare,2.54
+2026-11-26,591,pokemon-swsh11-lost-origin-snorlax-holo-rare,Snorlax,SWSH11: Lost Origin,Holo Rare,2.52
+2026-11-26,592,pokemon-swsh08-fusion-strike-boltund-v-full-art-ultra-rare,Boltund V (Full Art),SWSH08: Fusion Strike,Ultra Rare,2.5
+2026-11-26,593,pokemon-swsh08-fusion-strike-cinderace-vmax-ultra-rare,Cinderace VMAX,SWSH08: Fusion Strike,Ultra Rare,2.5
+2026-11-26,594,pokemon-swsh11-lost-origin-fantina-full-art-ultra-rare,Fantina (Full Art),SWSH11: Lost Origin,Ultra Rare,2.49
+2026-11-26,595,pokemon-swsh07-evolving-skies-duraludon-v-full-art-ultra-rare,Duraludon V (Full Art),SWSH07: Evolving Skies,Ultra Rare,2.48
+2026-11-26,596,pokemon-swsh12-silver-tempest-gapejaw-bog-secret-rare,Gapejaw Bog,SWSH12: Silver Tempest,Secret Rare,2.48
+2026-11-26,597,pokemon-swsh12-silver-tempest-alolan-vulpix-vstar-ultra-rare,Alolan Vulpix VSTAR,SWSH12: Silver Tempest,Ultra Rare,2.47
+2026-11-26,598,pokemon-swsh04-vivid-voltage-coalossal-v-full-art-ultra-rare,Coalossal V (Full Art),SWSH04: Vivid Voltage,Ultra Rare,2.45
+2026-11-26,599,pokemon-swsh07-evolving-skies-boost-shake-secret-secret-rare,Boost Shake (Secret),SWSH07: Evolving Skies,Secret Rare,2.44

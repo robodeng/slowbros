@@ -1,0 +1,235 @@
+<title>Pack Odds Board</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..100,600;75..100,800&family=Source+Sans+3:wght@400;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: single working column. Compact header, a release-order bar chart of "packs per specific
+   card" (the page's one visual idea: scarcity as a stack of packs), then the sortable set table. */
+:root {
+  color-scheme: light;
+  --ground: #f4f5f8;     /* page, cool blue-grey neutral */
+  --panel: #ffffff;
+  --ink: #161a2b;
+  --sub: #5d6378;
+  --rule: #dcdfe8;
+  --grid: #eceef4;
+  --accent: #3048c9;     /* main sets, primary marks */
+  --special: #c47a12;    /* special (non-booster-box) sets */
+  --good: #16803c; --warn: #b7791f; --crit: #c23b3b;
+  --f-display: "Archivo", "Helvetica Neue", Arial, sans-serif;
+  --f-body: "Source Sans 3", -apple-system, "Segoe UI", sans-serif;
+  --f-data: "JetBrains Mono", ui-monospace, Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --ground: #10121b; --panel: #171a26; --ink: #e8eaf3; --sub: #9aa0b6; --rule: #2a2e40; --grid: #202435;
+    --accent: #7d91ff; --special: #e3a14a; --good: #46c27a; --warn: #e4b155; --crit: #ef7070;
+  }
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --ground: #10121b; --panel: #171a26; --ink: #e8eaf3; --sub: #9aa0b6; --rule: #2a2e40; --grid: #202435;
+  --accent: #7d91ff; --special: #e3a14a; --good: #46c27a; --warn: #e4b155; --crit: #ef7070;
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body { background: var(--ground); color: var(--ink); font: 15px/1.5 var(--f-body); }
+.wrap { max-width: 1200px; margin: 0 auto; padding: 28px 20px 64px; display: grid; gap: 18px; }
+header { display: grid; gap: 6px; }
+.eyebrow { font: 500 11px/1 var(--f-data); letter-spacing: .08em; text-transform: uppercase; color: var(--sub); }
+h1 { font: 800 38px/1 var(--f-display); font-stretch: 78%; letter-spacing: -.01em; margin: 0; text-transform: uppercase; text-wrap: balance; }
+.lede { color: var(--sub); margin: 0; max-width: 70ch; }
+.facts { display: flex; flex-wrap: wrap; gap: 10px 32px; padding-block: 12px; border-block: 1px solid var(--rule); }
+.facts div { display: grid; gap: 2px; }
+.facts .k { font: 500 11px/1 var(--f-data); letter-spacing: .06em; text-transform: uppercase; color: var(--sub); }
+.facts .v { font: 600 16px/1.25 var(--f-body); }
+.facts .v b { font: 500 16px var(--f-data); }
+.controls { display: flex; flex-wrap: wrap; gap: 10px 16px; align-items: center; }
+.seg { display: inline-flex; border: 1px solid var(--rule); border-radius: 6px; overflow: hidden; background: var(--panel); }
+.seg button { font: 600 13px var(--f-body); color: var(--sub); background: none; border: 0; padding: 7px 14px; cursor: pointer; }
+.seg button[aria-pressed="true"] { background: var(--accent); color: var(--panel); }
+label { font-size: 13px; color: var(--sub); }
+select { font: 14px var(--f-body); color: var(--ink); background: var(--panel); border: 1px solid var(--rule); border-radius: 6px; padding: 6px 10px; }
+button:focus-visible, select:focus-visible, th:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.panel { background: var(--panel); border: 1px solid var(--rule); border-radius: 8px; padding: 16px; display: grid; gap: 10px; }
+.panel h2 { font: 800 15px/1.2 var(--f-display); font-stretch: 85%; text-transform: uppercase; letter-spacing: .02em; margin: 0; }
+.note { font-size: 13px; color: var(--sub); margin: 0; max-width: 92ch; }
+.legend { display: flex; gap: 16px; font-size: 13px; color: var(--sub); flex-wrap: wrap; }
+.legend span { display: inline-flex; align-items: center; gap: 6px; }
+.legend i { width: 12px; height: 12px; border-radius: 2px; display: inline-block; }
+.chart { position: relative; overflow-x: auto; }
+.chart svg { display: block; width: 100%; min-width: 640px; height: auto; }
+.chart text { fill: var(--sub); font: 10.5px var(--f-data); }
+.chart .val { fill: var(--ink); }
+.tip { position: absolute; pointer-events: none; background: var(--panel); border: 1px solid var(--rule); border-radius: 6px;
+  padding: 7px 10px; font: 12px var(--f-data); box-shadow: 0 4px 14px rgba(0,0,0,.14); white-space: nowrap; z-index: 2; }
+.tbl { overflow-x: auto; background: var(--panel); border: 1px solid var(--rule); border-radius: 8px; }
+table { border-collapse: collapse; width: 100%; font-size: 13.5px; }
+th, td { padding: 9px 10px; border-bottom: 1px solid var(--grid); text-align: right; white-space: nowrap; }
+th { font: 500 11px var(--f-data); letter-spacing: .04em; text-transform: uppercase; color: var(--sub); cursor: pointer;
+  position: sticky; top: 0; background: var(--panel); user-select: none; }
+th[aria-sort] { color: var(--ink); }
+th.l, td.l { text-align: left; }
+td.num { font-family: var(--f-data); font-variant-numeric: tabular-nums; }
+tbody tr:hover td { background: var(--grid); }
+.setname { font-weight: 600; }
+.chip { display: inline-block; font: 500 10px/1 var(--f-data); letter-spacing: .05em; text-transform: uppercase; padding: 3px 5px;
+  border-radius: 3px; margin-left: 6px; vertical-align: 1px; color: var(--special); border: 1px solid currentColor; }
+.bar { display: inline-flex; align-items: center; gap: 8px; justify-content: flex-end; }
+.bar i { display: inline-block; height: 8px; border-radius: 2px; background: var(--accent); }
+.bar i.sp { background: var(--special); }
+.sub { color: var(--sub); font-size: 12.5px; }
+.fall { display: inline-flex; align-items: center; gap: 6px; }
+.fall i { width: 7px; height: 7px; border-radius: 50%; background: var(--c); display: inline-block; }
+footer { font-size: 12.5px; color: var(--sub); display: grid; gap: 6px; max-width: 92ch; }
+footer a { color: var(--accent); }
+@media (max-width: 640px) { h1 { font-size: 30px; } .facts { gap: 10px 20px; } }
+</style>
+
+<div class="wrap">
+  <header>
+    <div class="eyebrow">Pokémon TCG · Scarlet &amp; Violet and Mega Evolution · English</div>
+    <h1>Pack Odds Board</h1>
+    <p class="lede">How many packs it takes, on average, to pull one specific Special Illustration Rare or Illustration Rare from each set, next to what those cards sell for now. <span id="asof"></span></p>
+  </header>
+  <div class="facts" id="facts"></div>
+
+  <div class="controls">
+    <div class="seg" role="group" aria-label="Rarity">
+      <button aria-pressed="true" data-r="sir" id="r-sir">Special Illustration Rare</button>
+      <button aria-pressed="false" data-r="ir" id="r-ir">Illustration Rare</button>
+    </div>
+    <label for="era">Era</label>
+    <select id="era"><option value="">All</option><option>Scarlet &amp; Violet</option><option>Mega Evolution</option></select>
+    <label for="typ">Set type</label>
+    <select id="typ"><option value="">All</option><option>Main</option><option>Special</option></select>
+  </div>
+
+  <section class="panel">
+    <h2 id="chartTitle">Packs per specific card, by release</h2>
+    <p class="note">Odds for the rarity (1 in N packs) × the number of cards in it. Taller bar = harder to pull that exact card. Hover a bar for details.</p>
+    <div class="legend"><span><i style="background:var(--accent)"></i>Main set (36-pack booster boxes)</span><span><i style="background:var(--special)"></i>Special set (no booster box)</span></div>
+    <div class="chart" id="chart"></div>
+  </section>
+
+  <div class="tbl"><table id="t"></table></div>
+
+  <footer>
+    <p><b>Packs per specific card</b> = (1-in-N odds for the rarity) × (cards in that rarity). <b>Boxes</b> = packs ÷ 36; for special sets this is a 36-pack equivalent, since they ship in ETBs and bundles only. <b>Still falling</b> = SIRs within about 8% of their low with a falling 60-day trend, or a new low in the last 3 weeks. <b>vs weeks 3–4</b> = median SIR price today as a share of its price in weeks 3–4 after release (only for sets tracked from release).</p>
+    <p>Pull rates come from community and TCGplayer opening studies via <a href="https://pullrates.com/set/scarlet-and-violet">pullrates.com</a> and are estimates, typically within ±10–20% for main sets. Paldean Fates has no published SIR rate because of its shiny-heavy pack structure. Prices are near-mint raw TCGplayer prices via JustTCG. Pull rates measure scarcity per pack, not print run: a heavily printed set can have hard odds and still plenty of copies.</p>
+  </footer>
+</div>
+
+<script>
+const DATA = {"rows":[{"set_id":"sv01-scarlet-violet-base-set-pokemon","set":"SV01: Scarlet & Violet Base Set","release":"2023-03-31","set_type":"Main","sir_top_card":"Gardevoir ex - 245/198","sir_top_price":68.83,"sir_1in":32.0,"sir_cards":10,"sir_packs_per_card":320.0,"sir_boxes_per_card":8.89,"sir_median_price":10.47,"ir_top_card":"Drowzee - 210/198","ir_top_price":45.83,"ir_1in":13.0,"ir_cards":24,"ir_packs_per_card":312.0,"ir_boxes_per_card":8.67,"ir_median_price":12.91,"hyper_1in":54.0,"ultra_1in":15.0,"double_1in":7.0,"sirs_still_falling":2,"sir_median_vs_w34":null,"era":"Scarlet & Violet","short":"SV Base"},{"set_id":"sv02-paldea-evolved-pokemon","set":"SV02: Paldea Evolved","release":"2023-06-09","set_type":"Main","sir_top_card":"Tinkaton ex - 262/193","sir_top_price":54.63,"sir_1in":32.0,"sir_cards":15,"sir_packs_per_card":480.0,"sir_boxes_per_card":13.33,"sir_median_price":14.92,"ir_top_card":"Magikarp - 203/193","ir_top_price":349.55,"ir_1in":13.0,"ir_cards":36,"ir_packs_per_card":468.0,"ir_boxes_per_card":13.0,"ir_median_price":17.69,"hyper_1in":57.0,"ultra_1in":15.0,"double_1in":7.0,"sirs_still_falling":1,"sir_median_vs_w34":null,"era":"Scarlet & Violet","short":"Paldea Evolved"},{"set_id":"sv03-obsidian-flames-pokemon","set":"SV03: Obsidian Flames","release":"2023-08-11","set_type":"Main","sir_top_card":"Charizard ex - 223/197","sir_top_price":97.51,"sir_1in":32.0,"sir_cards":6,"sir_packs_per_card":192.0,"sir_boxes_per_card":5.33,"sir_median_price":4.61,"ir_top_card":"Cleffa - 202/197","ir_top_price":35.84,"ir_1in":13.0,"ir_cards":12,"ir_packs_per_card":156.0,"ir_boxes_per_card":4.33,"ir_median_price":10.86,"hyper_1in":52.0,"ultra_1in":15.0,"double_1in":7.0,"sirs_still_falling":0,"sir_median_vs_w34":null,"era":"Scarlet & Violet","short":"Obsidian Flames"},{"set_id":"sv-scarlet-violet-151-pokemon","set":"SV: Scarlet & Violet 151","release":"2023-09-22","set_type":"Special","sir_top_card":"Charizard ex - 199/165","sir_top_price":322.26,"sir_1in":32.0,"sir_cards":7,"sir_packs_per_card":224.0,"sir_boxes_per_card":6.22,"sir_median_price":83.24,"ir_top_card":"Charmander - 168/165","ir_top_price":88.4,"ir_1in":12.0,"ir_cards":16,"ir_packs_per_card":192.0,"ir_boxes_per_card":5.33,"ir_median_price":39.77,"hyper_1in":51.0,"ultra_1in":16.0,"double_1in":8.0,"sirs_still_falling":0,"sir_median_vs_w34":null,"era":"Scarlet & Violet","short":"151"},{"set_id":"sv04-paradox-rift-pokemon","set":"SV04: Paradox Rift","release":"2023-11-03","set_type":"Main","sir_top_card":"Altaria ex - 253/182","sir_top_price":45.54,"sir_1in":47.0,"sir_cards":15,"sir_packs_per_card":705.0,"sir_boxes_per_card":19.58,"sir_median_price":15.75,"ir_top_card":"Groudon - 199/182","ir_top_price":105.44,"ir_1in":13.0,"ir_cards":34,"ir_packs_per_card":442.0,"ir_boxes_per_card":12.28,"ir_median_price":13.71,"hyper_1in":82.0,"ultra_1in":15.0,"double_1in":6.0,"sirs_still_falling":1,"sir_median_vs_w34":null,"era":"Scarlet & Violet","short":"Paradox Rift"},{"set_id":"sv-paldean-fates-pokemon","set":"SV: Paldean Fates","release":"2024-01-26","set_type":"Special","sir_top_card":"Mew ex - 232/091","sir_top_price":870.16,"sir_1in":null,"sir_cards":8,"sir_packs_per_card":null,"sir_boxes_per_card":null,"sir_median_price":23.11,"ir_top_card":"Pawmi - 226/091","ir_top_price":2.77,"ir_1in":14.0,"ir_cards":3,"ir_packs_per_card":42.0,"ir_boxes_per_card":1.17,"ir_median_price":2.1,"hyper_1in":null,"ultra_1in":13.0,"double_1in":6.0,"sirs_still_falling":2,"sir_median_vs_w34":null,"era":"Scarlet & Violet","short":"Paldean Fates"},{"set_id":"sv05-temporal-forces-pokemon","set":"SV05: Temporal Forces","release":"2024-03-22","set_type":"Main","sir_top_card":"Raging Bolt ex - 208/162","sir_top_price":62.42,"sir_1in":86.0,"sir_cards":10,"sir_packs_per_card":860.0,"sir_boxes_per_card":23.89,"sir_median_price":34.8,"ir_top_card":"Gastly - 177/162","ir_top_price":91.92,"ir_1in":13.0,"ir_cards":22,"ir_packs_per_card":286.0,"ir_boxes_per_card":7.94,"ir_median_price":17.44,"hyper_1in":null,"ultra_1in":15.0,"double_1in":6.0,"sirs_still_falling":1,"sir_median_vs_w34":null,"era":"Scarlet & Violet","short":"Temporal Forces"},{"set_id":"sv06-twilight-masquerade-pokemon","set":"SV06: Twilight Masquerade","release":"2024-05-24","set_type":"Main","sir_top_card":"Greninja ex - 214/167","sir_top_price":323.45,"sir_1in":86.0,"sir_cards":11,"sir_packs_per_card":946.0,"sir_boxes_per_card":26.28,"sir_median_price":33.83,"ir_top_card":"Eevee - 188/167","ir_top_price":71.81,"ir_1in":13.0,"ir_cards":21,"ir_packs_per_card":273.0,"ir_boxes_per_card":7.58,"ir_median_price":7.51,"hyper_1in":null,"ultra_1in":15.0,"double_1in":6.0,"sirs_still_falling":2,"sir_median_vs_w34":null,"era":"Scarlet & Violet","short":"Twilight Masquerade"},{"set_id":"sv-shrouded-fable-pokemon","set":"SV: Shrouded Fable","release":"2024-08-02","set_type":"Special","sir_top_card":"Cassiopeia - 094/064","sir_top_price":41.2,"sir_1in":67.0,"sir_cards":5,"sir_packs_per_card":335.0,"sir_boxes_per_card":9.31,"sir_median_price":24.27,"ir_top_card":"Persian - 078/064","ir_top_price":74.7,"ir_1in":12.0,"ir_cards":15,"ir_packs_per_card":180.0,"ir_boxes_per_card":5.0,"ir_median_price":27.26,"hyper_1in":null,"ultra_1in":15.0,"double_1in":6.0,"sirs_still_falling":1,"sir_median_vs_w34":null,"era":"Scarlet & Violet","short":"Shrouded Fable"},{"set_id":"sv07-stellar-crown-pokemon","set":"SV07: Stellar Crown","release":"2024-09-13","set_type":"Main","sir_top_card":"Dachsbun ex - 169/142","sir_top_price":72.04,"sir_1in":90.0,"sir_cards":6,"sir_packs_per_card":540.0,"sir_boxes_per_card":15.0,"sir_median_price":26.77,"ir_top_card":"Squirtle","ir_top_price":93.03,"ir_1in":13.0,"ir_cards":13,"ir_packs_per_card":169.0,"ir_boxes_per_card":4.69,"ir_median_price":7.87,"hyper_1in":null,"ultra_1in":15.0,"double_1in":6.0,"sirs_still_falling":0,"sir_median_vs_w34":null,"era":"Scarlet & Violet","short":"Stellar Crown"},{"set_id":"sv08-surging-sparks-pokemon","set":"SV08: Surging Sparks","release":"2024-11-08","set_type":"Main","sir_top_card":"Pikachu ex - 238/191","sir_top_price":281.33,"sir_1in":87.0,"sir_cards":11,"sir_packs_per_card":957.0,"sir_boxes_per_card":26.58,"sir_median_price":25.09,"ir_top_card":"Latios - 203/191","ir_top_price":29.2,"ir_1in":13.0,"ir_cards":23,"ir_packs_per_card":299.0,"ir_boxes_per_card":8.31,"ir_median_price":7.4,"hyper_1in":null,"ultra_1in":15.0,"double_1in":6.0,"sirs_still_falling":4,"sir_median_vs_w34":null,"era":"Scarlet & Violet","short":"Surging Sparks"},{"set_id":"sv-prismatic-evolutions-pokemon","set":"SV: Prismatic Evolutions","release":"2025-01-17","set_type":"Special","sir_top_card":"Umbreon ex - 161/131","sir_top_price":1301.11,"sir_1in":45.0,"sir_cards":32,"sir_packs_per_card":1440.0,"sir_boxes_per_card":40.0,"sir_median_price":42.47,"ir_top_card":null,"ir_top_price":null,"ir_1in":null,"ir_cards":0,"ir_packs_per_card":null,"ir_boxes_per_card":null,"ir_median_price":null,"hyper_1in":180.0,"ultra_1in":13.0,"double_1in":6.0,"sirs_still_falling":15,"sir_median_vs_w34":null,"era":"Scarlet & Violet","short":"Prismatic Evolutions"},{"set_id":"sv09-journey-together-pokemon","set":"SV09: Journey Together","release":"2025-03-28","set_type":"Main","sir_top_card":"Lillie's Clefairy ex - 184/159","sir_top_price":89.77,"sir_1in":90.0,"sir_cards":6,"sir_packs_per_card":540.0,"sir_boxes_per_card":15.0,"sir_median_price":33.99,"ir_top_card":"Articuno - 161/159","ir_top_price":14.49,"ir_1in":13.0,"ir_cards":11,"ir_packs_per_card":143.0,"ir_boxes_per_card":3.97,"ir_median_price":4.62,"hyper_1in":150.0,"ultra_1in":15.0,"double_1in":6.0,"sirs_still_falling":6,"sir_median_vs_w34":null,"era":"Scarlet & Violet","short":"Journey Together"},{"set_id":"sv10-destined-rivals-pokemon","set":"SV10: Destined Rivals","release":"2025-05-30","set_type":"Main","sir_top_card":"Team Rocket's Mewtwo ex - 231/182","sir_top_price":382.88,"sir_1in":86.0,"sir_cards":11,"sir_packs_per_card":946.0,"sir_boxes_per_card":26.28,"sir_median_price":54.34,"ir_top_card":"Misty's Psyduck - 193/182","ir_top_price":45.21,"ir_1in":13.0,"ir_cards":23,"ir_packs_per_card":299.0,"ir_boxes_per_card":8.31,"ir_median_price":5.51,"hyper_1in":188.0,"ultra_1in":15.0,"double_1in":6.0,"sirs_still_falling":10,"sir_median_vs_w34":74.32,"era":"Scarlet & Violet","short":"Destined Rivals"},{"set_id":"sv-black-bolt-pokemon","set":"SV: Black Bolt","release":"2025-07-18","set_type":"Main","sir_top_card":"Zekrom ex - 166/086","sir_top_price":265.26,"sir_1in":80.0,"sir_cards":7,"sir_packs_per_card":560.0,"sir_boxes_per_card":15.56,"sir_median_price":44.13,"ir_top_card":"Seismitoad - 105/086","ir_top_price":210.5,"ir_1in":6.0,"ir_cards":69,"ir_packs_per_card":414.0,"ir_boxes_per_card":11.5,"ir_median_price":15.24,"hyper_1in":null,"ultra_1in":17.0,"double_1in":5.0,"sirs_still_falling":5,"sir_median_vs_w34":null,"era":"Scarlet & Violet","short":"Black Bolt"},{"set_id":"sv-white-flare-pokemon","set":"SV: White Flare","release":"2025-07-18","set_type":"Main","sir_top_card":"Reshiram ex - 166/086","sir_top_price":180.5,"sir_1in":80.0,"sir_cards":7,"sir_packs_per_card":560.0,"sir_boxes_per_card":15.56,"sir_median_price":43.23,"ir_top_card":"Oshawott - 105/086","ir_top_price":81.89,"ir_1in":6.0,"ir_cards":70,"ir_packs_per_card":420.0,"ir_boxes_per_card":11.67,"ir_median_price":16.04,"hyper_1in":null,"ultra_1in":17.0,"double_1in":5.0,"sirs_still_falling":3,"sir_median_vs_w34":null,"era":"Scarlet & Violet","short":"White Flare"},{"set_id":"me01-mega-evolution-pokemon","set":"ME01: Mega Evolution","release":"2025-09-26","set_type":"Main","sir_top_card":"Mega Gardevoir ex - 178/132","sir_top_price":171.43,"sir_1in":101.0,"sir_cards":10,"sir_packs_per_card":1010.0,"sir_boxes_per_card":28.06,"sir_median_price":52.66,"ir_top_card":"Vulpix - 138/132","ir_top_price":18.37,"ir_1in":9.0,"ir_cards":22,"ir_packs_per_card":198.0,"ir_boxes_per_card":5.5,"ir_median_price":3.49,"hyper_1in":1260.0,"ultra_1in":12.0,"double_1in":5.0,"sirs_still_falling":7,"sir_median_vs_w34":55.63,"era":"Mega Evolution","short":"Mega Evolution"},{"set_id":"me02-phantasmal-flames-pokemon","set":"ME02: Phantasmal Flames","release":"2025-11-14","set_type":"Main","sir_top_card":"Mega Charizard X ex - 125/094","sir_top_price":661.14,"sir_1in":80.0,"sir_cards":5,"sir_packs_per_card":400.0,"sir_boxes_per_card":11.11,"sir_median_price":16.12,"ir_top_card":"Meowth","ir_top_price":13.45,"ir_1in":9.0,"ir_cards":13,"ir_packs_per_card":117.0,"ir_boxes_per_card":3.25,"ir_median_price":3.65,"hyper_1in":1260.0,"ultra_1in":12.0,"double_1in":5.0,"sirs_still_falling":4,"sir_median_vs_w34":37.59,"era":"Mega Evolution","short":"Phantasmal Flames"},{"set_id":"me-ascended-heroes-pokemon","set":"ME: Ascended Heroes","release":"2026-01-30","set_type":"Special","sir_top_card":"Mega Gengar ex - 284/217","sir_top_price":836.26,"sir_1in":70.0,"sir_cards":22,"sir_packs_per_card":1540.0,"sir_boxes_per_card":42.78,"sir_median_price":57.35,"ir_top_card":"Psyduck - 226/217","ir_top_price":44.39,"ir_1in":9.0,"ir_cards":33,"ir_packs_per_card":297.0,"ir_boxes_per_card":8.25,"ir_median_price":4.4,"hyper_1in":null,"ultra_1in":21.0,"double_1in":5.0,"sirs_still_falling":20,"sir_median_vs_w34":53.77,"era":"Mega Evolution","short":"Ascended Heroes"},{"set_id":"me03-perfect-order-pokemon","set":"ME03: Perfect Order","release":"2026-03-27","set_type":"Main","sir_top_card":"Meowth ex - 121/088","sir_top_price":88.07,"sir_1in":81.0,"sir_cards":6,"sir_packs_per_card":486.0,"sir_boxes_per_card":13.5,"sir_median_price":39.0,"ir_top_card":"Clefairy - 094/088","ir_top_price":13.26,"ir_1in":9.0,"ir_cards":11,"ir_packs_per_card":99.0,"ir_boxes_per_card":2.75,"ir_median_price":1.64,"hyper_1in":1786.0,"ultra_1in":12.0,"double_1in":5.0,"sirs_still_falling":6,"sir_median_vs_w34":50.2,"era":"Mega Evolution","short":"Perfect Order"},{"set_id":"me04-chaos-rising-pokemon","set":"ME04: Chaos Rising","release":"2026-05-22","set_type":"Main","sir_top_card":"Mega Greninja ex - 116/086","sir_top_price":128.96,"sir_1in":83.0,"sir_cards":6,"sir_packs_per_card":498.0,"sir_boxes_per_card":13.83,"sir_median_price":24.66,"ir_top_card":"Froakie - 088/086","ir_top_price":5.04,"ir_1in":9.0,"ir_cards":11,"ir_packs_per_card":99.0,"ir_boxes_per_card":2.75,"ir_median_price":2.57,"hyper_1in":956.0,"ultra_1in":12.0,"double_1in":5.0,"sirs_still_falling":6,"sir_median_vs_w34":45.1,"era":"Mega Evolution","short":"Chaos Rising"},{"set_id":"me05-pitch-black-pokemon","set":"ME05: Pitch Black","release":"2026-07-17","set_type":"Main","sir_top_card":"Mega Darkrai ex - 116/084","sir_top_price":145.41,"sir_1in":80.0,"sir_cards":6,"sir_packs_per_card":480.0,"sir_boxes_per_card":13.33,"sir_median_price":37.1,"ir_top_card":"Slowbro - 090/084","ir_top_price":6.59,"ir_1in":9.0,"ir_cards":11,"ir_packs_per_card":99.0,"ir_boxes_per_card":2.75,"ir_median_price":1.78,"hyper_1in":1081.0,"ultra_1in":12.0,"double_1in":5.0,"sirs_still_falling":6,"sir_median_vs_w34":62.64,"era":"Mega Evolution","short":"Pitch Black"}],"asof":"Oct 10, 2026"};
+const $ = s => document.querySelector(s);
+const css = v => getComputedStyle(document.documentElement).getPropertyValue(v).trim();
+const NS = "http://www.w3.org/2000/svg";
+const el = (t, a = {}, p) => { const e = document.createElementNS(NS, t); for (const k in a) e.setAttribute(k, a[k]); if (p) p.appendChild(e); return e; };
+const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
+const money = v => v == null ? "–" : "$" + (v >= 1000 ? Math.round(v).toLocaleString() : v >= 100 ? v.toFixed(0) : v.toFixed(2));
+const int = v => v == null ? "–" : Math.round(v).toLocaleString();
+const R = DATA.rows;
+let rar = "sir", sortK = "release", sortDir = 1;
+
+$("#asof").textContent = `Prices as of ${DATA.asof}.`;
+(function facts() {
+  const s = R.filter(r => r.sir_packs_per_card != null);
+  const hard = s.reduce((a, b) => b.sir_packs_per_card > a.sir_packs_per_card ? b : a);
+  const easy = s.reduce((a, b) => b.sir_packs_per_card < a.sir_packs_per_card ? b : a);
+  const med = arr => { const x = [...arr].sort((a, b) => a - b), n = x.length; return n % 2 ? x[(n - 1) / 2] : (x[n / 2 - 1] + x[n / 2]) / 2; };
+  const me = med(s.filter(r => r.era === "Mega Evolution" && r.set_type === "Main").map(r => r.sir_packs_per_card));
+  const sv = med(s.filter(r => r.era === "Scarlet & Violet" && r.set_type === "Main" && r.release >= "2024").map(r => r.sir_packs_per_card));
+  const irMe = med(R.filter(r => r.era === "Mega Evolution" && r.ir_packs_per_card).map(r => r.ir_packs_per_card));
+  $("#facts").innerHTML = [
+    ["Hardest specific SIR", `${esc(hard.short)} <b>${int(hard.sir_packs_per_card)}</b> packs`],
+    ["Easiest specific SIR", `${esc(easy.short)} <b>${int(easy.sir_packs_per_card)}</b> packs`],
+    ["Mega main sets, median", `<b>${int(me)}</b> packs per SIR`],
+    ["2024–25 SV main sets, median", `<b>${int(sv)}</b> packs per SIR`],
+    ["Mega-era IR, median", `<b>${int(irMe)}</b> packs per IR`]]
+    .map(([k, v]) => `<div><span class="k">${k}</span><span class="v">${v}</span></div>`).join("");
+})();
+
+function filtered() {
+  const e = $("#era").value, t = $("#typ").value;
+  return R.filter(r => (!e || r.era === e) && (!t || r.set_type === t));
+}
+
+function chart() {
+  const host = $("#chart"); host.innerHTML = "";
+  const rows = filtered().filter(r => r[rar + "_packs_per_card"] != null).sort((a, b) => a.release.localeCompare(b.release));
+  $("#chartTitle").textContent = `Packs per specific ${rar === "sir" ? "SIR" : "IR"}, by release`;
+  if (!rows.length) { host.innerHTML = '<p class="note">No sets match these filters.</p>'; return; }
+  const W = Math.max(640, host.clientWidth), H = 300, m = { t: 22, r: 10, b: 74, l: 56 };
+  const svg = el("svg", { viewBox: `0 0 ${W} ${H}` }, host);
+  const max = Math.max(...rows.map(r => r[rar + "_packs_per_card"]));
+  const step = [50, 100, 200, 250, 500].find(s => max / s <= 5) || 500;
+  const top = Math.ceil(max / step) * step, sy = v => m.t + (1 - v / top) * (H - m.t - m.b);
+  for (let v = 0; v <= top; v += step) {
+    el("line", { x1: m.l, x2: W - m.r, y1: sy(v), y2: sy(v), stroke: css("--grid") }, svg);
+    el("text", { x: m.l - 8, y: sy(v) + 3.5, "text-anchor": "end" }, svg).textContent = v.toLocaleString();
+  }
+  const bw = (W - m.l - m.r) / rows.length, gap = Math.min(6, bw * .25);
+  const tip = document.createElement("div"); tip.className = "tip"; tip.hidden = true; host.appendChild(tip);
+  rows.forEach((r, i) => {
+    const v = r[rar + "_packs_per_card"], x = m.l + i * bw + gap / 2, w = bw - gap, y = sy(v);
+    const bar = el("rect", { x, y, width: w, height: Math.max(1, sy(0) - y), rx: 2, fill: r.set_type === "Special" ? css("--special") : css("--accent") }, svg);
+    if (w > 22) el("text", { x: x + w / 2, y: y - 5, "text-anchor": "middle", class: "val" }, svg).textContent = int(v);
+    const lx = x + w / 2, ly = H - m.b + 10;
+    el("text", { x: lx, y: ly, transform: `rotate(-40 ${lx} ${ly})`, "text-anchor": "end" }, svg).textContent = r.short.length > 18 ? r.short.slice(0, 17) + "…" : r.short;
+    const hit = el("rect", { x: m.l + i * bw, y: m.t, width: bw, height: H - m.t - m.b, fill: "transparent" }, svg);
+    hit.addEventListener("pointermove", ev => {
+      const b = host.getBoundingClientRect();
+      tip.innerHTML = `<b>${esc(r.set)}</b><br>${r[rar + "_cards"]} ${rar.toUpperCase()}s · 1 in ${int(r[rar + "_1in"])} packs<br>${int(v)} packs (${(v / 36).toFixed(1)} boxes) per specific card<br>median ${money(r[rar + "_median_price"])} · top ${money(r[rar + "_top_price"])}`;
+      tip.hidden = false;
+      const left = ev.clientX - b.left + host.scrollLeft;
+      tip.style.left = Math.min(left + 12, host.scrollWidth - tip.offsetWidth - 4) + "px"; tip.style.top = "6px";
+      bar.setAttribute("opacity", .8);
+    });
+    hit.addEventListener("pointerleave", () => { tip.hidden = true; bar.setAttribute("opacity", 1); });
+  });
+}
+
+function table() {
+  const k = rar;
+  const cols = [
+    { k: "set", h: "Set", l: 1, f: (v, r) => `<span class="setname">${esc(r.short)}</span>${r.set_type === "Special" ? '<span class="chip">Special</span>' : ""}` },
+    { k: "release", h: "Release", l: 1, f: v => `<span class="sub">${v}</span>` },
+    { k: k + "_cards", h: "Cards", num: 1 },
+    { k: k + "_1in", h: "Any hit", num: 1, f: v => v == null ? "–" : "1 in " + int(v) },
+    { k: k + "_packs_per_card", h: "Packs per specific card", num: 1, f: (v, r) => {
+        if (v == null) return "–";
+        const mx = Math.max(...R.map(x => x[k + "_packs_per_card"] || 0));
+        return `<span class="bar">${int(v)}<i class="${r.set_type === "Special" ? "sp" : ""}" style="width:${Math.max(3, v / mx * 90)}px"></i></span>`; } },
+    { k: k + "_boxes_per_card", h: "Boxes", num: 1, f: v => v == null ? "–" : v.toFixed(1) },
+    { k: k + "_median_price", h: "Median price", num: 1, f: money },
+    { k: k + "_top_price", h: "Top card", num: 1, f: (v, r) => v == null ? "–" : `${money(v)} <span class="sub">${esc((r[k + "_top_card"] || "").replace(/ - \d+\/\d+$/, ""))}</span>` }];
+  if (k === "sir") cols.push(
+    { k: "sirs_still_falling", h: "Still falling", num: 1, f: (v, r) => {
+        if (v == null) return "–"; const p = v / r.sir_cards;
+        const c = p >= .75 ? "var(--crit)" : p >= .35 ? "var(--warn)" : "var(--good)";
+        return `<span class="fall"><i style="--c:${c}"></i>${v} of ${r.sir_cards}</span>`; } },
+    { k: "sir_median_vs_w34", h: "vs weeks 3–4", num: 1, f: v => v == null ? '<span class="sub">–</span>' : Math.round(v) + "%" });
+  const rows = filtered().sort((a, b) => { const x = a[sortK], y = b[sortK];
+    if (x == null) return 1; if (y == null) return -1; return (typeof x === "string" ? x.localeCompare(y) : x - y) * sortDir; });
+  $("#t").innerHTML = `<thead><tr>${cols.map(c => `<th class="${c.l ? "l" : ""}" data-k="${c.k}" tabindex="0" scope="col" ${sortK === c.k ? `aria-sort="${sortDir > 0 ? "ascending" : "descending"}"` : ""}>${c.h}${sortK === c.k ? (sortDir > 0 ? " ↑" : " ↓") : ""}</th>`).join("")}</tr></thead><tbody>` +
+    rows.map(r => `<tr>${cols.map(c => `<td class="${c.l ? "l" : ""}${c.num ? " num" : ""}">${c.f ? c.f(r[c.k], r) : (r[c.k] ?? "–")}</td>`).join("")}</tr>`).join("") + "</tbody>";
+  $("#t").querySelectorAll("th").forEach(th => {
+    const go = () => { const kk = th.dataset.k; if (sortK === kk) sortDir = -sortDir; else { sortK = kk; sortDir = ["set", "release"].includes(kk) ? 1 : -1; } table(); };
+    th.onclick = go; th.onkeydown = e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); go(); } };
+  });
+}
+
+function render() { chart(); table(); }
+document.querySelectorAll(".seg button").forEach(b => b.addEventListener("click", () => {
+  rar = b.dataset.r; document.querySelectorAll(".seg button").forEach(x => x.setAttribute("aria-pressed", x === b));
+  if (sortK.startsWith("sir_") || sortK.startsWith("ir_")) sortK = sortK.replace(/^(sir|ir)_/, rar + "_");
+  render();
+}));
+["era", "typ"].forEach(id => $("#" + id).addEventListener("input", render));
+render();
+let rz; addEventListener("resize", () => { clearTimeout(rz); rz = setTimeout(chart, 150); });
+matchMedia("(prefers-color-scheme: dark)").addEventListener("change", chart);
+new MutationObserver(chart).observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
+</script>

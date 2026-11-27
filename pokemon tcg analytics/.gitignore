@@ -1,0 +1,26 @@
+.env
+*.env
+.env.*
+
+# data & build outputs: time series live in object storage (R2/S3), not git
+*.env
+.env
+.env.*
+*.parquet
+*.csv
+!data/sv_frozen_cards.csv
+!data/swsh_frozen_top600.csv
+*.bak
+*.bak_*
+data/vintage/checkpoint.json
+artifacts/*.html
+!artifacts/*_template.html
+artifacts/era_*.json
+artifacts/eras_meta.json
+artifacts/retention_data.json
+logs/
+__pycache__/
+.DS_Store
+artifacts/art/
+artifacts/art_index.json
+data/card_art/

@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN"
+  "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+    <key>Label</key>
+    <string>com.bobatious.pokemon-tcg-daily</string>
+
+    <key>ProgramArguments</key>
+    <array>
+        <string>/bin/bash</string>
+        <string>/Users/bobatious/Library/Scripts/pokemon_daily_refresh.sh</string>
+    </array>
+
+    <!-- Check hourly rather than fire once at a fixed time. The script itself
+         is idempotent (writes a per-day success sentinel and exits instantly
+         once today's run has already succeeded), so this costs nothing extra
+         on days it already ran — but if the Mac was asleep/offline past 7am,
+         it catches up within an hour of coming back online instead of
+         waiting until the next day's 7am slot. This is what the prior
+         StartCalendarInterval-only setup was missing: an 8-day gap
+         (Oct 15-23) happened because the Mac simply wasn't awake at the one
+         exact minute it was scheduled to fire, and nothing caught it up. -->
+    <key>StartInterval</key>
+    <integer>3600</integer>
+
+    <!-- Also check immediately when the agent loads (e.g. at login) -->
+    <key>RunAtLoad</key>
+    <true/>
+
+    <key>StandardOutPath</key>
+    <string>/Users/bobatious/Desktop/claude/logs/launchd_stdout.log</string>
+
+    <key>StandardErrorPath</key>
+    <string>/Users/bobatious/Desktop/claude/logs/launchd_stderr.log</string>
+
+    <!-- Restart on crash, but not in a tight loop -->
+    <key>ThrottleInterval</key>
+    <integer>3600</integer>
+</dict>
+</plist>

@@ -1,0 +1,560 @@
+frozen_date,frozen_rank,card_id,card_name,set_name,rarity,price_at_freeze
+2026-11-26,1,pokemon-sv-prismatic-evolutions-umbreon-ex-161-131-special-illustration-rare,Umbreon ex - 161/131,SV: Prismatic Evolutions,Special Illustration Rare,1089.95
+2026-11-26,2,pokemon-sv-paldean-fates-mew-ex-232-091-special-illustration-rare,Mew ex - 232/091,SV: Paldean Fates,Special Illustration Rare,791.67
+2026-11-26,3,pokemon-sv-prismatic-evolutions-sylveon-ex-156-131-special-illustration-rare,Sylveon ex - 156/131,SV: Prismatic Evolutions,Special Illustration Rare,369.71
+2026-11-26,4,pokemon-sv02-paldea-evolved-magikarp-203-193-illustration-rare,Magikarp - 203/193,SV02: Paldea Evolved,Illustration Rare,285.93
+2026-11-26,5,pokemon-sv-scarlet-violet-151-charizard-ex-199-165-special-illustration-rare,Charizard ex - 199/165,SV: Scarlet & Violet 151,Special Illustration Rare,281.75
+2026-11-26,6,pokemon-sv10-destined-rivals-team-rocket-s-mewtwo-ex-231-182-special-illustration-rare,Team Rocket's Mewtwo ex - 231/182,SV10: Destined Rivals,Special Illustration Rare,276.56
+2026-11-26,7,pokemon-sv-prismatic-evolutions-leafeon-ex-144-131-special-illustration-rare,Leafeon ex - 144/131,SV: Prismatic Evolutions,Special Illustration Rare,246.17
+2026-11-26,8,pokemon-sv-paldean-fates-charizard-ex-234-091-special-illustration-rare,Charizard ex - 234/091,SV: Paldean Fates,Special Illustration Rare,230.09
+2026-11-26,9,pokemon-sv06-twilight-masquerade-greninja-ex-214-167-special-illustration-rare,Greninja ex - 214/167,SV06: Twilight Masquerade,Special Illustration Rare,218.98
+2026-11-26,10,pokemon-sv-prismatic-evolutions-glaceon-ex-150-131-special-illustration-rare,Glaceon ex - 150/131,SV: Prismatic Evolutions,Special Illustration Rare,215.06
+2026-11-26,11,pokemon-sv-black-bolt-zekrom-ex-166-086-special-illustration-rare,Zekrom ex - 166/086,SV: Black Bolt,Special Illustration Rare,213.8
+2026-11-26,12,pokemon-sv-prismatic-evolutions-espeon-ex-155-131-special-illustration-rare,Espeon ex - 155/131,SV: Prismatic Evolutions,Special Illustration Rare,212.65
+2026-11-26,13,pokemon-sv08-surging-sparks-pikachu-ex-238-191-special-illustration-rare,Pikachu ex - 238/191,SV08: Surging Sparks,Special Illustration Rare,212.01
+2026-11-26,14,pokemon-sv-prismatic-evolutions-vaporeon-ex-149-131-special-illustration-rare,Vaporeon ex - 149/131,SV: Prismatic Evolutions,Special Illustration Rare,196.4
+2026-11-26,15,pokemon-sv-black-bolt-seismitoad-105-086-illustration-rare,Seismitoad - 105/086,SV: Black Bolt,Illustration Rare,181.66
+2026-11-26,16,pokemon-sv-prismatic-evolutions-flareon-ex-146-131-special-illustration-rare,Flareon ex - 146/131,SV: Prismatic Evolutions,Special Illustration Rare,155.83
+2026-11-26,17,pokemon-sv08-surging-sparks-latias-ex-239-191-special-illustration-rare,Latias ex - 239/191,SV08: Surging Sparks,Special Illustration Rare,152.38
+2026-11-26,18,pokemon-sv-white-flare-reshiram-ex-166-086-special-illustration-rare,Reshiram ex - 166/086,SV: White Flare,Special Illustration Rare,149.89
+2026-11-26,19,pokemon-sv10-destined-rivals-cynthia-s-garchomp-ex-232-182-special-illustration-rare,Cynthia's Garchomp ex - 232/182,SV10: Destined Rivals,Special Illustration Rare,146.14
+2026-11-26,20,pokemon-sv-prismatic-evolutions-eevee-ex-167-131-special-illustration-rare,Eevee ex - 167/131,SV: Prismatic Evolutions,Special Illustration Rare,145.42
+2026-11-26,21,pokemon-sv-prismatic-evolutions-jolteon-ex-153-131-special-illustration-rare,Jolteon ex - 153/131,SV: Prismatic Evolutions,Special Illustration Rare,141.44
+2026-11-26,22,pokemon-sv-paldean-fates-gardevoir-ex-233-091-special-illustration-rare,Gardevoir ex - 233/091,SV: Paldean Fates,Special Illustration Rare,136.56
+2026-11-26,23,pokemon-sv-prismatic-evolutions-roaring-moon-ex-special-illustration-rare,Roaring Moon ex,SV: Prismatic Evolutions,Special Illustration Rare,133.57
+2026-11-26,24,pokemon-sv06-twilight-masquerade-perrin-220-167-special-illustration-rare,Perrin - 220/167,SV06: Twilight Masquerade,Special Illustration Rare,126.93
+2026-11-26,25,pokemon-sv10-destined-rivals-ethan-s-ho-oh-ex-230-182-special-illustration-rare,Ethan's Ho-Oh ex - 230/182,SV10: Destined Rivals,Special Illustration Rare,113.81
+2026-11-26,26,pokemon-sv-scarlet-violet-151-blastoise-ex-200-165-special-illustration-rare,Blastoise ex - 200/165,SV: Scarlet & Violet 151,Special Illustration Rare,105.11
+2026-11-26,27,pokemon-sv08-surging-sparks-milotic-ex-237-191-special-illustration-rare,Milotic ex - 237/191,SV08: Surging Sparks,Special Illustration Rare,92.05
+2026-11-26,28,pokemon-sv07-stellar-crown-squirtle-illustration-rare,Squirtle,SV07: Stellar Crown,Illustration Rare,86.11
+2026-11-26,29,pokemon-sv-scarlet-violet-151-venusaur-ex-198-165-special-illustration-rare,Venusaur ex - 198/165,SV: Scarlet & Violet 151,Special Illustration Rare,85.59
+2026-11-26,30,pokemon-sv04-paradox-rift-groudon-199-182-illustration-rare,Groudon - 199/182,SV04: Paradox Rift,Illustration Rare,85.04
+2026-11-26,31,pokemon-sv03-obsidian-flames-charizard-ex-223-197-special-illustration-rare,Charizard ex - 223/197,SV03: Obsidian Flames,Special Illustration Rare,84.21
+2026-11-26,32,pokemon-sv02-paldea-evolved-raichu-211-193-illustration-rare,Raichu - 211/193,SV02: Paldea Evolved,Illustration Rare,83.17
+2026-11-26,33,pokemon-sv02-paldea-evolved-maushold-226-193-illustration-rare,Maushold - 226/193,SV02: Paldea Evolved,Illustration Rare,79.84
+2026-11-26,34,pokemon-sv07-stellar-crown-bulbasaur-illustration-rare,Bulbasaur,SV07: Stellar Crown,Illustration Rare,78.95
+2026-11-26,35,pokemon-sv05-temporal-forces-gastly-177-162-illustration-rare,Gastly - 177/162,SV05: Temporal Forces,Illustration Rare,78.31
+2026-11-26,36,pokemon-sv-scarlet-violet-151-charmander-168-165-illustration-rare,Charmander - 168/165,SV: Scarlet & Violet 151,Illustration Rare,76.62
+2026-11-26,37,pokemon-sv-scarlet-violet-151-squirtle-170-165-illustration-rare,Squirtle - 170/165,SV: Scarlet & Violet 151,Illustration Rare,76.52
+2026-11-26,38,pokemon-sv-prismatic-evolutions-ceruledge-ex-special-illustration-rare,Ceruledge ex,SV: Prismatic Evolutions,Special Illustration Rare,76.23
+2026-11-26,39,pokemon-sv09-journey-together-lillie-s-clefairy-ex-184-159-special-illustration-rare,Lillie's Clefairy ex - 184/159,SV09: Journey Together,Special Illustration Rare,75.83
+2026-11-26,40,pokemon-sv06-twilight-masquerade-eevee-188-167-illustration-rare,Eevee - 188/167,SV06: Twilight Masquerade,Illustration Rare,72.75
+2026-11-26,41,pokemon-sv-prismatic-evolutions-dragapult-ex-165-131-special-illustration-rare,Dragapult ex - 165/131,SV: Prismatic Evolutions,Special Illustration Rare,72.09
+2026-11-26,42,pokemon-sv07-stellar-crown-dachsbun-ex-169-142-special-illustration-rare,Dachsbun ex - 169/142,SV07: Stellar Crown,Special Illustration Rare,68.63
+2026-11-26,43,pokemon-sv-white-flare-hydreigon-ex-169-086-special-illustration-rare,Hydreigon ex - 169/086,SV: White Flare,Special Illustration Rare,67.33
+2026-11-26,44,pokemon-sv-white-flare-oshawott-105-086-illustration-rare,Oshawott - 105/086,SV: White Flare,Illustration Rare,67.28
+2026-11-26,45,pokemon-sv-scarlet-violet-151-zapdos-ex-202-165-special-illustration-rare,Zapdos ex - 202/165,SV: Scarlet & Violet 151,Special Illustration Rare,63.88
+2026-11-26,46,pokemon-sv-shrouded-fable-persian-078-064-illustration-rare,Persian - 078/064,SV: Shrouded Fable,Illustration Rare,62.98
+2026-11-26,47,pokemon-sv02-paldea-evolved-tyranitar-222-193-illustration-rare,Tyranitar - 222/193,SV02: Paldea Evolved,Illustration Rare,62.75
+2026-11-26,48,pokemon-sv10-destined-rivals-team-rocket-s-nidoking-ex-233-182-special-illustration-rare,Team Rocket's Nidoking ex - 233/182,SV10: Destined Rivals,Special Illustration Rare,61.45
+2026-11-26,49,pokemon-sv-white-flare-chandelure-103-086-illustration-rare,Chandelure - 103/086,SV: White Flare,Illustration Rare,60.92
+2026-11-26,50,pokemon-sv04-paradox-rift-morpeko-206-182-illustration-rare,Morpeko - 206/182,SV04: Paradox Rift,Illustration Rare,60.39
+2026-11-26,51,pokemon-sv-black-bolt-kyurem-ex-165-086-special-illustration-rare,Kyurem ex - 165/086,SV: Black Bolt,Special Illustration Rare,58.28
+2026-11-26,52,pokemon-sv10-destined-rivals-team-rocket-s-moltres-ex-229-182-special-illustration-rare,Team Rocket's Moltres ex - 229/182,SV10: Destined Rivals,Special Illustration Rare,57.33
+2026-11-26,53,pokemon-sv-prismatic-evolutions-raging-bolt-ex-special-illustration-rare,Raging Bolt ex,SV: Prismatic Evolutions,Special Illustration Rare,55.17
+2026-11-26,54,pokemon-sv05-temporal-forces-raging-bolt-ex-208-162-special-illustration-rare,Raging Bolt ex - 208/162,SV05: Temporal Forces,Special Illustration Rare,54.8
+2026-11-26,55,pokemon-sv-white-flare-keldeo-ex-167-086-special-illustration-rare,Keldeo ex - 167/086,SV: White Flare,Special Illustration Rare,53.95
+2026-11-26,56,pokemon-sv01-scarlet-violet-base-set-gardevoir-ex-245-198-special-illustration-rare,Gardevoir ex - 245/198,SV01: Scarlet & Violet Base Set,Special Illustration Rare,53.72
+2026-11-26,57,pokemon-sv-scarlet-violet-151-bulbasaur-166-165-illustration-rare,Bulbasaur - 166/165,SV: Scarlet & Violet 151,Illustration Rare,51.6
+2026-11-26,58,pokemon-sv-scarlet-violet-151-charmeleon-169-165-illustration-rare,Charmeleon - 169/165,SV: Scarlet & Violet 151,Illustration Rare,51.1
+2026-11-26,59,pokemon-sv-white-flare-zoroark-143-086-illustration-rare,Zoroark - 143/086,SV: White Flare,Illustration Rare,50.8
+2026-11-26,60,pokemon-sv-scarlet-violet-151-pikachu-173-165-illustration-rare,Pikachu - 173/165,SV: Scarlet & Violet 151,Illustration Rare,50.46
+2026-11-26,61,pokemon-sv-black-bolt-n-s-plan-170-086-special-illustration-rare,N's Plan - 170/086,SV: Black Bolt,Special Illustration Rare,50.06
+2026-11-26,62,pokemon-sv-scarlet-violet-151-alakazam-ex-201-165-special-illustration-rare,Alakazam ex - 201/165,SV: Scarlet & Violet 151,Special Illustration Rare,49.76
+2026-11-26,63,pokemon-sv-shrouded-fable-houndoom-066-064-illustration-rare,Houndoom - 066/064,SV: Shrouded Fable,Illustration Rare,49.22
+2026-11-26,64,pokemon-sv-black-bolt-haxorus-147-086-illustration-rare,Haxorus - 147/086,SV: Black Bolt,Illustration Rare,49.15
+2026-11-26,65,pokemon-sv02-paldea-evolved-sprigatito-196-193-illustration-rare,Sprigatito - 196/193,SV02: Paldea Evolved,Illustration Rare,48.38
+2026-11-26,66,pokemon-sv-scarlet-violet-151-psyduck-175-165-illustration-rare,Psyduck - 175/165,SV: Scarlet & Violet 151,Illustration Rare,48.04
+2026-11-26,67,pokemon-sv-black-bolt-volcarona-100-086-illustration-rare,Volcarona - 100/086,SV: Black Bolt,Illustration Rare,47.39
+2026-11-26,68,pokemon-sv01-scarlet-violet-base-set-drowzee-210-198-illustration-rare,Drowzee - 210/198,SV01: Scarlet & Violet Base Set,Illustration Rare,47.28
+2026-11-26,69,pokemon-sv05-temporal-forces-morty-s-conviction-211-162-special-illustration-rare,Morty's Conviction - 211/162,SV05: Temporal Forces,Special Illustration Rare,46.83
+2026-11-26,70,pokemon-sv05-temporal-forces-gouging-fire-ex-204-162-special-illustration-rare,Gouging Fire ex - 204/162,SV05: Temporal Forces,Special Illustration Rare,46.48
+2026-11-26,71,pokemon-sv05-temporal-forces-sawsbuck-166-162-illustration-rare,Sawsbuck - 166/162,SV05: Temporal Forces,Illustration Rare,44.88
+2026-11-26,72,pokemon-sv02-paldea-evolved-tinkaton-ex-262-193-special-illustration-rare,Tinkaton ex - 262/193,SV02: Paldea Evolved,Special Illustration Rare,44.19
+2026-11-26,73,pokemon-sv-scarlet-violet-151-wartortle-171-165-illustration-rare,Wartortle - 171/165,SV: Scarlet & Violet 151,Illustration Rare,43.67
+2026-11-26,74,pokemon-sv04-paradox-rift-altaria-ex-253-182-special-illustration-rare,Altaria ex - 253/182,SV04: Paradox Rift,Special Illustration Rare,43.56
+2026-11-26,75,pokemon-sv02-paldea-evolved-iono-269-193-special-illustration-rare,Iono - 269/193,SV02: Paldea Evolved,Special Illustration Rare,43.48
+2026-11-26,76,pokemon-sv-prismatic-evolutions-iron-valiant-ex-special-illustration-rare,Iron Valiant ex,SV: Prismatic Evolutions,Special Illustration Rare,43.34
+2026-11-26,77,pokemon-sv-white-flare-samurott-107-086-illustration-rare,Samurott - 107/086,SV: White Flare,Illustration Rare,42.81
+2026-11-26,78,pokemon-sv05-temporal-forces-iron-crown-ex-206-162-special-illustration-rare,Iron Crown ex - 206/162,SV05: Temporal Forces,Special Illustration Rare,42.6
+2026-11-26,79,pokemon-sv-shrouded-fable-duskull-068-064-illustration-rare,Duskull - 068/064,SV: Shrouded Fable,Illustration Rare,41.93
+2026-11-26,80,pokemon-sv04-paradox-rift-minun-194-182-illustration-rare,Minun - 194/182,SV04: Paradox Rift,Illustration Rare,41.82
+2026-11-26,81,pokemon-sv-black-bolt-dwebble-129-086-illustration-rare,Dwebble - 129/086,SV: Black Bolt,Illustration Rare,41.64
+2026-11-26,82,pokemon-sv06-twilight-masquerade-chansey-187-167-illustration-rare,Chansey - 187/167,SV06: Twilight Masquerade,Illustration Rare,41.5
+2026-11-26,83,pokemon-sv10-destined-rivals-misty-s-psyduck-193-182-illustration-rare,Misty's Psyduck - 193/182,SV10: Destined Rivals,Illustration Rare,41.27
+2026-11-26,84,pokemon-sv02-paldea-evolved-chi-yu-ex-259-193-special-illustration-rare,Chi-Yu ex - 259/193,SV02: Paldea Evolved,Special Illustration Rare,41.21
+2026-11-26,85,pokemon-sv04-paradox-rift-plusle-193-182-illustration-rare,Plusle - 193/182,SV04: Paradox Rift,Illustration Rare,40.98
+2026-11-26,86,pokemon-sv-black-bolt-lilligant-092-086-illustration-rare,Lilligant - 092/086,SV: Black Bolt,Illustration Rare,40.61
+2026-11-26,87,pokemon-sv06-twilight-masquerade-carmine-217-167-special-illustration-rare,Carmine - 217/167,SV06: Twilight Masquerade,Special Illustration Rare,40.37
+2026-11-26,88,pokemon-sv-black-bolt-audino-151-086-illustration-rare,Audino - 151/086,SV: Black Bolt,Illustration Rare,40.25
+2026-11-26,89,pokemon-sv06-twilight-masquerade-bloodmoon-ursaluna-ex-216-167-special-illustration-rare,Bloodmoon Ursaluna ex - 216/167,SV06: Twilight Masquerade,Special Illustration Rare,40.15
+2026-11-26,90,pokemon-sv09-journey-together-salamence-ex-187-159-special-illustration-rare,Salamence ex - 187/159,SV09: Journey Together,Special Illustration Rare,40.08
+2026-11-26,91,pokemon-sv-black-bolt-amoonguss-096-086-illustration-rare,Amoonguss - 096/086,SV: Black Bolt,Illustration Rare,39.98
+2026-11-26,92,pokemon-sv10-destined-rivals-team-rocket-s-crobat-ex-234-182-special-illustration-rare,Team Rocket's Crobat ex - 234/182,SV10: Destined Rivals,Special Illustration Rare,39.84
+2026-11-26,93,pokemon-sv07-stellar-crown-hydrapple-ex-167-142-special-illustration-rare,Hydrapple ex - 167/142,SV07: Stellar Crown,Special Illustration Rare,39.83
+2026-11-26,94,pokemon-sv02-paldea-evolved-fuecoco-201-193-illustration-rare,Fuecoco - 201/193,SV02: Paldea Evolved,Illustration Rare,39.81
+2026-11-26,95,pokemon-sv02-paldea-evolved-marill-204-193-illustration-rare,Marill - 204/193,SV02: Paldea Evolved,Illustration Rare,39.51
+2026-11-26,96,pokemon-sv-prismatic-evolutions-bloodmoon-ursaluna-ex-special-illustration-rare,Bloodmoon Ursaluna ex,SV: Prismatic Evolutions,Special Illustration Rare,39.15
+2026-11-26,97,pokemon-sv01-scarlet-violet-base-set-slowpoke-204-198-illustration-rare,Slowpoke - 204/198,SV01: Scarlet & Violet Base Set,Illustration Rare,38.95
+2026-11-26,98,pokemon-sv-white-flare-hilda-171-086-special-illustration-rare,Hilda - 171/086,SV: White Flare,Special Illustration Rare,38.78
+2026-11-26,99,pokemon-sv-black-bolt-krookodile-137-086-illustration-rare,Krookodile - 137/086,SV: Black Bolt,Illustration Rare,38.58
+2026-11-26,100,pokemon-sv-shrouded-fable-horsea-067-064-illustration-rare,Horsea - 067/064,SV: Shrouded Fable,Illustration Rare,38.4
+2026-11-26,101,pokemon-sv-prismatic-evolutions-palafin-ex-special-illustration-rare,Palafin ex,SV: Prismatic Evolutions,Special Illustration Rare,38.35
+2026-11-26,102,pokemon-sv05-temporal-forces-deerling-165-162-illustration-rare,Deerling - 165/162,SV05: Temporal Forces,Illustration Rare,38.1
+2026-11-26,103,pokemon-sv-white-flare-liepard-137-086-illustration-rare,Liepard - 137/086,SV: White Flare,Illustration Rare,38.01
+2026-11-26,104,pokemon-sv05-temporal-forces-walking-wake-ex-205-162-special-illustration-rare,Walking Wake ex - 205/162,SV05: Temporal Forces,Special Illustration Rare,37.71
+2026-11-26,105,pokemon-sv-scarlet-violet-151-dragonair-181-165-illustration-rare,Dragonair - 181/165,SV: Scarlet & Violet 151,Illustration Rare,37.0
+2026-11-26,106,pokemon-sv05-temporal-forces-litten-167-162-illustration-rare,Litten - 167/162,SV05: Temporal Forces,Illustration Rare,36.7
+2026-11-26,107,pokemon-sv-shrouded-fable-cassiopeia-094-064-special-illustration-rare,Cassiopeia - 094/064,SV: Shrouded Fable,Special Illustration Rare,36.45
+2026-11-26,108,pokemon-sv-prismatic-evolutions-gholdengo-ex-special-illustration-rare,Gholdengo ex,SV: Prismatic Evolutions,Special Illustration Rare,35.98
+2026-11-26,109,pokemon-sv-scarlet-violet-151-ivysaur-167-165-illustration-rare,Ivysaur - 167/165,SV: Scarlet & Violet 151,Illustration Rare,35.6
+2026-11-26,110,pokemon-sv-black-bolt-serperior-ex-164-086-special-illustration-rare,Serperior ex - 164/086,SV: Black Bolt,Special Illustration Rare,35.51
+2026-11-26,111,pokemon-sv01-scarlet-violet-base-set-ralts-211-198-illustration-rare,Ralts - 211/198,SV01: Scarlet & Violet Base Set,Illustration Rare,35.38
+2026-11-26,112,pokemon-sv-black-bolt-genesect-ex-169-086-special-illustration-rare,Genesect ex - 169/086,SV: Black Bolt,Special Illustration Rare,34.82
+2026-11-26,113,pokemon-sv-white-flare-emboar-098-086-illustration-rare,Emboar - 098/086,SV: White Flare,Illustration Rare,34.6
+2026-11-26,114,pokemon-sv02-paldea-evolved-mismagius-212-193-illustration-rare,Mismagius - 212/193,SV02: Paldea Evolved,Illustration Rare,34.35
+2026-11-26,115,pokemon-sv07-stellar-crown-terapagos-ex-170-142-special-illustration-rare,Terapagos ex - 170/142,SV07: Stellar Crown,Special Illustration Rare,34.19
+2026-11-26,116,pokemon-sv01-scarlet-violet-base-set-kirlia-212-198-illustration-rare,Kirlia - 212/198,SV01: Scarlet & Violet Base Set,Illustration Rare,33.32
+2026-11-26,117,pokemon-sv09-journey-together-n-s-zoroark-ex-185-159-special-illustration-rare,N's Zoroark ex - 185/159,SV09: Journey Together,Special Illustration Rare,33.02
+2026-11-26,118,pokemon-sv06-twilight-masquerade-sinistcha-ex-210-167-special-illustration-rare,Sinistcha ex - 210/167,SV06: Twilight Masquerade,Special Illustration Rare,32.81
+2026-11-26,119,pokemon-sv02-paldea-evolved-baxcalibur-210-193-illustration-rare,Baxcalibur - 210/193,SV02: Paldea Evolved,Illustration Rare,32.35
+2026-11-26,120,pokemon-sv-white-flare-vanilluxe-113-086-illustration-rare,Vanilluxe - 113/086,SV: White Flare,Illustration Rare,32.3
+2026-11-26,121,pokemon-sv02-paldea-evolved-skeledirge-ex-258-193-special-illustration-rare,Skeledirge ex - 258/193,SV02: Paldea Evolved,Special Illustration Rare,32.29
+2026-11-26,122,pokemon-sv05-temporal-forces-cinccino-183-162-illustration-rare,Cinccino - 183/162,SV05: Temporal Forces,Illustration Rare,32.28
+2026-11-26,123,pokemon-sv-scarlet-violet-151-poliwhirl-176-165-illustration-rare,Poliwhirl - 176/165,SV: Scarlet & Violet 151,Illustration Rare,31.86
+2026-11-26,124,pokemon-sv04-paradox-rift-garchomp-ex-245-182-special-illustration-rare,Garchomp ex - 245/182,SV04: Paradox Rift,Special Illustration Rare,31.74
+2026-11-26,125,pokemon-sv-shrouded-fable-fezandipiti-ex-092-064-special-illustration-rare,Fezandipiti ex - 092/064,SV: Shrouded Fable,Special Illustration Rare,31.06
+2026-11-26,126,pokemon-sv-white-flare-zorua-142-086-illustration-rare,Zorua - 142/086,SV: White Flare,Illustration Rare,31.04
+2026-11-26,127,pokemon-sv03-obsidian-flames-ninetales-199-197-illustration-rare,Ninetales - 199/197,SV03: Obsidian Flames,Illustration Rare,30.87
+2026-11-26,128,pokemon-sv-black-bolt-klinklang-141-086-illustration-rare,Klinklang - 141/086,SV: Black Bolt,Illustration Rare,30.79
+2026-11-26,129,pokemon-sv-white-flare-leavanny-089-086-illustration-rare,Leavanny - 089/086,SV: White Flare,Illustration Rare,30.69
+2026-11-26,130,pokemon-sv05-temporal-forces-metagross-178-162-illustration-rare,Metagross - 178/162,SV05: Temporal Forces,Illustration Rare,30.65
+2026-11-26,131,pokemon-sv-black-bolt-meloetta-ex-167-086-special-illustration-rare,Meloetta ex - 167/086,SV: Black Bolt,Special Illustration Rare,30.46
+2026-11-26,132,pokemon-sv04-paradox-rift-steelix-208-182-illustration-rare,Steelix - 208/182,SV04: Paradox Rift,Illustration Rare,30.13
+2026-11-26,133,pokemon-sv08-surging-sparks-hydreigon-ex-240-191-special-illustration-rare,Hydreigon ex - 240/191,SV08: Surging Sparks,Special Illustration Rare,29.37
+2026-11-26,134,pokemon-sv02-paldea-evolved-sudowoodo-219-193-illustration-rare,Sudowoodo - 219/193,SV02: Paldea Evolved,Illustration Rare,29.24
+2026-11-26,135,pokemon-sv05-temporal-forces-iron-leaves-ex-203-162-special-illustration-rare,Iron Leaves ex - 203/162,SV05: Temporal Forces,Special Illustration Rare,28.77
+2026-11-26,136,pokemon-sv02-paldea-evolved-tinkatuff-217-193-illustration-rare,Tinkatuff - 217/193,SV02: Paldea Evolved,Illustration Rare,28.73
+2026-11-26,137,pokemon-sv-shrouded-fable-dusclops-069-064-illustration-rare,Dusclops - 069/064,SV: Shrouded Fable,Illustration Rare,28.58
+2026-11-26,138,pokemon-sv04-paradox-rift-gholdengo-ex-252-182-special-illustration-rare,Gholdengo ex - 252/182,SV04: Paradox Rift,Special Illustration Rare,28.58
+2026-11-26,139,pokemon-sv-shrouded-fable-dusknoir-070-064-illustration-rare,Dusknoir - 070/064,SV: Shrouded Fable,Illustration Rare,28.27
+2026-11-26,140,pokemon-sv02-paldea-evolved-heracross-194-193-illustration-rare,Heracross - 194/193,SV02: Paldea Evolved,Illustration Rare,28.13
+2026-11-26,141,pokemon-sv04-paradox-rift-mantyke-189-182-illustration-rare,Mantyke - 189/182,SV04: Paradox Rift,Illustration Rare,27.97
+2026-11-26,142,pokemon-sv08-surging-sparks-durant-ex-236-191-special-illustration-rare,Durant ex - 236/191,SV08: Surging Sparks,Special Illustration Rare,27.79
+2026-11-26,143,pokemon-sv04-paradox-rift-aipom-211-182-illustration-rare,Aipom - 211/182,SV04: Paradox Rift,Illustration Rare,27.57
+2026-11-26,144,pokemon-sv-white-flare-virizion-095-086-illustration-rare,Virizion - 095/086,SV: White Flare,Illustration Rare,27.54
+2026-11-26,145,pokemon-sv-white-flare-joltik-116-086-illustration-rare,Joltik - 116/086,SV: White Flare,Illustration Rare,27.43
+2026-11-26,146,pokemon-sv04-paradox-rift-roaring-moon-ex-251-182-special-illustration-rare,Roaring Moon ex - 251/182,SV04: Paradox Rift,Special Illustration Rare,27.4
+2026-11-26,147,pokemon-sv06-twilight-masquerade-lana-s-aid-219-167-special-illustration-rare,Lana's Aid - 219/167,SV06: Twilight Masquerade,Special Illustration Rare,27.32
+2026-11-26,148,pokemon-sv10-destined-rivals-ethan-s-adventure-236-182-special-illustration-rare,Ethan's Adventure - 236/182,SV10: Destined Rivals,Special Illustration Rare,27.18
+2026-11-26,149,pokemon-sv05-temporal-forces-lickitung-180-162-illustration-rare,Lickitung - 180/162,SV05: Temporal Forces,Illustration Rare,27.14
+2026-11-26,150,pokemon-sv-white-flare-lillipup-154-086-illustration-rare,Lillipup - 154/086,SV: White Flare,Illustration Rare,26.9
+2026-11-26,151,pokemon-sv-prismatic-evolutions-pecharunt-ex-special-illustration-rare,Pecharunt ex,SV: Prismatic Evolutions,Special Illustration Rare,26.79
+2026-11-26,152,pokemon-sv-white-flare-tepig-096-086-illustration-rare,Tepig - 096/086,SV: White Flare,Illustration Rare,26.69
+2026-11-26,153,pokemon-sv-black-bolt-pidove-148-086-illustration-rare,Pidove - 148/086,SV: Black Bolt,Illustration Rare,26.65
+2026-11-26,154,pokemon-sv-prismatic-evolutions-terapagos-ex-169-131-special-illustration-rare,Terapagos ex - 169/131,SV: Prismatic Evolutions,Special Illustration Rare,26.59
+2026-11-26,155,pokemon-sv03-obsidian-flames-cleffa-202-197-illustration-rare,Cleffa - 202/197,SV03: Obsidian Flames,Illustration Rare,26.52
+2026-11-26,156,pokemon-sv04-paradox-rift-minior-201-182-illustration-rare,Minior - 201/182,SV04: Paradox Rift,Illustration Rare,26.37
+2026-11-26,157,pokemon-sv05-temporal-forces-bianca-s-devotion-209-162-special-illustration-rare,Bianca's Devotion - 209/162,SV05: Temporal Forces,Special Illustration Rare,26.11
+2026-11-26,158,pokemon-sv-prismatic-evolutions-iron-crown-ex-special-illustration-rare,Iron Crown ex,SV: Prismatic Evolutions,Special Illustration Rare,26.03
+2026-11-26,159,pokemon-sv-black-bolt-landorus-131-086-illustration-rare,Landorus - 131/086,SV: Black Bolt,Illustration Rare,25.9
+2026-11-26,160,pokemon-sv02-paldea-evolved-tinkatink-216-193-illustration-rare,Tinkatink - 216/193,SV02: Paldea Evolved,Illustration Rare,25.9
+2026-11-26,161,pokemon-sv-shrouded-fable-cresselia-071-064-illustration-rare,Cresselia - 071/064,SV: Shrouded Fable,Illustration Rare,25.67
+2026-11-26,162,pokemon-sv08-surging-sparks-latios-203-191-illustration-rare,Latios - 203/191,SV08: Surging Sparks,Illustration Rare,25.62
+2026-11-26,163,pokemon-sv04-paradox-rift-joltik-196-182-illustration-rare,Joltik - 196/182,SV04: Paradox Rift,Illustration Rare,24.92
+2026-11-26,164,pokemon-sv09-journey-together-iono-s-bellibolt-ex-183-159-special-illustration-rare,Iono's Bellibolt ex - 183/159,SV09: Journey Together,Special Illustration Rare,24.91
+2026-11-26,165,pokemon-sv02-paldea-evolved-chien-pao-ex-261-193-special-illustration-rare,Chien-Pao ex - 261/193,SV02: Paldea Evolved,Special Illustration Rare,24.79
+2026-11-26,166,pokemon-sv-black-bolt-cobalion-144-086-illustration-rare,Cobalion - 144/086,SV: Black Bolt,Illustration Rare,24.67
+2026-11-26,167,pokemon-sv01-scarlet-violet-base-set-riolu-215-198-illustration-rare,Riolu - 215/198,SV01: Scarlet & Violet Base Set,Illustration Rare,24.62
+2026-11-26,168,pokemon-sv-black-bolt-conkeldurr-127-086-illustration-rare,Conkeldurr - 127/086,SV: Black Bolt,Illustration Rare,24.5
+2026-11-26,169,pokemon-sv05-temporal-forces-arbok-176-162-illustration-rare,Arbok - 176/162,SV05: Temporal Forces,Illustration Rare,24.43
+2026-11-26,170,pokemon-sv02-paldea-evolved-meowscarada-ex-256-193-special-illustration-rare,Meowscarada ex - 256/193,SV02: Paldea Evolved,Special Illustration Rare,24.4
+2026-11-26,171,pokemon-sv-white-flare-sawsbuck-092-086-illustration-rare,Sawsbuck - 092/086,SV: White Flare,Illustration Rare,24.32
+2026-11-26,172,pokemon-sv-black-bolt-fraxure-146-086-illustration-rare,Fraxure - 146/086,SV: Black Bolt,Illustration Rare,24.31
+2026-11-26,173,pokemon-sv04-paradox-rift-yveltal-205-182-illustration-rare,Yveltal - 205/182,SV04: Paradox Rift,Illustration Rare,24.24
+2026-11-26,174,pokemon-sv-shrouded-fable-pecharunt-ex-093-064-special-illustration-rare,Pecharunt ex - 093/064,SV: Shrouded Fable,Special Illustration Rare,23.94
+2026-11-26,175,pokemon-sv-shrouded-fable-munkidori-illustration-rare,Munkidori,SV: Shrouded Fable,Illustration Rare,23.78
+2026-11-26,176,pokemon-sv06-twilight-masquerade-hisuian-growlithe-181-167-illustration-rare,Hisuian Growlithe - 181/167,SV06: Twilight Masquerade,Illustration Rare,23.74
+2026-11-26,177,pokemon-sv05-temporal-forces-drampa-184-162-illustration-rare,Drampa - 184/162,SV05: Temporal Forces,Illustration Rare,23.44
+2026-11-26,178,pokemon-sv-black-bolt-solosis-118-086-illustration-rare,Solosis - 118/086,SV: Black Bolt,Illustration Rare,22.98
+2026-11-26,179,pokemon-sv-black-bolt-tirtouga-106-086-illustration-rare,Tirtouga - 106/086,SV: Black Bolt,Illustration Rare,22.84
+2026-11-26,180,pokemon-sv-black-bolt-minccino-152-086-illustration-rare,Minccino - 152/086,SV: Black Bolt,Illustration Rare,22.84
+2026-11-26,181,pokemon-sv-white-flare-whimsicott-ex-165-086-special-illustration-rare,Whimsicott ex - 165/086,SV: White Flare,Special Illustration Rare,22.82
+2026-11-26,182,pokemon-sv-prismatic-evolutions-iron-hands-ex-154-131-special-illustration-rare,Iron Hands ex - 154/131,SV: Prismatic Evolutions,Special Illustration Rare,22.67
+2026-11-26,183,pokemon-sv-black-bolt-unfezant-150-086-illustration-rare,Unfezant - 150/086,SV: Black Bolt,Illustration Rare,22.65
+2026-11-26,184,pokemon-sv06-twilight-masquerade-kieran-218-167-special-illustration-rare,Kieran - 218/167,SV06: Twilight Masquerade,Special Illustration Rare,22.57
+2026-11-26,185,pokemon-sv02-paldea-evolved-eiscue-205-193-illustration-rare,Eiscue - 205/193,SV02: Paldea Evolved,Illustration Rare,22.56
+2026-11-26,186,pokemon-sv-black-bolt-scolipede-134-086-illustration-rare,Scolipede - 134/086,SV: Black Bolt,Illustration Rare,22.0
+2026-11-26,187,pokemon-sv-shrouded-fable-bewear-079-064-illustration-rare,Bewear - 079/064,SV: Shrouded Fable,Illustration Rare,21.81
+2026-11-26,188,pokemon-sv-shrouded-fable-zorua-075-064-illustration-rare,Zorua - 075/064,SV: Shrouded Fable,Illustration Rare,21.76
+2026-11-26,189,pokemon-sv-white-flare-litwick-101-086-illustration-rare,Litwick - 101/086,SV: White Flare,Illustration Rare,21.55
+2026-11-26,190,pokemon-sv-white-flare-ducklett-109-086-illustration-rare,Ducklett - 109/086,SV: White Flare,Illustration Rare,21.48
+2026-11-26,191,pokemon-sv09-journey-together-hop-s-zacian-ex-186-159-special-illustration-rare,Hop's Zacian ex - 186/159,SV09: Journey Together,Special Illustration Rare,21.38
+2026-11-26,192,pokemon-sv-white-flare-stoutland-156-086-illustration-rare,Stoutland - 156/086,SV: White Flare,Illustration Rare,21.23
+2026-11-26,193,pokemon-sv-white-flare-gothita-124-086-illustration-rare,Gothita - 124/086,SV: White Flare,Illustration Rare,21.11
+2026-11-26,194,pokemon-sv01-scarlet-violet-base-set-fidough-213-198-illustration-rare,Fidough - 213/198,SV01: Scarlet & Violet Base Set,Illustration Rare,21.11
+2026-11-26,195,pokemon-sv-white-flare-jellicent-ex-168-086-special-illustration-rare,Jellicent ex - 168/086,SV: White Flare,Special Illustration Rare,21.05
+2026-11-26,196,pokemon-sv06-twilight-masquerade-tatsugiri-186-167-illustration-rare,Tatsugiri - 186/167,SV06: Twilight Masquerade,Illustration Rare,20.8
+2026-11-26,197,pokemon-sv02-paldea-evolved-frigibax-208-193-illustration-rare,Frigibax - 208/193,SV02: Paldea Evolved,Illustration Rare,20.64
+2026-11-26,198,pokemon-sv-black-bolt-cinccino-153-086-illustration-rare,Cinccino - 153/086,SV: Black Bolt,Illustration Rare,20.4
+2026-11-26,199,pokemon-sv08-surging-sparks-alolan-exeggutor-ex-242-191-special-illustration-rare,Alolan Exeggutor ex - 242/191,SV08: Surging Sparks,Special Illustration Rare,20.2
+2026-11-26,200,pokemon-sv-white-flare-zebstrika-115-086-illustration-rare,Zebstrika - 115/086,SV: White Flare,Illustration Rare,20.16
+2026-11-26,201,pokemon-sv04-paradox-rift-magby-186-182-illustration-rare,Magby - 186/182,SV04: Paradox Rift,Illustration Rare,19.92
+2026-11-26,202,pokemon-sv-black-bolt-snivy-087-086-illustration-rare,Snivy - 087/086,SV: Black Bolt,Illustration Rare,19.91
+2026-11-26,203,pokemon-sv-prismatic-evolutions-crispin-171-131-special-illustration-rare,Crispin - 171/131,SV: Prismatic Evolutions,Special Illustration Rare,19.91
+2026-11-26,204,pokemon-sv04-paradox-rift-golisopod-ex-246-182-special-illustration-rare,Golisopod ex - 246/182,SV04: Paradox Rift,Special Illustration Rare,19.82
+2026-11-26,205,pokemon-sv-prismatic-evolutions-sandy-shocks-ex-159-131-special-illustration-rare,Sandy Shocks ex - 159/131,SV: Prismatic Evolutions,Special Illustration Rare,19.79
+2026-11-26,206,pokemon-sv-paldean-fates-iono-237-091-special-illustration-rare,Iono - 237/091,SV: Paldean Fates,Special Illustration Rare,19.6
+2026-11-26,207,pokemon-sv-white-flare-cofagrigus-123-086-illustration-rare,Cofagrigus - 123/086,SV: White Flare,Illustration Rare,19.53
+2026-11-26,208,pokemon-sv04-paradox-rift-iron-valiant-ex-249-182-special-illustration-rare,Iron Valiant ex - 249/182,SV04: Paradox Rift,Special Illustration Rare,19.34
+2026-11-26,209,pokemon-sv03-obsidian-flames-gloom-198-197-illustration-rare,Gloom - 198/197,SV03: Obsidian Flames,Illustration Rare,19.14
+2026-11-26,210,pokemon-sv02-paldea-evolved-floragato-197-193-illustration-rare,Floragato - 197/193,SV02: Paldea Evolved,Illustration Rare,19.08
+2026-11-26,211,pokemon-sv05-temporal-forces-minccino-182-162-illustration-rare,Minccino - 182/162,SV05: Temporal Forces,Illustration Rare,19.07
+2026-11-26,212,pokemon-sv02-paldea-evolved-fletchinder-199-193-illustration-rare,Fletchinder - 199/193,SV02: Paldea Evolved,Illustration Rare,19.02
+2026-11-26,213,pokemon-sv06-twilight-masquerade-teal-mask-ogerpon-ex-211-167-special-illustration-rare,Teal Mask Ogerpon ex - 211/167,SV06: Twilight Masquerade,Special Illustration Rare,18.81
+2026-11-26,214,pokemon-sv-white-flare-scrafty-139-086-illustration-rare,Scrafty - 139/086,SV: White Flare,Illustration Rare,18.74
+2026-11-26,215,pokemon-sv10-destined-rivals-team-rocket-s-giovanni-238-182-special-illustration-rare,Team Rocket's Giovanni - 238/182,SV10: Destined Rivals,Special Illustration Rare,18.7
+2026-11-26,216,pokemon-sv-white-flare-terrakion-135-086-illustration-rare,Terrakion - 135/086,SV: White Flare,Illustration Rare,18.66
+2026-11-26,217,pokemon-sv08-surging-sparks-lisia-s-appeal-246-191-special-illustration-rare,Lisia's Appeal - 246/191,SV08: Surging Sparks,Special Illustration Rare,18.65
+2026-11-26,218,pokemon-sv-shrouded-fable-okidogi-ex-090-064-special-illustration-rare,Okidogi ex - 090/064,SV: Shrouded Fable,Special Illustration Rare,18.45
+2026-11-26,219,pokemon-sv05-temporal-forces-snom-168-162-illustration-rare,Snom - 168/162,SV05: Temporal Forces,Illustration Rare,18.21
+2026-11-26,220,pokemon-sv04-paradox-rift-tapu-koko-ex-247-182-special-illustration-rare,Tapu Koko ex - 247/182,SV04: Paradox Rift,Special Illustration Rare,18.14
+2026-11-26,221,pokemon-sv-black-bolt-excadrill-ex-168-086-special-illustration-rare,Excadrill ex - 168/086,SV: Black Bolt,Special Illustration Rare,17.99
+2026-11-26,222,pokemon-sv01-scarlet-violet-base-set-greavard-214-198-illustration-rare,Greavard - 214/198,SV01: Scarlet & Violet Base Set,Illustration Rare,17.92
+2026-11-26,223,pokemon-sv01-scarlet-violet-base-set-miraidon-ex-244-198-special-illustration-rare,Miraidon ex - 244/198,SV01: Scarlet & Violet Base Set,Special Illustration Rare,17.79
+2026-11-26,224,pokemon-sv08-surging-sparks-jasmine-s-gaze-245-191-special-illustration-rare,Jasmine's Gaze - 245/191,SV08: Surging Sparks,Special Illustration Rare,17.75
+2026-11-26,225,pokemon-sv-paldean-fates-clive-236-091-special-illustration-rare,Clive - 236/091,SV: Paldean Fates,Special Illustration Rare,17.75
+2026-11-26,226,pokemon-sv02-paldea-evolved-arctibax-209-193-illustration-rare,Arctibax - 209/193,SV02: Paldea Evolved,Illustration Rare,17.64
+2026-11-26,227,pokemon-sv-prismatic-evolutions-lacey-175-131-special-illustration-rare,Lacey - 175/131,SV: Prismatic Evolutions,Special Illustration Rare,17.55
+2026-11-26,228,pokemon-sv08-surging-sparks-ceruledge-197-191-illustration-rare,Ceruledge - 197/191,SV08: Surging Sparks,Illustration Rare,17.42
+2026-11-26,229,pokemon-sv01-scarlet-violet-base-set-koraidon-ex-247-198-special-illustration-rare,Koraidon ex - 247/198,SV01: Scarlet & Violet Base Set,Special Illustration Rare,17.39
+2026-11-26,230,pokemon-sv04-paradox-rift-garbodor-204-182-illustration-rare,Garbodor - 204/182,SV04: Paradox Rift,Illustration Rare,17.39
+2026-11-26,231,pokemon-sv10-destined-rivals-ethan-s-typhlosion-190-182-illustration-rare,Ethan's Typhlosion - 190/182,SV10: Destined Rivals,Illustration Rare,17.36
+2026-11-26,232,pokemon-sv10-destined-rivals-misty-s-lapras-194-182-illustration-rare,Misty's Lapras - 194/182,SV10: Destined Rivals,Illustration Rare,17.32
+2026-11-26,233,pokemon-sv-prismatic-evolutions-wellspring-mask-ogerpon-ex-152-131-special-illustration-rare,Wellspring Mask Ogerpon ex - 152/131,SV: Prismatic Evolutions,Special Illustration Rare,17.1
+2026-11-26,234,pokemon-sv-white-flare-garbodor-141-086-illustration-rare,Garbodor - 141/086,SV: White Flare,Illustration Rare,17.02
+2026-11-26,235,pokemon-sv02-paldea-evolved-grusha-268-193-special-illustration-rare,Grusha - 268/193,SV02: Paldea Evolved,Special Illustration Rare,17.0
+2026-11-26,236,pokemon-sv01-scarlet-violet-base-set-wiglett-206-198-illustration-rare,Wiglett - 206/198,SV01: Scarlet & Violet Base Set,Illustration Rare,16.98
+2026-11-26,237,pokemon-sv04-paradox-rift-swablu-213-182-illustration-rare,Swablu - 213/182,SV04: Paradox Rift,Illustration Rare,16.76
+2026-11-26,238,pokemon-sv-white-flare-purrloin-136-086-illustration-rare,Purrloin - 136/086,SV: White Flare,Illustration Rare,16.69
+2026-11-26,239,pokemon-sv-scarlet-violet-151-machoke-177-165-illustration-rare,Machoke - 177/165,SV: Scarlet & Violet 151,Illustration Rare,16.68
+2026-11-26,240,pokemon-sv-white-flare-deerling-091-086-illustration-rare,Deerling - 091/086,SV: White Flare,Illustration Rare,16.65
+2026-11-26,241,pokemon-sv-black-bolt-alomomola-108-086-illustration-rare,Alomomola - 108/086,SV: Black Bolt,Illustration Rare,16.64
+2026-11-26,242,pokemon-sv07-stellar-crown-lacey-172-142-special-illustration-rare,Lacey - 172/142,SV07: Stellar Crown,Special Illustration Rare,16.59
+2026-11-26,243,pokemon-sv-white-flare-druddigon-151-086-illustration-rare,Druddigon - 151/086,SV: White Flare,Illustration Rare,16.51
+2026-11-26,244,pokemon-sv-black-bolt-petilil-091-086-illustration-rare,Petilil - 091/086,SV: Black Bolt,Illustration Rare,16.5
+2026-11-26,245,pokemon-sv04-paradox-rift-brute-bonnet-207-182-illustration-rare,Brute Bonnet - 207/182,SV04: Paradox Rift,Illustration Rare,16.46
+2026-11-26,246,pokemon-sv07-stellar-crown-galvantula-ex-168-142-special-illustration-rare,Galvantula ex - 168/142,SV07: Stellar Crown,Special Illustration Rare,16.44
+2026-11-26,247,pokemon-sv-white-flare-galvantula-117-086-illustration-rare,Galvantula - 117/086,SV: White Flare,Illustration Rare,16.32
+2026-11-26,248,pokemon-sv-black-bolt-eelektrik-114-086-illustration-rare,Eelektrik - 114/086,SV: Black Bolt,Illustration Rare,16.23
+2026-11-26,249,pokemon-sv-black-bolt-eelektross-115-086-illustration-rare,Eelektross - 115/086,SV: Black Bolt,Illustration Rare,16.12
+2026-11-26,250,pokemon-sv01-scarlet-violet-base-set-miriam-251-198-special-illustration-rare,Miriam - 251/198,SV01: Scarlet & Violet Base Set,Special Illustration Rare,16.11
+2026-11-26,251,pokemon-sv05-temporal-forces-eri-210-162-special-illustration-rare,Eri - 210/162,SV05: Temporal Forces,Special Illustration Rare,15.97
+2026-11-26,252,pokemon-sv10-destined-rivals-team-rocket-s-meowth-203-182-illustration-rare,Team Rocket's Meowth - 203/182,SV10: Destined Rivals,Illustration Rare,15.82
+2026-11-26,253,pokemon-sv02-paldea-evolved-crocalor-202-193-illustration-rare,Crocalor - 202/193,SV02: Paldea Evolved,Illustration Rare,15.76
+2026-11-26,254,pokemon-sv07-stellar-crown-milcery-152-142-illustration-rare,Milcery - 152/142,SV07: Stellar Crown,Illustration Rare,15.73
+2026-11-26,255,pokemon-sv10-destined-rivals-arven-s-mabosstiff-ex-235-182-special-illustration-rare,Arven's Mabosstiff ex - 235/182,SV10: Destined Rivals,Special Illustration Rare,15.65
+2026-11-26,256,pokemon-sv-shrouded-fable-fraxure-077-064-illustration-rare,Fraxure - 077/064,SV: Shrouded Fable,Illustration Rare,15.63
+2026-11-26,257,pokemon-sv05-temporal-forces-iron-boulder-ex-207-162-special-illustration-rare,Iron Boulder ex - 207/162,SV05: Temporal Forces,Special Illustration Rare,15.56
+2026-11-26,258,pokemon-sv02-paldea-evolved-boss-s-orders-265-193-special-illustration-rare,Boss's Orders - 265/193,SV02: Paldea Evolved,Special Illustration Rare,15.52
+2026-11-26,259,pokemon-sv-black-bolt-axew-145-086-illustration-rare,Axew - 145/086,SV: Black Bolt,Illustration Rare,15.5
+2026-11-26,260,pokemon-sv02-paldea-evolved-paldean-tauros-218-193-illustration-rare,Paldean Tauros - 218/193,SV02: Paldea Evolved,Illustration Rare,15.48
+2026-11-26,261,pokemon-sv-prismatic-evolutions-kieran-174-131-special-illustration-rare,Kieran - 174/131,SV: Prismatic Evolutions,Special Illustration Rare,15.32
+2026-11-26,262,pokemon-sv01-scarlet-violet-base-set-pachirisu-208-198-illustration-rare,Pachirisu - 208/198,SV01: Scarlet & Violet Base Set,Illustration Rare,15.2
+2026-11-26,263,pokemon-sv-black-bolt-tynamo-113-086-illustration-rare,Tynamo - 113/086,SV: Black Bolt,Illustration Rare,15.19
+2026-11-26,264,pokemon-sv-white-flare-ferrothorn-149-086-illustration-rare,Ferrothorn - 149/086,SV: White Flare,Illustration Rare,15.07
+2026-11-26,265,pokemon-sv-scarlet-violet-151-nidoking-174-165-illustration-rare,Nidoking - 174/165,SV: Scarlet & Violet 151,Illustration Rare,15.02
+2026-11-26,266,pokemon-sv-white-flare-gigalith-129-086-illustration-rare,Gigalith - 129/086,SV: White Flare,Illustration Rare,14.98
+2026-11-26,267,pokemon-sv02-paldea-evolved-paldean-wooper-221-193-illustration-rare,Paldean Wooper - 221/193,SV02: Paldea Evolved,Illustration Rare,14.97
+2026-11-26,268,pokemon-sv-black-bolt-foongus-095-086-illustration-rare,Foongus - 095/086,SV: Black Bolt,Illustration Rare,14.82
+2026-11-26,269,pokemon-sv-shrouded-fable-munkidori-ex-091-064-special-illustration-rare,Munkidori ex - 091/064,SV: Shrouded Fable,Special Illustration Rare,14.78
+2026-11-26,270,pokemon-sv-prismatic-evolutions-janine-s-secret-art-173-131-special-illustration-rare,Janine's Secret Art - 173/131,SV: Prismatic Evolutions,Special Illustration Rare,14.68
+2026-11-26,271,pokemon-sv-white-flare-sewaddle-087-086-illustration-rare,Sewaddle - 087/086,SV: White Flare,Illustration Rare,14.66
+2026-11-26,272,pokemon-sv02-paldea-evolved-quaxly-206-193-illustration-rare,Quaxly - 206/193,SV02: Paldea Evolved,Illustration Rare,14.65
+2026-11-26,273,pokemon-sv05-temporal-forces-salvatore-212-162-special-illustration-rare,Salvatore - 212/162,SV05: Temporal Forces,Special Illustration Rare,14.63
+2026-11-26,274,pokemon-sv-white-flare-dewott-106-086-illustration-rare,Dewott - 106/086,SV: White Flare,Illustration Rare,14.58
+2026-11-26,275,pokemon-sv02-paldea-evolved-wo-chien-ex-257-193-special-illustration-rare,Wo-Chien ex - 257/193,SV02: Paldea Evolved,Special Illustration Rare,14.53
+2026-11-26,276,pokemon-sv-prismatic-evolutions-teal-mask-ogerpon-ex-145-131-special-illustration-rare,Teal Mask Ogerpon ex - 145/131,SV: Prismatic Evolutions,Special Illustration Rare,14.52
+2026-11-26,277,pokemon-sv01-scarlet-violet-base-set-starly-221-198-illustration-rare,Starly - 221/198,SV01: Scarlet & Violet Base Set,Illustration Rare,14.46
+2026-11-26,278,pokemon-sv-shrouded-fable-cufant-076-064-illustration-rare,Cufant - 076/064,SV: Shrouded Fable,Illustration Rare,14.45
+2026-11-26,279,pokemon-sv03-obsidian-flames-pidgeot-ex-225-197-special-illustration-rare,Pidgeot ex - 225/197,SV03: Obsidian Flames,Special Illustration Rare,14.44
+2026-11-26,280,pokemon-sv-white-flare-gothorita-125-086-illustration-rare,Gothorita - 125/086,SV: White Flare,Illustration Rare,14.42
+2026-11-26,281,pokemon-sv04-paradox-rift-porygon-z-214-182-illustration-rare,Porygon-Z - 214/182,SV04: Paradox Rift,Illustration Rare,14.41
+2026-11-26,282,pokemon-sv02-paldea-evolved-pyroar-200-193-illustration-rare,Pyroar - 200/193,SV02: Paldea Evolved,Illustration Rare,14.39
+2026-11-26,283,pokemon-sv-scarlet-violet-151-caterpie-172-165-illustration-rare,Caterpie - 172/165,SV: Scarlet & Violet 151,Illustration Rare,14.32
+2026-11-26,284,pokemon-sv04-paradox-rift-loudred-212-182-illustration-rare,Loudred - 212/182,SV04: Paradox Rift,Illustration Rare,14.29
+2026-11-26,285,pokemon-sv-black-bolt-cubchoo-109-086-illustration-rare,Cubchoo - 109/086,SV: Black Bolt,Illustration Rare,14.29
+2026-11-26,286,pokemon-sv02-paldea-evolved-saguaro-270-193-special-illustration-rare,Saguaro - 270/193,SV02: Paldea Evolved,Special Illustration Rare,14.27
+2026-11-26,287,pokemon-sv-prismatic-evolutions-hearthflame-mask-ogerpon-ex-148-131-special-illustration-rare,Hearthflame Mask Ogerpon ex - 148/131,SV: Prismatic Evolutions,Special Illustration Rare,14.24
+2026-11-26,288,pokemon-sv-white-flare-trubbish-140-086-illustration-rare,Trubbish - 140/086,SV: White Flare,Illustration Rare,14.17
+2026-11-26,289,pokemon-sv-white-flare-herdier-155-086-illustration-rare,Herdier - 155/086,SV: White Flare,Illustration Rare,14.01
+2026-11-26,290,pokemon-sv-white-flare-accelgor-094-086-illustration-rare,Accelgor - 094/086,SV: White Flare,Illustration Rare,13.97
+2026-11-26,291,pokemon-sv-prismatic-evolutions-cornerstone-mask-ogerpon-ex-160-131-special-illustration-rare,Cornerstone Mask Ogerpon ex - 160/131,SV: Prismatic Evolutions,Special Illustration Rare,13.96
+2026-11-26,292,pokemon-sv-scarlet-violet-151-giovanni-s-charisma-204-165-special-illustration-rare,Giovanni's Charisma - 204/165,SV: Scarlet & Violet 151,Special Illustration Rare,13.68
+2026-11-26,293,pokemon-sv06-twilight-masquerade-wellspring-mask-ogerpon-ex-213-167-special-illustration-rare,Wellspring Mask Ogerpon ex - 213/167,SV06: Twilight Masquerade,Special Illustration Rare,13.52
+2026-11-26,294,pokemon-sv02-paldea-evolved-flamigo-227-193-illustration-rare,Flamigo - 227/193,SV02: Paldea Evolved,Illustration Rare,13.52
+2026-11-26,295,pokemon-sv05-temporal-forces-grotle-164-162-illustration-rare,Grotle - 164/162,SV05: Temporal Forces,Illustration Rare,13.52
+2026-11-26,296,pokemon-sv02-paldea-evolved-quaquaval-ex-260-193-special-illustration-rare,Quaquaval ex - 260/193,SV02: Paldea Evolved,Special Illustration Rare,13.51
+2026-11-26,297,pokemon-sv09-journey-together-articuno-161-159-illustration-rare,Articuno - 161/159,SV09: Journey Together,Illustration Rare,13.43
+2026-11-26,298,pokemon-sv-black-bolt-munna-116-086-illustration-rare,Munna - 116/086,SV: Black Bolt,Illustration Rare,13.36
+2026-11-26,299,pokemon-sv02-paldea-evolved-tropius-195-193-illustration-rare,Tropius - 195/193,SV02: Paldea Evolved,Illustration Rare,13.31
+2026-11-26,300,pokemon-sv-white-flare-scraggy-138-086-illustration-rare,Scraggy - 138/086,SV: White Flare,Illustration Rare,13.29
+2026-11-26,301,pokemon-sv-black-bolt-escavalier-138-086-illustration-rare,Escavalier - 138/086,SV: Black Bolt,Illustration Rare,13.2
+2026-11-26,302,pokemon-sv02-paldea-evolved-farigiraf-228-193-illustration-rare,Farigiraf - 228/193,SV02: Paldea Evolved,Illustration Rare,13.19
+2026-11-26,303,pokemon-sv-black-bolt-servine-088-086-illustration-rare,Servine - 088/086,SV: Black Bolt,Illustration Rare,13.04
+2026-11-26,304,pokemon-sv07-stellar-crown-gulpin-154-142-illustration-rare,Gulpin - 154/142,SV07: Stellar Crown,Illustration Rare,12.93
+2026-11-26,305,pokemon-sv10-destined-rivals-yanmega-ex-228-182-special-illustration-rare,Yanmega ex - 228/182,SV10: Destined Rivals,Special Illustration Rare,12.92
+2026-11-26,306,pokemon-sv06-twilight-masquerade-applin-185-167-illustration-rare,Applin - 185/167,SV06: Twilight Masquerade,Illustration Rare,12.85
+2026-11-26,307,pokemon-sv01-scarlet-violet-base-set-dondozo-207-198-illustration-rare,Dondozo - 207/198,SV01: Scarlet & Violet Base Set,Illustration Rare,12.74
+2026-11-26,308,pokemon-sv-black-bolt-golurk-123-086-illustration-rare,Golurk - 123/086,SV: Black Bolt,Illustration Rare,12.65
+2026-11-26,309,pokemon-sv04-paradox-rift-parasol-lady-255-182-special-illustration-rare,Parasol Lady - 255/182,SV04: Paradox Rift,Special Illustration Rare,12.65
+2026-11-26,310,pokemon-sv02-paldea-evolved-sandygast-214-193-illustration-rare,Sandygast - 214/193,SV02: Paldea Evolved,Illustration Rare,12.51
+2026-11-26,311,pokemon-sv09-journey-together-volcanion-ex-182-159-special-illustration-rare,Volcanion ex - 182/159,SV09: Journey Together,Special Illustration Rare,12.43
+2026-11-26,312,pokemon-sv-white-flare-lampent-102-086-illustration-rare,Lampent - 102/086,SV: White Flare,Illustration Rare,12.42
+2026-11-26,313,pokemon-sv-white-flare-frillish-126-086-illustration-rare,Frillish - 126/086,SV: White Flare,Illustration Rare,12.22
+2026-11-26,314,pokemon-sv04-paradox-rift-wimpod-191-182-illustration-rare,Wimpod - 191/182,SV04: Paradox Rift,Illustration Rare,12.16
+2026-11-26,315,pokemon-sv10-destined-rivals-team-rocket-s-ariana-237-182-special-illustration-rare,Team Rocket's Ariana - 237/182,SV10: Destined Rivals,Special Illustration Rare,12.06
+2026-11-26,316,pokemon-sv06-twilight-masquerade-infernape-173-167-illustration-rare,Infernape - 173/167,SV06: Twilight Masquerade,Illustration Rare,12.06
+2026-11-26,317,pokemon-sv02-paldea-evolved-gothorita-213-193-illustration-rare,Gothorita - 213/193,SV02: Paldea Evolved,Illustration Rare,12.01
+2026-11-26,318,pokemon-sv-white-flare-swanna-110-086-illustration-rare,Swanna - 110/086,SV: White Flare,Illustration Rare,11.99
+2026-11-26,319,pokemon-sv-scarlet-violet-151-erika-s-invitation-203-165-special-illustration-rare,Erika's Invitation - 203/165,SV: Scarlet & Violet 151,Special Illustration Rare,11.98
+2026-11-26,320,pokemon-sv-white-flare-woobat-119-086-illustration-rare,Woobat - 119/086,SV: White Flare,Illustration Rare,11.96
+2026-11-26,321,pokemon-sv-white-flare-bouffalant-ex-170-086-special-illustration-rare,Bouffalant ex - 170/086,SV: White Flare,Special Illustration Rare,11.94
+2026-11-26,322,pokemon-sv08-surging-sparks-mesprit-204-191-illustration-rare,Mesprit - 204/191,SV08: Surging Sparks,Illustration Rare,11.91
+2026-11-26,323,pokemon-sv06-twilight-masquerade-pinsir-168-167-illustration-rare,Pinsir - 168/167,SV06: Twilight Masquerade,Illustration Rare,11.85
+2026-11-26,324,pokemon-sv-scarlet-violet-151-mr-mime-179-165-illustration-rare,Mr. Mime - 179/165,SV: Scarlet & Violet 151,Illustration Rare,11.81
+2026-11-26,325,pokemon-sv-white-flare-vanillite-111-086-illustration-rare,Vanillite - 111/086,SV: White Flare,Illustration Rare,11.81
+2026-11-26,326,pokemon-sv01-scarlet-violet-base-set-armarouge-203-198-illustration-rare,Armarouge - 203/198,SV01: Scarlet & Violet Base Set,Illustration Rare,11.75
+2026-11-26,327,pokemon-sv05-temporal-forces-reuniclus-171-162-illustration-rare,Reuniclus - 171/162,SV05: Temporal Forces,Illustration Rare,11.71
+2026-11-26,328,pokemon-sv-white-flare-mienfoo-133-086-illustration-rare,Mienfoo - 133/086,SV: White Flare,Illustration Rare,11.7
+2026-11-26,329,pokemon-sv04-paradox-rift-iron-hands-ex-248-182-special-illustration-rare,Iron Hands ex - 248/182,SV04: Paradox Rift,Special Illustration Rare,11.63
+2026-11-26,330,pokemon-sv02-paldea-evolved-bramblin-198-193-illustration-rare,Bramblin - 198/193,SV02: Paldea Evolved,Illustration Rare,11.38
+2026-11-26,331,pokemon-sv-scarlet-violet-151-omanyte-180-165-illustration-rare,Omanyte - 180/165,SV: Scarlet & Violet 151,Illustration Rare,11.37
+2026-11-26,332,pokemon-sv-white-flare-pignite-097-086-illustration-rare,Pignite - 097/086,SV: White Flare,Illustration Rare,11.3
+2026-11-26,333,pokemon-sv01-scarlet-violet-base-set-great-tusk-ex-246-198-special-illustration-rare,Great Tusk ex - 246/198,SV01: Scarlet & Violet Base Set,Special Illustration Rare,11.3
+2026-11-26,334,pokemon-sv03-obsidian-flames-pidgey-207-197-illustration-rare,Pidgey - 207/197,SV03: Obsidian Flames,Illustration Rare,11.29
+2026-11-26,335,pokemon-sv-white-flare-deino-146-086-illustration-rare,Deino - 146/086,SV: White Flare,Illustration Rare,11.27
+2026-11-26,336,pokemon-sv-scarlet-violet-151-tangela-178-165-illustration-rare,Tangela - 178/165,SV: Scarlet & Violet 151,Illustration Rare,11.26
+2026-11-26,337,pokemon-sv02-paldea-evolved-rookidee-225-193-illustration-rare,Rookidee - 225/193,SV02: Paldea Evolved,Illustration Rare,11.21
+2026-11-26,338,pokemon-sv04-paradox-rift-gimmighoul-198-182-illustration-rare,Gimmighoul - 198/182,SV04: Paradox Rift,Illustration Rare,11.2
+2026-11-26,339,pokemon-sv06-twilight-masquerade-dipplin-170-167-illustration-rare,Dipplin - 170/167,SV06: Twilight Masquerade,Illustration Rare,11.1
+2026-11-26,340,pokemon-sv06-twilight-masquerade-cornerstone-mask-ogerpon-ex-215-167-special-illustration-rare,Cornerstone Mask Ogerpon ex - 215/167,SV06: Twilight Masquerade,Special Illustration Rare,11.09
+2026-11-26,341,pokemon-sv02-paldea-evolved-dudunsparce-229-193-illustration-rare,Dudunsparce - 229/193,SV02: Paldea Evolved,Illustration Rare,11.08
+2026-11-26,342,pokemon-sv09-journey-together-n-s-reshiram-167-159-illustration-rare,N's Reshiram - 167/159,SV09: Journey Together,Illustration Rare,11.0
+2026-11-26,343,pokemon-sv-shrouded-fable-okidogi-illustration-rare,Okidogi,SV: Shrouded Fable,Illustration Rare,10.96
+2026-11-26,344,pokemon-sv-black-bolt-duosion-119-086-illustration-rare,Duosion - 119/086,SV: Black Bolt,Illustration Rare,10.9
+2026-11-26,345,pokemon-sv-black-bolt-sandile-135-086-illustration-rare,Sandile - 135/086,SV: Black Bolt,Illustration Rare,10.88
+2026-11-26,346,pokemon-sv-black-bolt-simipour-102-086-illustration-rare,Simipour - 102/086,SV: Black Bolt,Illustration Rare,10.87
+2026-11-26,347,pokemon-sv-white-flare-swoobat-120-086-illustration-rare,Swoobat - 120/086,SV: White Flare,Illustration Rare,10.84
+2026-11-26,348,pokemon-sv-prismatic-evolutions-drayton-special-illustration-rare,Drayton,SV: Prismatic Evolutions,Special Illustration Rare,10.8
+2026-11-26,349,pokemon-sv07-stellar-crown-briar-171-142-special-illustration-rare,Briar - 171/142,SV07: Stellar Crown,Special Illustration Rare,10.77
+2026-11-26,350,pokemon-sv-black-bolt-pansage-089-086-illustration-rare,Pansage - 089/086,SV: Black Bolt,Illustration Rare,10.73
+2026-11-26,351,pokemon-sv-black-bolt-karrablast-094-086-illustration-rare,Karrablast - 094/086,SV: Black Bolt,Illustration Rare,10.7
+2026-11-26,352,pokemon-sv05-temporal-forces-charjabug-169-162-illustration-rare,Charjabug - 169/162,SV05: Temporal Forces,Illustration Rare,10.7
+2026-11-26,353,pokemon-sv05-temporal-forces-cutiefly-172-162-illustration-rare,Cutiefly - 172/162,SV05: Temporal Forces,Illustration Rare,10.7
+2026-11-26,354,pokemon-sv02-paldea-evolved-squawkabilly-ex-264-193-special-illustration-rare,Squawkabilly ex - 264/193,SV02: Paldea Evolved,Special Illustration Rare,10.69
+2026-11-26,355,pokemon-sv01-scarlet-violet-base-set-tarountula-199-198-illustration-rare,Tarountula - 199/198,SV01: Scarlet & Violet Base Set,Illustration Rare,10.63
+2026-11-26,356,pokemon-sv-paldean-fates-penny-special-illustration-rare,Penny,SV: Paldean Fates,Special Illustration Rare,10.62
+2026-11-26,357,pokemon-sv02-paldea-evolved-ting-lu-ex-263-193-special-illustration-rare,Ting-Lu ex - 263/193,SV02: Paldea Evolved,Special Illustration Rare,10.6
+2026-11-26,358,pokemon-sv-prismatic-evolutions-amarys-170-131-special-illustration-rare,Amarys - 170/131,SV: Prismatic Evolutions,Special Illustration Rare,10.59
+2026-11-26,359,pokemon-sv03-obsidian-flames-scizor-205-197-illustration-rare,Scizor - 205/197,SV03: Obsidian Flames,Illustration Rare,10.56
+2026-11-26,360,pokemon-sv-shrouded-fable-tapu-bulu-065-064-illustration-rare,Tapu Bulu - 065/064,SV: Shrouded Fable,Illustration Rare,10.49
+2026-11-26,361,pokemon-sv04-paradox-rift-vanillish-190-182-illustration-rare,Vanillish - 190/182,SV04: Paradox Rift,Illustration Rare,10.43
+2026-11-26,362,pokemon-sv06-twilight-masquerade-phione-175-167-illustration-rare,Phione - 175/167,SV06: Twilight Masquerade,Illustration Rare,10.3
+2026-11-26,363,pokemon-sv-black-bolt-bisharp-143-086-illustration-rare,Bisharp - 143/086,SV: Black Bolt,Illustration Rare,10.3
+2026-11-26,364,pokemon-sv-white-flare-swadloon-088-086-illustration-rare,Swadloon - 088/086,SV: White Flare,Illustration Rare,10.27
+2026-11-26,365,pokemon-sv-black-bolt-emolga-112-086-illustration-rare,Emolga - 112/086,SV: Black Bolt,Illustration Rare,10.26
+2026-11-26,366,pokemon-sv04-paradox-rift-blitzle-195-182-illustration-rare,Blitzle - 195/182,SV04: Paradox Rift,Illustration Rare,10.24
+2026-11-26,367,pokemon-sv-black-bolt-timburr-125-086-illustration-rare,Timburr - 125/086,SV: Black Bolt,Illustration Rare,10.16
+2026-11-26,368,pokemon-sv05-temporal-forces-mudsdale-175-162-illustration-rare,Mudsdale - 175/162,SV05: Temporal Forces,Illustration Rare,10.07
+2026-11-26,369,pokemon-sv05-temporal-forces-chatot-181-162-illustration-rare,Chatot - 181/162,SV05: Temporal Forces,Illustration Rare,10.06
+2026-11-26,370,pokemon-sv08-surging-sparks-archaludon-ex-241-191-special-illustration-rare,Archaludon ex - 241/191,SV08: Surging Sparks,Special Illustration Rare,9.97
+2026-11-26,371,pokemon-sv08-surging-sparks-slakoth-212-191-illustration-rare,Slakoth - 212/191,SV08: Surging Sparks,Illustration Rare,9.87
+2026-11-26,372,pokemon-sv03-obsidian-flames-houndour-204-197-illustration-rare,Houndour - 204/197,SV03: Obsidian Flames,Illustration Rare,9.84
+2026-11-26,373,pokemon-sv07-stellar-crown-zeraora-151-142-illustration-rare,Zeraora - 151/142,SV07: Stellar Crown,Illustration Rare,9.77
+2026-11-26,374,pokemon-sv06-twilight-masquerade-hearthflame-mask-ogerpon-ex-212-167-special-illustration-rare,Hearthflame Mask Ogerpon ex - 212/167,SV06: Twilight Masquerade,Special Illustration Rare,9.71
+2026-11-26,375,pokemon-sv-black-bolt-carracosta-107-086-illustration-rare,Carracosta - 107/086,SV: Black Bolt,Illustration Rare,9.71
+2026-11-26,376,pokemon-sv05-temporal-forces-excadrill-174-162-illustration-rare,Excadrill - 174/162,SV05: Temporal Forces,Illustration Rare,9.67
+2026-11-26,377,pokemon-sv04-paradox-rift-iron-jugulis-216-182-illustration-rare,Iron Jugulis - 216/182,SV04: Paradox Rift,Illustration Rare,9.67
+2026-11-26,378,pokemon-sv-white-flare-vanillish-112-086-illustration-rare,Vanillish - 112/086,SV: White Flare,Illustration Rare,9.66
+2026-11-26,379,pokemon-sv-shrouded-fable-fezandipiti-illustration-rare,Fezandipiti,SV: Shrouded Fable,Illustration Rare,9.62
+2026-11-26,380,pokemon-sv04-paradox-rift-veluza-192-182-illustration-rare,Veluza - 192/182,SV04: Paradox Rift,Illustration Rare,9.61
+2026-11-26,381,pokemon-sv-white-flare-archeops-132-086-illustration-rare,Archeops - 132/086,SV: White Flare,Illustration Rare,9.5
+2026-11-26,382,pokemon-sv03-obsidian-flames-lechonk-209-197-illustration-rare,Lechonk - 209/197,SV03: Obsidian Flames,Illustration Rare,9.42
+2026-11-26,383,pokemon-sv-black-bolt-panpour-101-086-illustration-rare,Panpour - 101/086,SV: Black Bolt,Illustration Rare,9.4
+2026-11-26,384,pokemon-sv-white-flare-zweilous-147-086-illustration-rare,Zweilous - 147/086,SV: White Flare,Illustration Rare,9.35
+2026-11-26,385,pokemon-sv10-destined-rivals-team-rocket-s-houndoom-191-182-illustration-rare,Team Rocket's Houndoom - 191/182,SV10: Destined Rivals,Illustration Rare,9.24
+2026-11-26,386,pokemon-sv08-surging-sparks-phanpy-205-191-illustration-rare,Phanpy - 205/191,SV08: Surging Sparks,Illustration Rare,9.22
+2026-11-26,387,pokemon-sv03-obsidian-flames-pidgeotto-208-197-illustration-rare,Pidgeotto - 208/197,SV03: Obsidian Flames,Illustration Rare,9.19
+2026-11-26,388,pokemon-sv05-temporal-forces-shiftry-163-162-illustration-rare,Shiftry - 163/162,SV05: Temporal Forces,Illustration Rare,9.19
+2026-11-26,389,pokemon-sv-white-flare-pansear-099-086-illustration-rare,Pansear - 099/086,SV: White Flare,Illustration Rare,9.14
+2026-11-26,390,pokemon-sv05-temporal-forces-relicanth-173-162-illustration-rare,Relicanth - 173/162,SV05: Temporal Forces,Illustration Rare,9.14
+2026-11-26,391,pokemon-sv-black-bolt-elgyem-120-086-illustration-rare,Elgyem - 120/086,SV: Black Bolt,Illustration Rare,9.11
+2026-11-26,392,pokemon-sv-white-flare-blitzle-114-086-illustration-rare,Blitzle - 114/086,SV: White Flare,Illustration Rare,9.1
+2026-11-26,393,pokemon-sv-black-bolt-darumaka-097-086-illustration-rare,Darumaka - 097/086,SV: Black Bolt,Illustration Rare,9.1
+2026-11-26,394,pokemon-sv-white-flare-archen-131-086-illustration-rare,Archen - 131/086,SV: White Flare,Illustration Rare,9.08
+2026-11-26,395,pokemon-sv-black-bolt-beartic-110-086-illustration-rare,Beartic - 110/086,SV: Black Bolt,Illustration Rare,8.94
+2026-11-26,396,pokemon-sv02-paldea-evolved-quaxwell-207-193-illustration-rare,Quaxwell - 207/193,SV02: Paldea Evolved,Illustration Rare,8.75
+2026-11-26,397,pokemon-sv-black-bolt-tympole-103-086-illustration-rare,Tympole - 103/086,SV: Black Bolt,Illustration Rare,8.72
+2026-11-26,398,pokemon-sv01-scarlet-violet-base-set-skwovet-222-198-illustration-rare,Skwovet - 222/198,SV01: Scarlet & Violet Base Set,Illustration Rare,8.62
+2026-11-26,399,pokemon-sv06-twilight-masquerade-enamorus-180-167-illustration-rare,Enamorus - 180/167,SV06: Twilight Masquerade,Illustration Rare,8.6
+2026-11-26,400,pokemon-sv-white-flare-roggenrola-127-086-illustration-rare,Roggenrola - 127/086,SV: White Flare,Illustration Rare,8.6
+2026-11-26,401,pokemon-sv10-destined-rivals-shaymin-185-182-illustration-rare,Shaymin - 185/182,SV10: Destined Rivals,Illustration Rare,8.59
+2026-11-26,402,pokemon-sv-white-flare-sawk-130-086-illustration-rare,Sawk - 130/086,SV: White Flare,Illustration Rare,8.58
+2026-11-26,403,pokemon-sv-black-bolt-larvesta-099-086-illustration-rare,Larvesta - 099/086,SV: Black Bolt,Illustration Rare,8.56
+2026-11-26,404,pokemon-sv-black-bolt-palpitoad-104-086-illustration-rare,Palpitoad - 104/086,SV: Black Bolt,Illustration Rare,8.55
+2026-11-26,405,pokemon-sv01-scarlet-violet-base-set-pawmot-209-198-illustration-rare,Pawmot - 209/198,SV01: Scarlet & Violet Base Set,Illustration Rare,8.52
+2026-11-26,406,pokemon-sv-white-flare-patrat-152-086-illustration-rare,Patrat - 152/086,SV: White Flare,Illustration Rare,8.49
+2026-11-26,407,pokemon-sv04-paradox-rift-espathra-197-182-illustration-rare,Espathra - 197/182,SV04: Paradox Rift,Illustration Rare,8.44
+2026-11-26,408,pokemon-sv08-surging-sparks-spheal-199-191-illustration-rare,Spheal - 199/191,SV08: Surging Sparks,Illustration Rare,8.44
+2026-11-26,409,pokemon-sv04-paradox-rift-aegislash-210-182-illustration-rare,Aegislash - 210/182,SV04: Paradox Rift,Illustration Rare,8.44
+2026-11-26,410,pokemon-sv04-paradox-rift-mienshao-200-182-illustration-rare,Mienshao - 200/182,SV04: Paradox Rift,Illustration Rare,8.42
+2026-11-26,411,pokemon-sv-white-flare-cottonee-090-086-illustration-rare,Cottonee - 090/086,SV: White Flare,Illustration Rare,8.41
+2026-11-26,412,pokemon-sv-black-bolt-gurdurr-126-086-illustration-rare,Gurdurr - 126/086,SV: Black Bolt,Illustration Rare,8.4
+2026-11-26,413,pokemon-sv-white-flare-vullaby-144-086-illustration-rare,Vullaby - 144/086,SV: White Flare,Illustration Rare,8.39
+2026-11-26,414,pokemon-sv-white-flare-simisear-100-086-illustration-rare,Simisear - 100/086,SV: White Flare,Illustration Rare,8.38
+2026-11-26,415,pokemon-sv10-destined-rivals-cynthia-s-roserade-184-182-illustration-rare,Cynthia's Roserade - 184/182,SV10: Destined Rivals,Illustration Rare,8.3
+2026-11-26,416,pokemon-sv-white-flare-sigilyph-121-086-illustration-rare,Sigilyph - 121/086,SV: White Flare,Illustration Rare,8.27
+2026-11-26,417,pokemon-sv04-paradox-rift-snorunt-188-182-illustration-rare,Snorunt - 188/182,SV04: Paradox Rift,Illustration Rare,8.26
+2026-11-26,418,pokemon-sv07-stellar-crown-raboot-147-142-illustration-rare,Raboot - 147/142,SV07: Stellar Crown,Illustration Rare,8.2
+2026-11-26,419,pokemon-sv-black-bolt-simisage-090-086-illustration-rare,Simisage - 090/086,SV: Black Bolt,Illustration Rare,8.15
+2026-11-26,420,pokemon-sv02-paldea-evolved-grafaiai-223-193-illustration-rare,Grafaiai - 223/193,SV02: Paldea Evolved,Illustration Rare,8.13
+2026-11-26,421,pokemon-sv04-paradox-rift-professor-sada-s-vitality-256-182-special-illustration-rare,Professor Sada's Vitality - 256/182,SV04: Paradox Rift,Special Illustration Rare,8.11
+2026-11-26,422,pokemon-sv01-scarlet-violet-base-set-clauncher-205-198-illustration-rare,Clauncher - 205/198,SV01: Scarlet & Violet Base Set,Illustration Rare,8.09
+2026-11-26,423,pokemon-sv01-scarlet-violet-base-set-kingambit-220-198-illustration-rare,Kingambit - 220/198,SV01: Scarlet & Violet Base Set,Illustration Rare,8.08
+2026-11-26,424,pokemon-sv01-scarlet-violet-base-set-spidops-ex-243-198-special-illustration-rare,Spidops ex - 243/198,SV01: Scarlet & Violet Base Set,Special Illustration Rare,8.08
+2026-11-26,425,pokemon-sv02-paldea-evolved-dendra-266-193-special-illustration-rare,Dendra - 266/193,SV02: Paldea Evolved,Special Illustration Rare,8.02
+2026-11-26,426,pokemon-sv-white-flare-mienshao-134-086-illustration-rare,Mienshao - 134/086,SV: White Flare,Illustration Rare,8.02
+2026-11-26,427,pokemon-sv-white-flare-yamask-122-086-illustration-rare,Yamask - 122/086,SV: White Flare,Illustration Rare,8.01
+2026-11-26,428,pokemon-sv04-paradox-rift-rika-258-182-special-illustration-rare,Rika - 258/182,SV04: Paradox Rift,Special Illustration Rare,8.01
+2026-11-26,429,pokemon-sv09-journey-together-wailord-162-159-illustration-rare,Wailord - 162/159,SV09: Journey Together,Illustration Rare,8.0
+2026-11-26,430,pokemon-sv-paldean-fates-arven-special-illustration-rare,Arven,SV: Paldean Fates,Special Illustration Rare,7.97
+2026-11-26,431,pokemon-sv04-paradox-rift-sandy-shocks-ex-250-182-special-illustration-rare,Sandy Shocks ex - 250/182,SV04: Paradox Rift,Special Illustration Rare,7.95
+2026-11-26,432,pokemon-sv04-paradox-rift-mela-254-182-special-illustration-rare,Mela - 254/182,SV04: Paradox Rift,Special Illustration Rare,7.92
+2026-11-26,433,pokemon-sv02-paldea-evolved-orthworm-224-193-illustration-rare,Orthworm - 224/193,SV02: Paldea Evolved,Illustration Rare,7.91
+2026-11-26,434,pokemon-sv06-twilight-masquerade-sunflora-169-167-illustration-rare,Sunflora - 169/167,SV06: Twilight Masquerade,Illustration Rare,7.89
+2026-11-26,435,pokemon-sv05-temporal-forces-bronzor-170-162-illustration-rare,Bronzor - 170/162,SV05: Temporal Forces,Illustration Rare,7.73
+2026-11-26,436,pokemon-sv08-surging-sparks-feebas-198-191-illustration-rare,Feebas - 198/191,SV08: Surging Sparks,Illustration Rare,7.62
+2026-11-26,437,pokemon-sv-black-bolt-musharna-117-086-illustration-rare,Musharna - 117/086,SV: Black Bolt,Illustration Rare,7.49
+2026-11-26,438,pokemon-sv02-paldea-evolved-nacli-220-193-illustration-rare,Nacli - 220/193,SV02: Paldea Evolved,Illustration Rare,7.42
+2026-11-26,439,pokemon-sv04-paradox-rift-iron-moth-187-182-illustration-rare,Iron Moth - 187/182,SV04: Paradox Rift,Illustration Rare,7.35
+2026-11-26,440,pokemon-sv-black-bolt-braviary-155-086-illustration-rare,Braviary - 155/086,SV: Black Bolt,Illustration Rare,7.26
+2026-11-26,441,pokemon-sv08-surging-sparks-appletun-211-191-illustration-rare,Appletun - 211/191,SV08: Surging Sparks,Illustration Rare,7.23
+2026-11-26,442,pokemon-sv-black-bolt-darmanitan-098-086-illustration-rare,Darmanitan - 098/086,SV: Black Bolt,Illustration Rare,7.23
+2026-11-26,443,pokemon-sv-white-flare-basculin-108-086-illustration-rare,Basculin - 108/086,SV: White Flare,Illustration Rare,7.16
+2026-11-26,444,pokemon-sv07-stellar-crown-lileep-145-142-illustration-rare,Lileep - 145/142,SV07: Stellar Crown,Illustration Rare,7.15
+2026-11-26,445,pokemon-sv08-surging-sparks-kecleon-213-191-illustration-rare,Kecleon - 213/191,SV08: Surging Sparks,Illustration Rare,7.13
+2026-11-26,446,pokemon-sv-black-bolt-krokorok-136-086-illustration-rare,Krokorok - 136/086,SV: Black Bolt,Illustration Rare,7.12
+2026-11-26,447,pokemon-sv04-paradox-rift-cyclizar-215-182-illustration-rare,Cyclizar - 215/182,SV04: Paradox Rift,Illustration Rare,7.08
+2026-11-26,448,pokemon-sv-black-bolt-golett-122-086-illustration-rare,Golett - 122/086,SV: Black Bolt,Illustration Rare,7.03
+2026-11-26,449,pokemon-sv06-twilight-masquerade-froslass-174-167-illustration-rare,Froslass - 174/167,SV06: Twilight Masquerade,Illustration Rare,7.02
+2026-11-26,450,pokemon-sv08-surging-sparks-skarmory-209-191-illustration-rare,Skarmory - 209/191,SV08: Surging Sparks,Illustration Rare,7.0
+2026-11-26,451,pokemon-sv-white-flare-durant-150-086-illustration-rare,Durant - 150/086,SV: White Flare,Illustration Rare,6.87
+2026-11-26,452,pokemon-sv10-destined-rivals-blaziken-192-182-illustration-rare,Blaziken - 192/182,SV10: Destined Rivals,Illustration Rare,6.86
+2026-11-26,453,pokemon-sv08-surging-sparks-castform-sunny-form-195-191-illustration-rare,Castform Sunny Form - 195/191,SV08: Surging Sparks,Illustration Rare,6.83
+2026-11-26,454,pokemon-sv07-stellar-crown-joltik-150-142-illustration-rare,Joltik - 150/142,SV07: Stellar Crown,Illustration Rare,6.78
+2026-11-26,455,pokemon-sv08-surging-sparks-drayton-244-191-special-illustration-rare,Drayton - 244/191,SV08: Surging Sparks,Special Illustration Rare,6.73
+2026-11-26,456,pokemon-sv10-destined-rivals-rapidash-189-182-illustration-rare,Rapidash - 189/182,SV10: Destined Rivals,Illustration Rare,6.69
+2026-11-26,457,pokemon-sv01-scarlet-violet-base-set-dolliv-200-198-illustration-rare,Dolliv - 200/198,SV01: Scarlet & Violet Base Set,Illustration Rare,6.67
+2026-11-26,458,pokemon-sv-black-bolt-cryogonal-111-086-illustration-rare,Cryogonal - 111/086,SV: Black Bolt,Illustration Rare,6.67
+2026-11-26,459,pokemon-sv05-temporal-forces-meltan-179-162-illustration-rare,Meltan - 179/162,SV05: Temporal Forces,Illustration Rare,6.52
+2026-11-26,460,pokemon-sv04-paradox-rift-tulip-259-182-special-illustration-rare,Tulip - 259/182,SV04: Paradox Rift,Special Illustration Rare,6.49
+2026-11-26,461,pokemon-sv01-scarlet-violet-base-set-mabosstiff-218-198-illustration-rare,Mabosstiff - 218/198,SV01: Scarlet & Violet Base Set,Illustration Rare,6.45
+2026-11-26,462,pokemon-sv-white-flare-mandibuzz-145-086-illustration-rare,Mandibuzz - 145/086,SV: White Flare,Illustration Rare,6.44
+2026-11-26,463,pokemon-sv-black-bolt-venipede-132-086-illustration-rare,Venipede - 132/086,SV: Black Bolt,Illustration Rare,6.43
+2026-11-26,464,pokemon-sv07-stellar-crown-meditite-153-142-illustration-rare,Meditite - 153/142,SV07: Stellar Crown,Illustration Rare,6.43
+2026-11-26,465,pokemon-sv04-paradox-rift-garganacl-202-182-illustration-rare,Garganacl - 202/182,SV04: Paradox Rift,Illustration Rare,6.36
+2026-11-26,466,pokemon-sv06-twilight-masquerade-torkoal-172-167-illustration-rare,Torkoal - 172/167,SV06: Twilight Masquerade,Illustration Rare,6.25
+2026-11-26,467,pokemon-sv08-surging-sparks-clemont-s-quick-wit-243-191-special-illustration-rare,Clemont's Quick Wit - 243/191,SV08: Surging Sparks,Special Illustration Rare,6.22
+2026-11-26,468,pokemon-sv10-destined-rivals-kangaskhan-204-182-illustration-rare,Kangaskhan - 204/182,SV10: Destined Rivals,Illustration Rare,6.17
+2026-11-26,469,pokemon-sv02-paldea-evolved-rabsca-215-193-illustration-rare,Rabsca - 215/193,SV02: Paldea Evolved,Illustration Rare,6.15
+2026-11-26,470,pokemon-sv-white-flare-heatmor-104-086-illustration-rare,Heatmor - 104/086,SV: White Flare,Illustration Rare,6.09
+2026-11-26,471,pokemon-sv09-journey-together-furret-168-159-illustration-rare,Furret - 168/159,SV09: Journey Together,Illustration Rare,6.06
+2026-11-26,472,pokemon-sv-white-flare-watchog-153-086-illustration-rare,Watchog - 153/086,SV: White Flare,Illustration Rare,6.04
+2026-11-26,473,pokemon-sv-black-bolt-drilbur-124-086-illustration-rare,Drilbur - 124/086,SV: Black Bolt,Illustration Rare,6.0
+2026-11-26,474,pokemon-sv-black-bolt-throh-128-086-illustration-rare,Throh - 128/086,SV: Black Bolt,Illustration Rare,5.95
+2026-11-26,475,pokemon-sv-white-flare-stunfisk-118-086-illustration-rare,Stunfisk - 118/086,SV: White Flare,Illustration Rare,5.94
+2026-11-26,476,pokemon-sv-black-bolt-pawniard-142-086-illustration-rare,Pawniard - 142/086,SV: Black Bolt,Illustration Rare,5.9
+2026-11-26,477,pokemon-sv04-paradox-rift-toedscruel-185-182-illustration-rare,Toedscruel - 185/182,SV04: Paradox Rift,Illustration Rare,5.9
+2026-11-26,478,pokemon-sv06-twilight-masquerade-lairon-184-167-illustration-rare,Lairon - 184/167,SV06: Twilight Masquerade,Illustration Rare,5.89
+2026-11-26,479,pokemon-sv08-surging-sparks-alolan-dugtrio-208-191-illustration-rare,Alolan Dugtrio - 208/191,SV08: Surging Sparks,Illustration Rare,5.89
+2026-11-26,480,pokemon-sv04-paradox-rift-ferrothorn-209-182-illustration-rare,Ferrothorn - 209/182,SV04: Paradox Rift,Illustration Rare,5.83
+2026-11-26,481,pokemon-sv07-stellar-crown-ledian-144-142-illustration-rare,Ledian - 144/142,SV07: Stellar Crown,Illustration Rare,5.83
+2026-11-26,482,pokemon-sv-paldean-fates-nemona-238-091-special-illustration-rare,Nemona - 238/091,SV: Paldean Fates,Special Illustration Rare,5.79
+2026-11-26,483,pokemon-sv-white-flare-shelmet-093-086-illustration-rare,Shelmet - 093/086,SV: White Flare,Illustration Rare,5.72
+2026-11-26,484,pokemon-sv04-paradox-rift-crustle-183-182-illustration-rare,Crustle - 183/182,SV04: Paradox Rift,Illustration Rare,5.72
+2026-11-26,485,pokemon-sv-black-bolt-tranquill-149-086-illustration-rare,Tranquill - 149/086,SV: Black Bolt,Illustration Rare,5.71
+2026-11-26,486,pokemon-sv04-paradox-rift-slither-wing-203-182-illustration-rare,Slither Wing - 203/182,SV04: Paradox Rift,Illustration Rare,5.7
+2026-11-26,487,pokemon-sv-black-bolt-beheeyem-121-086-illustration-rare,Beheeyem - 121/086,SV: Black Bolt,Illustration Rare,5.61
+2026-11-26,488,pokemon-sv-black-bolt-klang-140-086-illustration-rare,Klang - 140/086,SV: Black Bolt,Illustration Rare,5.61
+2026-11-26,489,pokemon-sv-black-bolt-maractus-093-086-illustration-rare,Maractus - 093/086,SV: Black Bolt,Illustration Rare,5.6
+2026-11-26,490,pokemon-sv04-paradox-rift-professor-turo-s-scenario-257-182-special-illustration-rare,Professor Turo's Scenario - 257/182,SV04: Paradox Rift,Special Illustration Rare,5.54
+2026-11-26,491,pokemon-sv-black-bolt-klink-139-086-illustration-rare,Klink - 139/086,SV: Black Bolt,Illustration Rare,5.54
+2026-11-26,492,pokemon-sv06-twilight-masquerade-timburr-183-167-illustration-rare,Timburr - 183/167,SV06: Twilight Masquerade,Illustration Rare,5.53
+2026-11-26,493,pokemon-sv04-paradox-rift-dottler-184-182-illustration-rare,Dottler - 184/182,SV04: Paradox Rift,Illustration Rare,5.5
+2026-11-26,494,pokemon-sv08-surging-sparks-clobbopus-207-191-illustration-rare,Clobbopus - 207/191,SV08: Surging Sparks,Illustration Rare,5.47
+2026-11-26,495,pokemon-sv01-scarlet-violet-base-set-sandile-216-198-illustration-rare,Sandile - 216/198,SV01: Scarlet & Violet Base Set,Illustration Rare,5.45
+2026-11-26,496,pokemon-sv-black-bolt-crustle-130-086-illustration-rare,Crustle - 130/086,SV: Black Bolt,Illustration Rare,5.42
+2026-11-26,497,pokemon-sv-black-bolt-rufflet-154-086-illustration-rare,Rufflet - 154/086,SV: Black Bolt,Illustration Rare,5.38
+2026-11-26,498,pokemon-sv03-obsidian-flames-eiscue-ex-222-197-special-illustration-rare,Eiscue ex - 222/197,SV03: Obsidian Flames,Special Illustration Rare,5.35
+2026-11-26,499,pokemon-sv-black-bolt-whirlipede-133-086-illustration-rare,Whirlipede - 133/086,SV: Black Bolt,Illustration Rare,5.34
+2026-11-26,500,pokemon-sv08-surging-sparks-exeggcute-192-191-illustration-rare,Exeggcute - 192/191,SV08: Surging Sparks,Illustration Rare,5.33
+2026-11-26,501,pokemon-sv10-destined-rivals-team-rocket-s-weezing-199-182-illustration-rare,Team Rocket's Weezing - 199/182,SV10: Destined Rivals,Illustration Rare,5.27
+2026-11-26,502,pokemon-sv-white-flare-boldore-128-086-illustration-rare,Boldore - 128/086,SV: White Flare,Illustration Rare,5.2
+2026-11-26,503,pokemon-sv03-obsidian-flames-larvitar-203-197-illustration-rare,Larvitar - 203/197,SV03: Obsidian Flames,Illustration Rare,5.07
+2026-11-26,504,pokemon-sv01-scarlet-violet-base-set-penny-252-198-special-illustration-rare,Penny - 252/198,SV01: Scarlet & Violet Base Set,Special Illustration Rare,5.04
+2026-11-26,505,pokemon-sv06-twilight-masquerade-wattrel-178-167-illustration-rare,Wattrel - 178/167,SV06: Twilight Masquerade,Illustration Rare,5.0
+2026-11-26,506,pokemon-sv01-scarlet-violet-base-set-scovillain-202-198-illustration-rare,Scovillain - 202/198,SV01: Scarlet & Violet Base Set,Illustration Rare,4.83
+2026-11-26,507,pokemon-sv01-scarlet-violet-base-set-bombirdier-219-198-illustration-rare,Bombirdier - 219/198,SV01: Scarlet & Violet Base Set,Illustration Rare,4.8
+2026-11-26,508,pokemon-sv-white-flare-ferroseed-148-086-illustration-rare,Ferroseed - 148/086,SV: White Flare,Illustration Rare,4.7
+2026-11-26,509,pokemon-sv08-surging-sparks-vivillon-193-191-illustration-rare,Vivillon - 193/191,SV08: Surging Sparks,Illustration Rare,4.7
+2026-11-26,510,pokemon-sv01-scarlet-violet-base-set-iron-treads-ex-248-198-special-illustration-rare,Iron Treads ex - 248/198,SV01: Scarlet & Violet Base Set,Special Illustration Rare,4.66
+2026-11-26,511,pokemon-sv06-twilight-masquerade-chimecho-179-167-illustration-rare,Chimecho - 179/167,SV06: Twilight Masquerade,Illustration Rare,4.59
+2026-11-26,512,pokemon-sv09-journey-together-noibat-169-159-illustration-rare,Noibat - 169/159,SV09: Journey Together,Illustration Rare,4.57
+2026-11-26,513,pokemon-sv10-destined-rivals-team-rocket-s-murkrow-200-182-illustration-rare,Team Rocket's Murkrow - 200/182,SV10: Destined Rivals,Illustration Rare,4.52
+2026-11-26,514,pokemon-sv06-twilight-masquerade-poltchageist-171-167-illustration-rare,Poltchageist - 171/167,SV06: Twilight Masquerade,Illustration Rare,4.46
+2026-11-26,515,pokemon-sv02-paldea-evolved-giacomo-267-193-special-illustration-rare,Giacomo - 267/193,SV02: Paldea Evolved,Special Illustration Rare,4.34
+2026-11-26,516,pokemon-sv01-scarlet-violet-base-set-klawf-217-198-illustration-rare,Klawf - 217/198,SV01: Scarlet & Violet Base Set,Illustration Rare,4.3
+2026-11-26,517,pokemon-sv08-surging-sparks-flapple-210-191-illustration-rare,Flapple - 210/191,SV08: Surging Sparks,Illustration Rare,4.3
+2026-11-26,518,pokemon-sv03-obsidian-flames-bellibolt-201-197-illustration-rare,Bellibolt - 201/197,SV03: Obsidian Flames,Illustration Rare,4.21
+2026-11-26,519,pokemon-sv01-scarlet-violet-base-set-toedscool-201-198-illustration-rare,Toedscool - 201/198,SV01: Scarlet & Violet Base Set,Illustration Rare,4.07
+2026-11-26,520,pokemon-sv08-surging-sparks-braviary-214-191-illustration-rare,Braviary - 214/191,SV08: Surging Sparks,Illustration Rare,4.07
+2026-11-26,521,pokemon-sv03-obsidian-flames-revavroom-ex-224-197-special-illustration-rare,Revavroom ex - 224/197,SV03: Obsidian Flames,Special Illustration Rare,4.04
+2026-11-26,522,pokemon-sv10-destined-rivals-team-rocket-s-spidops-187-182-illustration-rare,Team Rocket's Spidops - 187/182,SV10: Destined Rivals,Illustration Rare,3.93
+2026-11-26,523,pokemon-sv07-stellar-crown-turtonator-146-142-illustration-rare,Turtonator - 146/142,SV07: Stellar Crown,Illustration Rare,3.81
+2026-11-26,524,pokemon-sv01-scarlet-violet-base-set-arven-249-198-special-illustration-rare,Arven - 249/198,SV01: Scarlet & Violet Base Set,Special Illustration Rare,3.78
+2026-11-26,525,pokemon-sv06-twilight-masquerade-cramorant-176-167-illustration-rare,Cramorant - 176/167,SV06: Twilight Masquerade,Illustration Rare,3.77
+2026-11-26,526,pokemon-sv06-twilight-masquerade-probopass-182-167-illustration-rare,Probopass - 182/167,SV06: Twilight Masquerade,Illustration Rare,3.62
+2026-11-26,527,pokemon-sv09-journey-together-hop-s-wooloo-170-159-illustration-rare,Hop's Wooloo - 170/159,SV09: Journey Together,Illustration Rare,3.51
+2026-11-26,528,pokemon-sv07-stellar-crown-archaludon-155-142-illustration-rare,Archaludon - 155/142,SV07: Stellar Crown,Illustration Rare,3.5
+2026-11-26,529,pokemon-sv10-destined-rivals-team-rocket-s-raticate-202-182-illustration-rare,Team Rocket's Raticate - 202/182,SV10: Destined Rivals,Illustration Rare,3.49
+2026-11-26,530,pokemon-sv09-journey-together-lillie-s-ribombee-164-159-illustration-rare,Lillie's Ribombee - 164/159,SV09: Journey Together,Illustration Rare,3.47
+2026-11-26,531,pokemon-sv10-destined-rivals-clamperl-195-182-illustration-rare,Clamperl - 195/182,SV10: Destined Rivals,Illustration Rare,3.4
+2026-11-26,532,pokemon-sv09-journey-together-iono-s-kilowattrel-163-159-illustration-rare,Iono's Kilowattrel - 163/159,SV09: Journey Together,Illustration Rare,3.36
+2026-11-26,533,pokemon-sv01-scarlet-violet-base-set-jacq-250-198-special-illustration-rare,Jacq - 250/198,SV01: Scarlet & Violet Base Set,Special Illustration Rare,3.3
+2026-11-26,534,pokemon-sv06-twilight-masquerade-heliolisk-177-167-illustration-rare,Heliolisk - 177/167,SV06: Twilight Masquerade,Illustration Rare,3.3
+2026-11-26,535,pokemon-sv10-destined-rivals-zamazenta-201-182-illustration-rare,Zamazenta - 201/182,SV10: Destined Rivals,Illustration Rare,3.21
+2026-11-26,536,pokemon-sv08-surging-sparks-shiinotic-194-191-illustration-rare,Shiinotic - 194/191,SV08: Surging Sparks,Illustration Rare,3.06
+2026-11-26,537,pokemon-sv07-stellar-crown-crabominable-149-142-illustration-rare,Crabominable - 149/142,SV07: Stellar Crown,Illustration Rare,2.98
+2026-11-26,538,pokemon-sv03-obsidian-flames-palafin-200-197-illustration-rare,Palafin - 200/197,SV03: Obsidian Flames,Illustration Rare,2.9
+2026-11-26,539,pokemon-sv10-destined-rivals-hydrapple-188-182-illustration-rare,Hydrapple - 188/182,SV10: Destined Rivals,Illustration Rare,2.85
+2026-11-26,540,pokemon-sv03-obsidian-flames-geeta-226-197-special-illustration-rare,Geeta - 226/197,SV03: Obsidian Flames,Special Illustration Rare,2.79
+2026-11-26,541,pokemon-sv09-journey-together-swinub-165-159-illustration-rare,Swinub - 165/159,SV09: Journey Together,Illustration Rare,2.77
+2026-11-26,542,pokemon-sv10-destined-rivals-crustle-186-182-illustration-rare,Crustle - 186/182,SV10: Destined Rivals,Illustration Rare,2.61
+2026-11-26,543,pokemon-sv10-destined-rivals-electrike-196-182-illustration-rare,Electrike - 196/182,SV10: Destined Rivals,Illustration Rare,2.61
+2026-11-26,544,pokemon-sv10-destined-rivals-rotom-197-182-illustration-rare,Rotom - 197/182,SV10: Destined Rivals,Illustration Rare,2.54
+2026-11-26,545,pokemon-sv08-surging-sparks-larvesta-196-191-illustration-rare,Larvesta - 196/191,SV08: Surging Sparks,Illustration Rare,2.47
+2026-11-26,546,pokemon-sv08-surging-sparks-cetitan-201-191-illustration-rare,Cetitan - 201/191,SV08: Surging Sparks,Illustration Rare,2.47
+2026-11-26,547,pokemon-sv-paldean-fates-pawmi-226-091-illustration-rare,Pawmi - 226/091,SV: Paldean Fates,Illustration Rare,2.43
+2026-11-26,548,pokemon-sv03-obsidian-flames-poppy-227-197-special-illustration-rare,Poppy - 227/197,SV03: Obsidian Flames,Special Illustration Rare,2.4
+2026-11-26,549,pokemon-sv08-surging-sparks-bruxish-200-191-illustration-rare,Bruxish - 200/191,SV08: Surging Sparks,Illustration Rare,2.37
+2026-11-26,550,pokemon-sv08-surging-sparks-vibrava-206-191-illustration-rare,Vibrava - 206/191,SV08: Surging Sparks,Illustration Rare,2.34
+2026-11-26,551,pokemon-sv10-destined-rivals-arven-s-greedent-205-182-illustration-rare,Arven's Greedent - 205/182,SV10: Destined Rivals,Illustration Rare,2.31
+2026-11-26,552,pokemon-sv10-destined-rivals-yanma-183-182-illustration-rare,Yanma - 183/182,SV10: Destined Rivals,Illustration Rare,2.31
+2026-11-26,553,pokemon-sv03-obsidian-flames-varoom-206-197-illustration-rare,Varoom - 206/197,SV03: Obsidian Flames,Illustration Rare,2.27
+2026-11-26,554,pokemon-sv10-destined-rivals-team-rocket-s-orbeetle-198-182-illustration-rare,Team Rocket's Orbeetle - 198/182,SV10: Destined Rivals,Illustration Rare,2.1
+2026-11-26,555,pokemon-sv09-journey-together-lycanroc-166-159-illustration-rare,Lycanroc - 166/159,SV09: Journey Together,Illustration Rare,2.08
+2026-11-26,556,pokemon-sv-paldean-fates-wugtrio-224-091-illustration-rare,Wugtrio - 224/091,SV: Paldean Fates,Illustration Rare,1.97
+2026-11-26,557,pokemon-sv09-journey-together-maractus-160-159-illustration-rare,Maractus - 160/159,SV09: Journey Together,Illustration Rare,1.7
+2026-11-26,558,pokemon-sv-paldean-fates-palafin-225-091-illustration-rare,Palafin - 225/091,SV: Paldean Fates,Illustration Rare,1.5
+2026-11-26,559,pokemon-sv08-surging-sparks-stunfisk-202-191-illustration-rare,Stunfisk - 202/191,SV08: Surging Sparks,Illustration Rare,1.44

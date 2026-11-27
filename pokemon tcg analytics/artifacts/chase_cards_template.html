@@ -1,0 +1,1143 @@
+<title>Pokémon Chase Cards</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+__BASE_CSS__
+
+  .tab-row{display:flex;gap:4px;margin:16px 0;border-bottom:1px solid var(--gridline);flex-wrap:wrap}
+  .tab-btn{font-size:13px;font-weight:600;padding:8px 16px;background:none;border:none;
+  border-bottom:2px solid transparent;color:var(--text-muted);cursor:pointer;font-family:inherit}
+  .tab-btn:hover{color:var(--text-secondary)}
+  .tab-btn.active{color:var(--series);border-bottom-color:var(--series)}
+  .tab-count{display:inline-block;font-size:10.5px;font-weight:700;background:var(--muted-bg);
+  color:var(--text-muted);border-radius:20px;padding:1px 6px;margin-left:5px}
+  .tab-btn.active .tab-count{background:var(--series);color:#fff}
+
+  .filter-row{display:flex;gap:10px;align-items:center;margin-bottom:14px;flex-wrap:wrap}
+  .filter-row select,.filter-row input{font-size:12.5px;font-family:inherit;padding:6px 10px;border-radius:6px;
+  border:1px solid var(--border);background:var(--surface-1);color:var(--text-primary)}
+  .filter-row input[type="search"]{min-width:190px}
+  .filter-row label{font-size:12.5px;color:var(--text-secondary);display:flex;align-items:center;gap:5px}
+  .result-count{font-size:12px;color:var(--text-muted);margin-left:auto}
+
+  .tab-panel{display:none}
+  .tab-panel.active{display:block}
+
+  th{cursor:pointer;user-select:none}
+  th:hover{color:var(--text-primary)}
+  th.sorted::after{content:" " attr(data-dir)}
+  tbody tr.data-row{cursor:pointer}
+  tbody tr.data-row:hover,tbody tr.data-row.expanded{background:var(--muted-bg)}
+  .set-name-cell{color:var(--text-muted);font-size:11.5px}
+  .coverage-pill{font-size:11px;font-variant-numeric:tabular-nums}
+  .coverage-pill.good{color:var(--good)}
+  .coverage-pill.warning{color:var(--warning-text)}
+  .coverage-pill.critical{color:var(--critical)}
+  .alt-art-pill{font-size:9.5px;font-weight:700;padding:1px 6px;border-radius:20px;background:var(--warning-bg);
+  color:var(--warning-text);margin-left:5px;white-space:nowrap}
+
+  tr.chart-row td{padding:0;border-top:none}
+  .chart-panel{display:none;padding:14px 16px 16px;background:var(--page);border-top:1px solid var(--gridline)}
+  .chart-panel.shown{display:block}
+  svg.chart{max-width:640px;height:170px}
+  .table-scroll{overflow-x:auto}
+  .mult{color:var(--text-muted);font-size:11px}
+  .legend-compact{padding:8px 12px;margin-bottom:14px}
+  .legend-head{font-weight:600;font-size:12.5px;color:var(--text-primary);margin-bottom:2px}
+  .lg-row{display:grid;grid-template-columns:92px 1fr;gap:10px;padding:5px 0;border-top:1px solid var(--gridline)}
+  .legend-head + .lg-row{border-top:none}
+  .lg-label{font-size:10.5px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--text-muted);padding-top:2px}
+  .lg-items{display:flex;flex-wrap:wrap;align-items:baseline;gap:3px 18px;font-size:12px}
+  .lg-items b{color:var(--text-primary)}
+  .lg-flap summary{cursor:pointer;list-style:none}
+  .lg-flap summary::-webkit-details-marker{display:none}
+  .flap-toggle{color:var(--text-muted);font-size:11px;margin-left:4px}
+  .flap-toggle::after{content:" ▸"}
+  .lg-flap[open]{flex-basis:100%}
+  .lg-flap[open] .flap-toggle::after{content:" ▾"}
+  .fee-list{display:flex;flex-wrap:wrap;gap:3px 16px;margin-top:4px;padding:5px 8px;border-radius:6px;background:var(--muted-bg)}
+  .fee-list #feeRows{display:contents}
+  .fee-list a{color:var(--text-muted);text-decoration:none;margin-left:auto}
+  .fee-chip{font-variant-numeric:tabular-nums;white-space:nowrap}
+  @media (max-width:560px){.lg-row{grid-template-columns:1fr;gap:2px}}
+  .stat-sub{font-size:11px;font-weight:400;color:var(--text-muted)}
+
+  /* Era index panel (above tabs). Era colours = validated reference slots 1-3. */
+  .viz-root{--era-swsh:#2a78d6;--era-sv:#eb6834;--era-me:#1baf7a}
+  @media (prefers-color-scheme: dark){:root:where(:not([data-theme="light"])) .viz-root{--era-swsh:#3987e5;--era-sv:#d95926;--era-me:#199e70}}
+  :root[data-theme="dark"] .viz-root{--era-swsh:#3987e5;--era-sv:#d95926;--era-me:#199e70}
+  .ei-box{border:1px solid var(--border);border-radius:8px;background:var(--surface-1);padding:12px 14px 6px;margin:14px 0 2px;position:relative}
+  .ei-head{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;margin-bottom:8px}
+  .ei-head h2{font-size:14px;margin:0;color:var(--text-primary)}
+  .ei-ctrls{display:flex;flex-wrap:wrap;align-items:center;justify-content:flex-end;gap:6px;margin-left:auto}
+  .ei-ctrls .ei-seg{margin-left:0!important}
+  .ei-subline{font-size:11.5px;color:var(--text-muted);margin:-4px 0 8px;min-height:16px}
+  .ei-seg{display:inline-flex;border:1px solid var(--border);border-radius:6px;overflow:hidden}
+  .ei-seg button{background:none;border:0;padding:3px 10px;font:inherit;font-size:12px;color:var(--text-secondary);cursor:pointer}
+  .ei-seg button.on{background:var(--muted-bg);color:var(--text-primary);font-weight:600}
+  /* era chips (one per era, click to switch) + one detail card for the active era */
+  .ei-chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px}
+  .ei-chip{font:inherit;cursor:pointer;border:1px solid var(--border);border-radius:7px;padding:4px 9px;background:none;
+    color:var(--text-secondary);display:flex;flex-direction:column;align-items:flex-start;flex:1 1 0;min-width:78px;text-align:left;line-height:1.25}
+  .ei-chip:hover{border-color:var(--text-muted)}
+  .ei-chip.on{border-color:var(--series);box-shadow:inset 0 -2px 0 var(--series)}
+  .ei-chip .c-name{font-size:11px;font-weight:600;color:var(--text-primary)}
+  .ei-chip .c-val{font-size:13px;font-weight:600;color:var(--text-primary);font-variant-numeric:tabular-nums}
+  .ei-chip .c-sub{font-size:10.5px;font-variant-numeric:tabular-nums;white-space:nowrap}
+  .ei-chip-sep{width:1px;align-self:stretch;background:var(--gridline);margin:0 2px}
+  .ei-tile{text-align:left;font:inherit;border:1px solid var(--series);border-radius:8px;padding:8px 10px;background:none;
+    color:var(--text-secondary);box-shadow:inset 3px 0 0 var(--series);margin-bottom:6px;width:100%;box-sizing:border-box}
+  .ei-name{display:flex;align-items:center;gap:6px;font-size:12px;font-weight:600;color:var(--text-primary)}
+  .ei-sw{width:9px;height:9px;border-radius:3px;background:var(--tile-col,var(--series))}
+  .ei-val{font-size:20px;font-weight:600;color:var(--text-primary);font-variant-numeric:tabular-nums;margin:2px 0}
+  .ei-val small{font-size:12px;font-weight:600;margin-left:6px}
+  .ei-line{font-size:11.5px;font-variant-numeric:tabular-nums}
+  .flap-grid{display:flex;flex-wrap:wrap;gap:14px 24px;align-items:flex-start}
+  .tab-btn.pending{opacity:.6}
+  .as-of{display:block;margin-top:4px;color:var(--text-muted)}
+  .pending-state{border:1px dashed var(--border);border-radius:8px;padding:18px 16px;font-size:13px;color:var(--text-secondary);line-height:1.6;margin:8px 0 24px}
+  .pending-state b{color:var(--text-primary)}
+  th.has-def{text-decoration:underline dotted var(--text-muted);text-underline-offset:3px}
+  .col-tip{position:absolute;z-index:50;display:none;max-width:300px;background:var(--surface-1);border:1px solid var(--border);border-radius:8px;padding:9px 11px;box-shadow:0 4px 16px rgba(0,0,0,.25);font-size:12px;line-height:1.45;color:var(--text-secondary);pointer-events:none;text-align:left}
+  .col-tip .ct-title{font-weight:700;color:var(--text-primary);margin-bottom:2px}
+  .col-tip .ct-what{color:var(--text-primary);margin-bottom:5px}
+  .col-tip .ct-row{margin-top:3px}
+  .col-tip .ct-row span{display:inline-block;min-width:36px;font-size:10.5px;font-weight:700;text-transform:uppercase;letter-spacing:.03em;color:var(--text-muted)}
+  .art-tip{position:absolute;z-index:60;display:none;pointer-events:none;background:var(--surface-1);border:1px solid var(--border);border-radius:10px;padding:6px;box-shadow:0 6px 22px rgba(0,0,0,.35)}
+  .art-tip img{display:none;width:200px;height:auto;border-radius:7px}
+  .art-tip .art-sprite{display:none;border-radius:7px;background-repeat:no-repeat}
+  .art-tip .art-msg{width:200px;padding:30px 8px;text-align:center;font-size:12px;color:var(--text-muted)}
+  .excl-pill{font-size:9.5px;font-weight:600;padding:1px 6px;border-radius:20px;background:var(--muted-bg);color:var(--text-muted);margin-left:5px;white-space:nowrap;cursor:help}
+  .col-groups{display:flex;flex-wrap:wrap;align-items:center;gap:8px;font-size:12px;color:var(--text-muted);margin:-4px 0 10px}
+  .col-groups .ei-seg{margin:0}
+  .col-groups .cg-desc{font-size:11.5px}
+  table.main-table td:nth-child(2){text-align:left}
+  .flap-grid{max-width:1120px}
+  .flap-grid > :first-child{flex:0 1 640px;min-width:0}
+  .psa-ladder{flex:0 1 400px;min-width:300px;font-size:12px;color:var(--text-secondary)}
+  .psa-ladder .pl-title{font-weight:600;color:var(--text-primary);margin-bottom:4px}
+  .psa-ladder .pl-title span{font-weight:400;color:var(--text-muted);font-size:11px;margin-left:6px}
+  /* nested inside table.main-table, so these need higher specificity than its td/th rules */
+  .psa-ladder table.pl-table{width:100%;border-collapse:collapse;font-size:12px;font-variant-numeric:tabular-nums}
+  .psa-ladder table.pl-table th{font-size:10.5px;font-weight:600;color:var(--text-muted);text-align:right;padding:2px 6px;cursor:default;border:none;border-bottom:1px solid var(--gridline);background:none}
+  .psa-ladder table.pl-table td{font-size:12px;text-align:right;padding:2px 6px;border:none;white-space:nowrap}
+  .psa-ladder table.pl-table th:first-child,.psa-ladder table.pl-table td:first-child{text-align:left;padding-left:0}
+  .psa-ladder table.pl-table tr.pl-gem td{color:var(--text-primary);font-weight:600}
+  .psa-ladder table.pl-table td.pl-mult{color:var(--text-muted)}
+  .psa-ladder table.pl-table td.pl-bar{width:96px;text-align:left}
+  .psa-ladder .pl-bar span{display:inline-block;height:8px;border-radius:2px;background:var(--series);vertical-align:middle;opacity:.75}
+  .psa-ladder .pl-bar em{font-style:normal;font-size:10.5px;color:var(--text-muted);margin-left:4px}
+  .psa-ladder .pl-note,.psa-ladder .pl-empty{font-size:10.5px;color:var(--text-muted);margin-top:5px;line-height:1.4}
+  .ei-anchor{display:inline-flex;align-items:center;gap:5px;font-size:12px;color:var(--text-muted)}
+  .ei-anchor input{font:inherit;font-size:12px;padding:2px 5px;border:1px solid var(--border);border-radius:6px;background:var(--surface-1);color:var(--text-primary)}
+  .ei-anchor.on input{border-color:var(--text-primary);font-weight:600}
+  .ei-ladder{display:flex;gap:8px;font-size:11px;font-variant-numeric:tabular-nums;margin-top:3px;color:var(--text-muted)}
+  .ei-ladder span.sel{font-weight:700;text-decoration:underline;text-underline-offset:3px}
+  .ei-pace{font-size:11px;color:var(--text-muted);margin-top:2px;font-variant-numeric:tabular-nums}
+  .ei-win{fill:var(--muted-bg);opacity:.55}
+  .ei-base{font-size:10.5px;color:var(--text-muted);margin-top:2px}
+  .ei-neg{color:var(--critical)}.ei-pos{color:var(--good)}
+  #eiChart{width:100%;height:auto;display:block}
+  .ei-ref{stroke:var(--baseline);stroke-dasharray:3 3}
+  .ei-tip{position:absolute;pointer-events:none;background:var(--surface-1);border:1px solid var(--border);border-radius:6px;padding:6px 8px;font-size:11.5px;color:var(--text-secondary);box-shadow:0 2px 8px rgba(0,0,0,.15);display:none;white-space:nowrap;z-index:5}
+  .ei-tip b{color:var(--text-primary)}
+  .ei-foot{font-size:11px;color:var(--text-muted);margin:2px 0 4px}
+  @media (max-width:640px){.ei-chips{flex-wrap:nowrap;overflow-x:auto;padding-bottom:4px}.ei-chip{flex:0 0 auto}
+    .tab-row{flex-wrap:nowrap!important;overflow-x:auto}.tab-btn{flex:0 0 auto}}
+  .tab-sep{width:1px;background:var(--gridline);margin:6px 4px}
+.psa-flag{color:var(--warning-text);font-weight:700;margin-left:1px;cursor:help}
+.raw-est{color:var(--warning-text);font-size:11px;margin-left:4px;cursor:help;border-bottom:1px dotted currentColor}
+  /* Ask Claude chat (sample capability; hidden where unavailable) */
+  .ask-fab{position:fixed;right:18px;bottom:18px;z-index:80;font:inherit;font-size:13px;font-weight:600;padding:10px 16px;border-radius:22px;border:none;background:var(--series);color:#fff;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.25);display:none}
+  .ask-panel{position:fixed;right:18px;bottom:70px;z-index:81;width:560px;max-width:calc(100vw - 32px);height:min(640px,calc(100vh - 100px));display:none;flex-direction:column;background:var(--surface-1);border:1px solid var(--border);border-radius:12px;box-shadow:0 8px 30px rgba(0,0,0,.3);overflow:hidden}
+  .ask-panel.open{display:flex}
+  .ask-head{display:flex;align-items:center;justify-content:space-between;padding:10px 12px;border-bottom:1px solid var(--border);font-size:13px;font-weight:600;color:var(--text-primary)}
+  .ask-head button{font:inherit;background:none;border:none;color:var(--text-muted);cursor:pointer;font-size:16px;line-height:1}
+  .ask-log{flex:1;overflow-y:auto;padding:10px 12px;display:flex;flex-direction:column;gap:8px;font-size:12.5px;line-height:1.5}
+  .ask-msg{padding:7px 10px;border-radius:9px;max-width:92%;white-space:pre-wrap;word-wrap:break-word}
+  .ask-msg.user{align-self:flex-end;background:var(--muted-bg);color:var(--text-primary)}
+  .ask-msg.bot{align-self:flex-start;color:var(--text-primary);border:1px solid var(--border);white-space:normal;max-width:100%;width:100%;box-sizing:border-box}
+  .ask-msg.bot p{margin:0 0 6px}.ask-msg.bot p:last-child{margin-bottom:0}
+  .ask-msg.bot ul,.ask-msg.bot ol{margin:4px 0 6px;padding-left:18px}.ask-msg.bot li{margin:2px 0}
+  .ask-msg.bot h4{margin:6px 0 4px;font-size:12.5px}
+  .ask-msg.bot .md-tbl{overflow-x:auto;margin:6px 0}
+  .ask-msg.bot table{border-collapse:collapse;font-size:11.5px;width:100%}
+  .ask-msg.bot th{text-align:left;font-weight:600;color:var(--text-muted);font-size:10.5px;padding:4px 6px;border-bottom:1px solid var(--border);white-space:nowrap}
+  .ask-msg.bot td{padding:4px 6px;border-bottom:1px solid var(--gridline);vertical-align:top}
+  .ask-msg.bot td.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+  .ask-msg.note{align-self:center;color:var(--text-muted);font-size:11.5px;border:none;padding:2px}
+  .ask-sugg{display:flex;flex-wrap:wrap;gap:6px}
+  .ask-sugg button{font:inherit;font-size:11.5px;padding:4px 9px;border-radius:14px;border:1px solid var(--border);background:none;color:var(--text-secondary);cursor:pointer;text-align:left}
+  .ask-form{display:flex;gap:6px;padding:9px 10px;border-top:1px solid var(--border)}
+  .ask-form textarea{flex:1;resize:none;font:inherit;font-size:12.5px;padding:7px 9px;border-radius:8px;border:1px solid var(--border);background:var(--surface-1);color:var(--text-primary);height:38px}
+  .ask-form button{font:inherit;font-size:12.5px;font-weight:600;padding:0 14px;border-radius:8px;border:none;background:var(--series);color:#fff;cursor:pointer}
+  .ask-form button.stop{background:var(--muted-bg);color:var(--text-primary)}
+  .ask-foot{font-size:10.5px;color:var(--text-muted);padding:0 12px 8px}
+  @media (max-width:520px){.ask-panel{right:16px;left:16px;width:auto;bottom:66px}}
+  /* Wider page so the table fits; metric definitions table per column group */
+  .viz-root{max-width:1640px;padding-left:20px;padding-right:20px}
+  @media (max-width:640px){.viz-root{padding-left:16px;padding-right:16px}}
+  .metric-defs{margin:0 0 10px;border:1px solid var(--border);border-radius:8px;background:var(--surface-1)}
+  .metric-defs summary{cursor:pointer;padding:7px 12px;font-size:12px;font-weight:600;color:var(--text-primary)}
+  .metric-defs .md-wrap{overflow-x:auto;padding:0 12px 8px}
+  .metric-defs table{border-collapse:collapse;width:100%;font-size:12px;line-height:1.4}
+  .metric-defs th{text-align:left;font-size:10.5px;font-weight:600;text-transform:uppercase;letter-spacing:.03em;color:var(--text-muted);padding:5px 8px;border-bottom:1px solid var(--border)}
+  .metric-defs td{vertical-align:top;padding:5px 8px;border-bottom:1px solid var(--gridline);color:var(--text-secondary)}
+  .metric-defs td:first-child{font-weight:600;color:var(--text-primary);white-space:nowrap}
+  .metric-defs tr:last-child td{border-bottom:none}
+  @media (max-width:640px){.metric-defs table,.metric-defs tbody{display:block;width:auto}.metric-defs thead{display:none}.metric-defs tr{display:block;padding:6px 0;border-bottom:1px solid var(--gridline)}
+    .metric-defs tr:last-child{border-bottom:none}.metric-defs td{display:block;border:none;padding:1px 0;white-space:normal}
+    .metric-defs td[data-l]::before{content:attr(data-l) ": ";font-weight:600;color:var(--text-muted)}}
+</style>
+
+<div class="viz-root">
+<button class="ask-fab" id="askFab" type="button">Ask about the data</button>
+<div class="ask-panel" id="askPanel" role="dialog" aria-label="Ask about the dashboard data">
+  <div class="ask-head"><span>Ask about the data</span><button type="button" id="askClose" aria-label="Close">×</button></div>
+  <div class="ask-log" id="askLog">
+    <div class="ask-msg note">Answers use this dashboard's data only. Not financial advice.</div>
+    <div class="ask-sugg" id="askSugg"></div>
+  </div>
+  <form class="ask-form" id="askForm"><textarea id="askInput" placeholder="e.g. Best XY cards to grade right now?" rows="1"></textarea><button type="submit" id="askSend">Ask</button></form>
+  <div class="ask-foot">Runs on your own Claude account; you'll be asked to allow it once.</div>
+</div>
+  <div class="page-head">
+    <h1>Pokémon chase cards by era</h1>
+    <p>Chase cards by era with daily prices, momentum, PSA data and TCGplayer links. Click a row for its price chart and PSA grades.</p>
+  </div>
+
+  <div class="ei-box">
+    <div class="ei-head">
+      <h2>Era indexes</h2>
+      <div class="ei-ctrls">
+      <div class="ei-seg" id="eiLB" title="Rolling % change: each day vs N months before it. All = index level."><button data-d="30">1M</button><button data-d="91">3M</button><button data-d="182">6M</button><button data-d="0" class="on">All</button></div>
+      <label class="ei-anchor" title="Fix 100 on this date; every point after is vs this date">Anchor <input type="date" id="eiAnchor"></label>
+      <div class="ei-seg" id="eiW" style="margin-left:6px"><button data-w="price" class="on">Price-weighted</button><button data-w="equal">Equal-weighted</button></div>
+      <div class="ei-seg" id="eiGroup" title="Which eras to draw as gray reference lines"><button data-g="auto" class="on">Same group</button><button data-g="modern">Modern</button><button data-g="vintage">Vintage</button><button data-g="all">All</button></div>
+      <div class="ei-seg" id="eiMode" style="margin-left:6px"><button data-m="index" class="on">Index</button><button data-m="total">Total $</button></div>
+      </div>
+    </div>
+    <div class="ei-subline" id="eiSub"></div>
+    <div class="ei-chips" id="eiChips"></div>
+    <div id="eiTiles"></div>
+    <svg id="eiChart" viewBox="0 0 900 230" role="img" aria-label="Era price indexes over time"></svg>
+    <div class="ei-tip" id="eiTip"></div>
+    <div class="ei-foot">Summed raw NM price of tracked cards; cards joining or leaving don't move it. 100 = each era's first tracked day (ME: ME01 + 30 days; new ME sets join 30 days after release ▲).<br>Bold = 7-day avg · 1M/3M/6M = rolling % change · Anchor = 100 on a date you pick · Total $ = raw sum · gray = other eras.</div>
+  </div>
+
+  <div class="ei-box" id="rcBox">
+    <div class="ei-head">
+      <h2>Set retention curves</h2>
+      <div class="ei-ctrls"><div class="ei-seg" id="rcEra"><button data-e="ALL" class="on">All</button><button data-e="SWSH">SWSH</button><button data-e="SV">SV</button><button data-e="ME">ME</button></div><div class="ei-seg" id="rcMode"><button data-m="raw" class="on">Raw</button><button data-m="adj">Market-adjusted</button></div></div>
+    </div>
+    <div class="ei-subline" id="rcSub"></div>
+    <svg id="rcChart" viewBox="0 0 900 230" role="img" aria-label="Median card price by month since set release"></svg>
+    <div class="ei-tip" id="rcTip"></div>
+    <div class="ei-foot">Total value of each set's tracked cards as % of its release-month value (value-weighted, so a few $3 cards can't swing it). Sets released before tracking began (all SWSH sets, SV before Apr 2025) use monthly PriceCharting prices, base = first full month after release.<br>Bold = era median · dashed line + shading = floor of the era's median curve (months within 2 pts of its low) · Market-adjusted removes the overall market move.</div>
+  </div>
+
+  <div class="tab-row" id="tabRow"></div>
+
+  <div class="callout" id="eraNote">
+    <span class="ic">ⓘ</span>
+    <span class="bd"></span>
+  </div>
+
+  <div class="legend-box legend-compact">
+    <div class="legend-head">Legend</div>
+    <div class="lg-row">
+      <div class="lg-label">Momentum</div>
+      <div class="lg-items">
+        <span><span class="urgency-badge breakout">🔥 Breakout</span> 7d ≥ +1.5% and accelerating</span>
+        <span><span class="urgency-badge rising">↑ Rising</span> 7d ≥ +1.5%</span>
+        <span><span class="urgency-badge flat">→ Flat</span> within ±1.5%</span>
+        <span><span class="urgency-badge declining">↓ Declining</span> 7d ≤ −1.5%</span>
+      </div>
+    </div>
+    <div class="lg-row">
+      <div class="lg-label">PSA columns</div>
+      <div class="lg-items">
+        <span><b>PSA 10</b> price · × raw</span>
+        <span><b>Gem %</b> PSA 10s ÷ all graded</span>
+        <span><b>PSA 10 pop</b> census (~monthly)</span>
+        <details class="lg-flap">
+          <summary title="Grade 10 EV: gain if a raw copy grades a 10. Gem-adj EV: weighted by the grade distribution. Fee tier set by value; blank above $5k."><b>Grade 10 EV</b> PSA 10 − raw − fee · <b>Gem-adj EV</b> grade-weighted <span class="flap-toggle">fees</span></summary>
+          <div class="fee-list"><span id="feeRows"></span><a href="https://www.psacard.com/services/tradingcardgrading" target="_blank" rel="noopener noreferrer">psacard.com ↗</a></div>
+        </details>
+      </div>
+    </div>
+    <div class="lg-row">
+      <div class="lg-label">Other columns</div>
+      <div class="lg-items">
+        <span><b>RS</b> card return − era return (pts)</span>
+        <span><b>Nadir</b> days since its low · ✓ confirmed</span>
+        <span><b>Vol 30d</b> daily % swing</span>
+        <span><b>Sales vol</b> PriceCharting sales</span>
+        <span>Hover any column header for its definition</span>
+      </div>
+    </div>
+  </div>
+
+  <div id="panels"></div>
+</div>
+
+<div class="tooltip" id="tooltip">
+  <div class="tt-date" id="ttDate"></div>
+  <div class="tt-val" id="ttVal"></div>
+</div>
+
+<script>
+const ERAS = __ERAS_JSON__;
+const PSA_FEES = __PSA_FEES_JSON__;
+const ERA_INDEX = __ERA_INDEX_JSON__;
+const RETENTION = __RETENTION_JSON__;
+const ART = __ART_JSON__;   // sprite sheets published next to the page (artifacts can't load CDN images)
+const fmtWhole = v => v.toLocaleString('en-US',{style:'currency',currency:'USD',maximumFractionDigits:0});
+document.getElementById('feeRows').innerHTML = PSA_FEES.map(([tier,cap,fee])=>
+  `<span class="fee-chip"><b>${tier}</b> ≤ ${fmtWhole(cap)} · ${fmtWhole(fee)}</span>`).join('');
+const ERA_META = __ERA_META_JSON__;                 // [{key,name,short,group,rarities,n_sets,cards}] in display order
+const ERA_ORDER = ERA_META.map(m=>m.name);
+const DEFAULT_ERA = (ERA_META.find(m=>m.key==='SWSH'&&m.cards)||ERA_META.find(m=>m.cards)||ERA_META[0]).name;
+const ERA_BY_NAME = Object.fromEntries(ERA_META.map(m=>[m.name,m]));
+const ERA_NOTE = {
+  "Sword & Shield": "SWSH predates IR/SIR rarities, so its chase cards are <strong>Secret Rares</strong> (e.g. VMAX alt arts like Umbreon VMAX &quot;Moonbreon&quot;) and <strong>Ultra Rares</strong> (V/VMAX/VSTAR full arts). Tracking the <strong>top 600 by price as of Nov 26, 2026</strong> (list frozen). <strong>ALT ART</strong> = Alternate Art, the closest SWSH match to an SIR.",
+  "Scarlet & Violet": "All <strong>Illustration Rare</strong> and <strong>Special Illustration Rare</strong> cards from SV-era sets (list frozen Nov 26, 2026). <strong>ALT ART</strong> marks Special Illustration Rares.",
+  "Mega Evolution": "All <strong>Illustration Rare</strong> and <strong>Special Illustration Rare</strong> cards from ME-era sets; new sets are added as they release. <strong>ALT ART</strong> marks Special Illustration Rares."
+};
+// Vintage/older eras: note generated from the era config (rarities, set count)
+ERA_META.filter(m=>m.group==='vintage').forEach(m=>{ERA_NOTE[m.name]=
+  `${m.n_sets?`<strong>${m.n_sets} sets</strong> · `:''}${m.rarities&&m.rarities.length?m.rarities.map(r=>r==='Promo'?'promos':r).join(', ').replace(/, ([^,]*)$/,' and $1'):'Rare cards and promos'}. `+
+  `Released before tracking began, so history starts a year ago and <strong>Nadir</strong> is the low since then.`;});
+
+const fmtUSD = v => v.toLocaleString('en-US',{style:'currency',currency:'USD',maximumFractionDigits: v>=100?0:2});
+const fmtDate = s => new Date(s+'T00:00:00').toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'});
+const fmtAxisMonth = s => new Date(s+'T00:00:00').toLocaleDateString('en-US',{month:'short'});
+const fmtPct = v => (v==null?'—':(v>0?'+':'')+v.toFixed(1)+'%');
+const fmtAccel = v => (v==null?'—':(v>0?'+':'')+v.toFixed(2));
+const URGENCY_LABEL = {breakout:'🔥 Breakout',rising:'↑ Rising',flat:'→ Flat',declining:'↓ Declining'};
+function coverageClass(p){return p>=90?'good':p>=50?'warning':'critical';}
+
+// ── Table columns: # / Card / Set / Price always; the rest switch by group ──────
+const sg=v=>v>0?'pos':v<0?'neg':'';
+const PSA_FLAG_MULT=100;   // PSA 10 >= 100x raw: likely a mismatched card or a bad raw price
+const pctCell=(v,d=1)=>v==null?'—':(v>0?'+':'')+v.toFixed(d)+'%';
+const usdSigned=v=>v==null?'—':(v>0?'+':v<0?'−':'')+fmtWhole(Math.abs(v));
+const STAGE={launch:'Launch',decay:'Decay',seasoned:'Seasoned',unknown:'—'};
+// Column hover cards: what it is · how it's calculated · how to read it
+const COL_DEFS={
+  rank:{what:'Rank by current price within this era.',how:'Sorted by raw NM price, highest first.',read:'Fixed reference — click any header to re-sort.'},
+  card_name:{what:'Card name, printing (e.g. 1st Edition) and tags.',how:'Links to the card on TCGplayer. ALT ART = alternate/full art; "not in index" = excluded from the era index.',read:'Click the row (not the link) to open its price chart and PSA grade table.'},
+  set_name:{what:'The set the card was released in.',how:'From JustTCG.',read:'Use the set filter above to compare cards within one set.'},
+  current_price:{what:'Current raw Near Mint price.',how:'JustTCG market price (TCGplayer-based), latest day. Vintage only: when JustTCG sits outside the card\'s own PSA 3–PSA 9 prices with few recent trades, the price is an estimate (PSA 8 × the era\'s typical raw ÷ PSA 8) marked est.',read:'The liquid raw benchmark; graded prices are in the Grading columns. Hover est. to see the JustTCG price it replaced.'},
+  velocity_7d_pct:{what:'Price change over the last 7 days.',how:'Today vs 7 days ago, raw NM.',read:'Short-term momentum. Moves under ±1.5% are noise.'},
+  velocity_30d_pct:{what:'Price change over the last 30 days.',how:'Today vs 30 days ago, raw NM.',read:'The trend behind the weekly noise. Compare with 7d: 30d down but 7d up can be an early turn.'},
+  rs_1m:{what:'Relative strength vs its era over 1 month.',how:'Card 1M return minus the era index 1M return, in percentage points.',read:'Positive = beating its era. A card rising while its era falls is the strongest buy signal; negative in a falling era = falling faster than the market.'},
+  rs_3m:{what:'Relative strength vs its era over 3 months.',how:'Card 3M return minus the era index 3M return (pts).',read:'Steadier than RS 1M. Positive RS 3M plus positive RS 1M = persistent leader.'},
+  accel_momentum:{what:'Whether momentum is speeding up or slowing down.',how:'Average week-over-week change in the 7-day % move over the last 4 weeks.',read:'Positive = gains accelerating (or losses easing); negative = gains fading (or losses deepening).'},
+  urgency:{what:'Momentum label.',how:'Breakout: 7d ≥ +1.5% and accelerating · Rising: 7d ≥ +1.5% · Flat: within ±1.5% · Declining: 7d ≤ −1.5%.',read:'Breakout = strongest short-term buying pressure; Declining = sellers in control.'},
+  coverage_pct:{what:'Days with a price in the tracking window.',how:'Priced days ÷ calendar days.',read:'Low coverage = thin data; treat momentum metrics with caution.'},
+  below_high:{what:'Distance below the 52-week high.',how:'Today (7-day avg) vs the highest 7-day avg in the last year.',read:'−50% = half its yearly peak. Deep drawdowns can be value — or a broken card; check RS and Nadir.'},
+  range_pos:{what:'Where today sits in its 1-year price range.',how:'(today − 1Y low) ÷ (1Y high − 1Y low).',read:'0% = at its 1-year low, 100% = at its high. Low % + improving RS = potential entry; high % = extended.'},
+  gap_ma90:{what:'Price vs its own 90-day average.',how:'Today ÷ 90-day average − 1.',read:'Above 0 = trading above its recent norm (stretched); well below 0 = depressed vs recent history.'},
+  age:{what:'Time since the set released.',how:'From the set release date.',read:'New sets usually lose value for months after launch — see the retention curves for typical bottoms.'},
+  stage:{what:'Where the card is in its post-release cycle.',how:'Launch = first 60 days · Decay = no confirmed bottom yet · Seasoned = confirmed bottom or older set.',read:'Launch/Decay cards often still have price to lose; Seasoned cards trade more on market cycles.'},
+  since_nadir:{what:'Days since the card\'s lowest price.',how:'Lowest 7-day median since release (since tracking began for older sets). ✓ = confirmed: 30+ days ago and 10%+ rebound.',read:'✓ = bottom likely in. "At low now" = still falling or just bottoming.'},
+  to_ref_nadir:{what:'Timing vs its set\'s typical bottom.',how:'Typical bottom day = median release-to-low day of cards in the same set (or era) that confirmed a bottom.',read:'"in 30d" = typical bottom still ahead (patience). "past · still falling" = later than usual — the market, not just launch decay, is pulling it down.'},
+  psa10:{what:'PSA 10 price and its multiple of raw.',how:'PriceCharting PSA 10 price; × raw = PSA 10 ÷ raw NM.',read:'High multiple = big premium for a gem. Compare with Gem % to judge grading odds. * = PSA 10 is 100× raw or more, usually a mismatched card or a wrong raw price; verify before trusting.'},
+  gem:{what:'Gem rate — share of PSA-graded copies that got a 10.',how:'PSA 10 pop ÷ all PSA-graded copies (census ~monthly).',read:'High gem % = easy to gem, PSA 10s plentiful (lower premium). Low gem % = scarce 10s, bigger premium but riskier to grade.'},
+  pop10:{what:'Number of PSA 10 copies in existence.',how:'PSA population census via PriceCharting.',read:'Supply of gems. Large and growing pops tend to cap PSA 10 prices.'},
+  pop10_g:{what:'Growth in PSA 10 population.',how:'Change since the previous monthly census.',read:'Fast growth = new supply hitting the market; a warning for PSA 10 holders.'},
+  grade_ev:{what:'Profit if a raw copy grades a 10.',how:'PSA 10 price − raw NM price − PSA fee for that value tier.',read:'Best case only. Use Gem-adj EV for the realistic expectation.'},
+  gem_ev:{what:'Expected profit from grading a raw copy.',how:'Each grade\'s price minus its PSA fee, weighted by that grade\'s share of the PSA population, minus raw.',read:'Positive = grading pays on average. Upper bound: people submit their best copies, so real gem odds are lower.'},
+  vol30:{what:'30-day volatility.',how:'Standard deviation of daily % price moves over 30 days.',read:'Higher = bigger daily swings (more risk, more noise in momentum signals).'},
+  max_dd:{what:'Worst fall in the last year.',how:'Largest peak-to-trough decline of the 7-day average.',read:'How much a holder could have lost at worst. Deep drawdowns signal fragile prices.'},
+  sales_vol:{what:'Sales volume (liquidity).',how:'PriceCharting recorded sales count for the card (~yearly units).',read:'Higher = easier to buy and sell at fair prices. Thin cards can be hard to exit.'},
+  pcc30:{what:'Trading activity proxy.',how:'JustTCG: times the TCGplayer market price changed in 30 days (it moves on sales).',read:'More changes = more active trading. Zero = little or no recent sales.'},
+};
+const CORE_COLS=[{k:'rank',l:'#',left:1},{k:'card_name',l:'Card',left:1},{k:'set_name',l:'Set'},{k:'current_price',l:'Price'}];
+const COL_GROUPS={
+  momentum:{label:'Momentum',desc:'Short-term price action and strength vs the card\'s era index',cols:[
+    {k:'velocity_7d_pct',l:'7d %',t:'Price change over 7 days',c:i=>[pctCell(i.velocity_7d_pct),sg(i.velocity_7d_pct)]},
+    {k:'velocity_30d_pct',l:'30d %',t:'Price change over 30 days',c:i=>[pctCell(i.velocity_30d_pct),sg(i.velocity_30d_pct)]},
+    {k:'rs_1m',l:'RS 1M',t:'Relative strength: card 1M return − era index 1M return (pts). Positive = beating its era',c:i=>[pctCell(i.rs_1m).replace('%',' pts'),sg(i.rs_1m)]},
+    {k:'rs_3m',l:'RS 3M',t:'Card 3M return − era index 3M return (pts)',c:i=>[pctCell(i.rs_3m).replace('%',' pts'),sg(i.rs_3m)]},
+    {k:'accel_momentum',l:'Accel',t:'Change in weekly momentum: positive = speeding up, negative = slowing',c:i=>[fmtAccel(i.accel_momentum),sg(i.accel_momentum)]},
+    {k:'urgency',l:'Momentum',t:'Breakout / Rising / Flat / Declining, from the 7-day move and acceleration (see legend)',c:i=>[`<span class="urgency-badge ${i.urgency}">${URGENCY_LABEL[i.urgency]}</span>`,'']},
+    {k:'coverage_pct',l:'Coverage',t:'Days with a price ÷ days in the card\'s history window',c:i=>[`<span class="coverage-pill ${coverageClass(i.coverage_pct)}">${i.actual_days}/${i.window_days}d</span>`,'']}]},
+  value:{label:'Value & cycle',desc:'Where the price sits vs its own history, and where the card is in its post-release cycle',cols:[
+    {k:'below_high',l:'From 52w high',t:'% below its 52-week high (7-day avg)',c:i=>[i.below_high!=null&&Math.abs(i.below_high)<0.5?'at high':pctCell(i.below_high,0),sg(i.below_high)]},
+    {k:'range_pos',l:'1Y range',t:'Where today sits in its 1-year low-high range: 0% = at the low, 100% = at the high',c:i=>[i.range_pos==null?'—':i.range_pos.toFixed(0)+'%','']},
+    {k:'gap_ma90',l:'Vs 90d avg',t:'% above/below its own 90-day average price',c:i=>[pctCell(i.gap_ma90),sg(i.gap_ma90)]},
+    {k:'age',l:'Age',t:'Time since the set released (days; years once past 2 years)',c:i=>[i.age==null?'—':i.age>730?(i.age/365).toFixed(1)+'y':i.age+'d','']},
+    {k:'stage',l:'Stage',t:'Launch = first 60 days; Decay = no confirmed bottom yet; Seasoned = confirmed bottom (or older set)',c:i=>[STAGE[i.stage]||'—','']},
+    {k:'since_nadir',l:'Nadir',t:'Days since its lowest price since release (since tracking began for older sets). ✓ = confirmed bottom: 30+ days old, 10%+ rebound',c:i=>[i.since_nadir==null?'—':(i.nadir_conf?'✓ ':'')+(i.since_nadir<=7&&!i.nadir_conf?'at low now':i.since_nadir+'d ago')+(i.nadir_obs?'':' <span class="mult">(tracked)</span>'),i.nadir_conf?'pos':'']},
+    {k:'to_ref_nadir',l:'Set bottom day',t:'Days until, or past, its set\'s typical bottom day (median low day of cards in the set with a confirmed bottom). Rough guide',c:i=>[i.to_ref_nadir==null?'—':i.to_ref_nadir>0?`in ${i.to_ref_nadir}d`:`${-i.to_ref_nadir}d past`+(i.nadir_conf?'':' · still falling'),i.to_ref_nadir!=null&&i.to_ref_nadir<=0&&!i.nadir_conf?'neg':'']}]},
+  grading:{label:'Grading',desc:'PSA prices, population and what grading a raw copy is worth',cols:[
+    {k:'psa10',l:'PSA 10',t:'PSA 10 price (PriceCharting)',c:i=>{const m=i.psa10!=null&&i.current_price?i.psa10/i.current_price:null;return[(i.psa10==null?'—':fmtUSD(i.psa10))+(m!=null&&m>=PSA_FLAG_MULT?'<span class="psa-flag" title="PSA 10 is 100× or more the raw price — check the match or the raw price before trusting it">*</span>':'')+(m!=null?`<span class="mult"> ${m.toFixed(1)}×</span>`:''),'']}},
+    {k:'gem',l:'Gem %',t:'PSA 10s ÷ all PSA-graded copies',c:i=>[i.gem==null?'—':(i.gem*100).toFixed(0)+'%','']},
+    {k:'pop10',l:'PSA 10 pop',t:'Number of PSA 10 copies (census, ~monthly)',c:i=>[i.pop10==null?'—':i.pop10.toLocaleString('en-US'),'']},
+    {k:'pop10_g',l:'Pop Δ',t:'PSA 10 population growth since the previous census (~monthly). Fast growth dilutes PSA 10 prices',c:i=>[pctCell(i.pop10_g),i.pop10_g>0?'neg':'']},
+    {k:'grade_ev',l:'Grade 10 EV',t:'PSA 10 price − raw NM − PSA fee: the gain if the copy grades a 10',c:i=>[usdSigned(i.grade_ev),sg(i.grade_ev)]},
+    {k:'gem_ev',l:'Gem-adj EV',t:'Expected gain from grading a raw copy: grade prices minus PSA fees, weighted by the PSA population, minus raw. Upper bound (people grade their best copies)',c:i=>[usdSigned(i.gem_ev),sg(i.gem_ev)]}]},
+  risk:{label:'Risk & liquidity',desc:'How volatile the card is and how actively it trades',cols:[
+    {k:'vol30',l:'Vol 30d',t:'30-day volatility: standard deviation of daily % moves',c:i=>[i.vol30==null?'—':i.vol30.toFixed(1)+'%','']},
+    {k:'max_dd',l:'Max DD 1Y',t:'Worst peak-to-trough fall within the last year',c:i=>[pctCell(i.max_dd,0),'neg']},
+    {k:'sales_vol',l:'Sales vol',t:'PriceCharting recorded sales count for the card (~yearly units)',c:i=>[i.sales_vol==null?'—':i.sales_vol.toLocaleString('en-US'),'']},
+    {k:'pcc30',l:'Price changes 30d',t:'JustTCG: times the TCGplayer market price moved in 30 days (moves on sales). Sales-activity proxy; capture started Nov 27, 2026',c:i=>[i.pcc30==null?'—':String(i.pcc30),'']}]},
+};
+
+const tooltip=document.getElementById('tooltip'), ttDate=document.getElementById('ttDate'), ttVal=document.getElementById('ttVal');
+
+const tabRow=document.getElementById('tabRow');
+const panelsWrap=document.getElementById('panels');
+const state={};
+
+ERA_ORDER.forEach((era,i)=>{
+  if(i&&ERA_BY_NAME[era].group!==ERA_BY_NAME[ERA_ORDER[i-1]].group){const sep=document.createElement('span');sep.className='tab-sep';tabRow.appendChild(sep);}
+  const btn=document.createElement('button');
+  const pending=!ERAS[era].length;
+  btn.className='tab-btn'+(era===DEFAULT_ERA?' active':'')+(pending?' pending':'');
+  btn.dataset.era=era;
+  btn.innerHTML=`${era}<span class="tab-count"${pending?' title="Price history still loading"':''}>${pending?'…':ERAS[era].length}</span>`;
+  btn.addEventListener('click',()=>activateTab(era));
+  tabRow.appendChild(btn);
+
+  const panel=document.createElement('div');
+  panel.className='tab-panel'+(era===DEFAULT_ERA?' active':'');
+  panel.dataset.era=era;
+  if(pending){
+    const m=ERA_BY_NAME[era];
+    panel.innerHTML=`<div class="pending-state"><b>${era}: price history loading</b><br>${m.n_sets||''}${m.n_sets?' sets are':'This era is'} being backfilled from JustTCG (1 year of daily prices). The fetch is limited by the daily API quota and continues automatically each day — cards appear here as soon as their history lands.</div>`;
+    panelsWrap.appendChild(panel); state[era]={empty:true,rendered:true,group:'momentum'}; return;
+  }
+  panel.innerHTML=`
+    <div class="stat-row"></div>
+    <div class="filter-row">
+      <select class="set-filter"><option value="">All sets</option></select>
+      <select class="urgency-filter">
+        <option value="">All momentum</option>
+        <option value="breakout">🔥 Breakout</option>
+        <option value="rising">↑ Rising</option>
+        <option value="flat">→ Flat</option>
+        <option value="declining">↓ Declining</option>
+      </select>
+      <input type="search" class="search-box" placeholder="Search card name…">
+      <input type="number" class="min-price" placeholder="Min price $" min="0" step="1" style="width:110px">
+      <label><input type="checkbox" class="alt-only"> Alt art only</label>
+      <label><input type="checkbox" class="ev-only"> Grade 10 EV &gt; 0</label>
+      <span class="result-count"></span>
+    </div>
+    <div class="col-groups"><span>Columns</span><div class="ei-seg">${Object.entries(COL_GROUPS).map(([k,g],i)=>`<button data-g="${k}" class="${i?'':'on'}">${g.label}</button>`).join('')}</div><span class="cg-desc"></span></div>
+    <details class="metric-defs"><summary>Metric definitions</summary><div class="md-wrap"><table><thead><tr><th>Metric</th><th>What it is</th><th>How it's calculated</th><th>How to read it</th></tr></thead><tbody></tbody></table></div></details>
+    <div class="table-scroll">
+      <table class="main-table">
+        <thead><tr></tr></thead>
+        <tbody></tbody>
+      </table>
+    </div>`;
+  panelsWrap.appendChild(panel);
+
+  state[era]={sortKey:'current_price',sortDir:-1,rendered:false,group:'momentum'};
+  panel.querySelectorAll('.col-groups button').forEach(b=>b.addEventListener('click',()=>{
+    panel.querySelectorAll('.col-groups button').forEach(x=>x.classList.toggle('on',x===b));
+    state[era].group=b.dataset.g; renderHead(era); applyFilters(era);
+  }));
+  renderHead(era);
+
+  const data=ERAS[era];
+  const setSel=panel.querySelector('.set-filter');
+  [...new Set(data.map(d=>d.set_name))].sort().forEach(s=>{
+    const o=document.createElement('option'); o.value=s; o.textContent=s; setSel.appendChild(o);
+  });
+
+  panel.querySelectorAll('.set-filter,.urgency-filter,.search-box,.min-price,.alt-only,.ev-only').forEach(el=>{
+    el.addEventListener(el.tagName==='INPUT' && el.type!=='checkbox' ? 'input':'change', ()=>applyFilters(era));
+  });
+
+  // header is rebuilt per column group, so sort clicks are delegated
+  panel.querySelector('.main-table thead').addEventListener('click',e=>{
+    const th=e.target.closest('th[data-key]'); if(!th) return;
+    const st=state[era];
+    if(st.sortKey===th.dataset.key) st.sortDir*=-1;
+    else { st.sortKey=th.dataset.key; st.sortDir=-1; }
+    renderHead(era); applyFilters(era);
+  });
+});
+
+// one floating hover card shared by all tables (mouse hover and keyboard focus)
+const colTip=document.createElement('div'); colTip.className='col-tip'; colTip.setAttribute('role','tooltip'); (document.querySelector('.viz-root')||document.body).appendChild(colTip);   // inside .viz-root so theme colours apply
+function showColTip(th){const d=COL_DEFS[th.dataset.key]; if(!d) return;
+  colTip.innerHTML=`<div class="ct-title">${th.childNodes[0].textContent.trim()}</div><div class="ct-what">${d.what}</div><div class="ct-row"><span>How</span>${d.how}</div><div class="ct-row"><span>Read</span>${d.read}</div>`;
+  colTip.style.display='block'; const r=th.getBoundingClientRect(), w=colTip.offsetWidth;
+  colTip.style.left=Math.max(8,Math.min(window.innerWidth-w-8,r.left+r.width/2-w/2))+window.scrollX+'px';
+  colTip.style.top=r.bottom+6+window.scrollY+'px';}
+function hideColTip(){colTip.style.display='none';}
+document.addEventListener('mouseover',e=>{const th=e.target.closest&&e.target.closest('th.has-def'); th?showColTip(th):(e.target.closest&&e.target.closest('.col-tip')?0:hideColTip());});
+document.addEventListener('focusin',e=>{const th=e.target.closest&&e.target.closest('th.has-def'); th?showColTip(th):hideColTip();});
+window.addEventListener('scroll',hideColTip,{passive:true});
+
+// Card art preview on hover: TCGplayer CDN image by product id, loaded only on hover
+const artTip=document.createElement('div'); artTip.className='art-tip';
+artTip.innerHTML='<div class="art-sprite" role="img"></div><img alt=""><div class="art-msg"></div>';
+(document.querySelector('.viz-root')||document.body).appendChild(artTip);
+const artImg=artTip.querySelector('img'), artMsg=artTip.querySelector('.art-msg'), artSprite=artTip.querySelector('.art-sprite');
+let artToken=0;
+function placeArt(ev){const w=artTip.offsetWidth||210, h=artTip.offsetHeight||290;
+  let x=ev.clientX+18, y=ev.clientY-h/2;
+  if(x+w>window.innerWidth-8) x=ev.clientX-w-18;
+  y=Math.max(8,Math.min(window.innerHeight-h-8,y));
+  artTip.style.left=x+window.scrollX+'px'; artTip.style.top=y+window.scrollY+'px';}
+document.addEventListener('mouseover',e=>{const a=e.target.closest&&e.target.closest('a.card-link'); if(!a) return;
+  const id=a.dataset.tcg, tok=++artToken, hit=id&&ART&&ART.ids[id];
+  artImg.style.display='none'; artSprite.style.display='none'; artMsg.textContent='Loading…'; artMsg.style.display='block';
+  const done=ok=>{if(tok!==artToken) return;            // a later hover replaced this one
+    artMsg.style.display=ok?'none':'block'; if(!ok) artMsg.textContent='No image available';};
+  if(hit){const [sheet,slot]=hit, [cw,ch]=ART.cell, url='art/'+ART.sheets[sheet], pre=new Image();
+    artSprite.style.width=cw+'px'; artSprite.style.height=ch+'px'; artSprite.setAttribute('aria-label',a.textContent);
+    artSprite.style.backgroundImage=`url("${url}")`;
+    artSprite.style.backgroundPosition=`-${(slot%ART.cols)*cw}px -${Math.floor(slot/ART.cols)*ch}px`;
+    pre.onload=()=>{if(tok===artToken){artSprite.style.display='block'; done(true); placeArt(e);}}; pre.onerror=()=>done(false); pre.src=url;}
+  else if(id&&!ART){artImg.onload=()=>{if(tok===artToken){artImg.style.display='block'; done(true);}}; artImg.onerror=()=>done(false);
+    artImg.src=`https://tcgplayer-cdn.tcgplayer.com/product/${id}_400w.jpg`; artImg.alt=a.textContent;
+    if(artImg.complete&&artImg.naturalWidth){artImg.style.display='block'; done(true);}}
+  else done(false);
+  artTip.style.display='block'; placeArt(e);});
+document.addEventListener('mousemove',e=>{if(artTip.style.display==='block'&&e.target.closest&&e.target.closest('a.card-link')) placeArt(e);});
+document.addEventListener('mouseout',e=>{const a=e.target.closest&&e.target.closest('a.card-link'); if(a&&!a.contains(e.relatedTarget)) artTip.style.display='none';});
+
+function renderHead(era){
+  const panel=document.querySelector(`.tab-panel[data-era="${era}"]`), st=state[era];
+  const cols=[...CORE_COLS,...COL_GROUPS[st.group].cols];
+  panel.querySelector('.main-table thead tr').innerHTML=cols.map(c=>`<th data-key="${c.k}" tabindex="0"${COL_DEFS[c.k]?' class="has-def"':(c.t?` title="${c.t}"`:'')}${c.left?' style="text-align:left"':''}${c.k===st.sortKey?` class="sorted" data-dir="${st.sortDir===1?'▲':'▼'}"`:''}>${c.l}</th>`).join('');
+  panel.querySelector('.cg-desc').textContent=COL_GROUPS[st.group].desc;
+  // Definitions table for the columns on screen (Price first, then the active group)
+  const md=panel.querySelector('.metric-defs');
+  md.querySelector('tbody').innerHTML=[CORE_COLS.find(c=>c.k==='current_price'),...COL_GROUPS[st.group].cols].map(c=>{const d=COL_DEFS[c.k]||{};
+    return `<tr><td>${c.l}</td><td>${d.what||c.t||''}</td><td data-l="How">${d.how||''}</td><td data-l="Read">${d.read||''}</td></tr>`;}).join('');
+  md.querySelector('summary').textContent=`Metric definitions · ${COL_GROUPS[st.group].label}`;
+  if(!md.dataset.init){md.dataset.init=1; let shut=matchMedia('(max-width:640px)').matches; try{const v=localStorage.getItem('mdClosed'); if(v!=null) shut=v==='1';}catch(e){}
+    md.open=!shut; md.addEventListener('toggle',()=>{try{localStorage.setItem('mdClosed',md.open?'0':'1');}catch(e){}});}
+}
+
+function activateTab(era){
+  document.querySelectorAll('.tab-btn').forEach(b=>b.classList.toggle('active', b.dataset.era===era));
+  document.querySelectorAll('.tab-panel').forEach(p=>p.classList.toggle('active', p.dataset.era===era));
+  const em=ERA_BY_NAME[era]||{}, every=em.refresh_days>1?`every ${em.refresh_days} days`:'daily';
+  document.querySelector('#eraNote .bd').innerHTML=ERA_NOTE[era]
+    +(em.as_of?` <span class="as-of">Prices as of ${fmtDate(em.as_of)} · refreshed ${every}.</span>`:'');
+  if(state[era].empty){ renderEraIndex(era); renderRetention(); return; }
+  if(!state[era].rendered){ state[era].rendered=true; renderStats(era); applyFilters(era); }
+  renderEraIndex(era);
+  renderRetention();
+}
+
+// ── Set retention curves ────────────────────────────────────────────────────
+let rcMode='raw', rcEra='ALL';
+// hide era buttons with no curves (e.g. SWSH until its PriceCharting curves are accepted)
+document.querySelectorAll('#rcEra button[data-e]').forEach(b=>{if(b.dataset.e!=='ALL'&&!Object.values(RETENTION.sets).some(S=>S.era===b.dataset.e))b.style.display='none';});
+document.querySelectorAll('#rcMode button').forEach(b=>b.addEventListener('click',()=>{
+  document.querySelectorAll('#rcMode button').forEach(x=>x.classList.toggle('on',x===b));
+  rcMode=b.dataset.m; renderRetention();
+}));
+document.querySelectorAll('#rcEra button').forEach(b=>b.addEventListener('click',()=>{
+  document.querySelectorAll('#rcEra button').forEach(x=>x.classList.toggle('on',x===b));
+  rcEra=b.dataset.e; renderRetention();
+}));
+const RC_COL={SWSH:'var(--era-swsh)',SV:'var(--era-sv)',ME:'var(--era-me)'};
+// one set's curve as [[month, value], ...]; late-life sets have no market-adjusted series
+function rcPts(k){const S=RETENTION.sets[k], arr=(rcMode==='adj'&&!S.late)?S.adj:S.raw;
+  return (arr||[]).map((v,i)=>[S.start+i,v]).filter(p=>p[1]!=null);}
+function rcMedian(keys){const by={};keys.forEach(k=>rcPts(k).forEach(([m,v])=>{(by[m]=by[m]||[]).push(v);}));
+  return Object.keys(by).map(Number).sort((a,b)=>a-b).filter(m=>by[m].length>=2).map(m=>{const v=by[m].sort((a,b)=>a-b),n=v.length;
+    return [m,n%2?v[(n-1)/2]:(v[n/2-1]+v[n/2])/2];});}
+function renderRetention(){
+  const svg=document.getElementById('rcChart'), tip=document.getElementById('rcTip');
+  const Wd=900,H=230,P={l:46,r:170,t:10,b:24},pw=Wd-P.l-P.r,ph=H-P.t-P.b;
+  const all=Object.keys(RETENTION.sets), adjOnly=rcMode==='adj';
+  const eraSets=e=>all.filter(k=>RETENTION.sets[k].era===e&&!(adjOnly&&RETENTION.sets[k].late));
+  // series to draw: {label, pts, color, width, op, dash, bold}
+  let series=[];
+  if(rcEra==='ALL'){
+    ['SWSH','SV','ME'].forEach(e=>{
+      const rel=eraSets(e).filter(k=>!RETENTION.sets[k].late), late=eraSets(e).filter(k=>RETENTION.sets[k].late);
+      if(rel.length) series.push({label:rel.length<2?`${e} · ${rel[0].replace(/^(SWSH|SV|ME)\d*:\s*/,'')}`:`${e} median`,pts:rel.length<2?rcPts(rel[0]):rcMedian(rel),color:RC_COL[e],width:2.6,op:1,bold:1,era:e});
+      if(late.length>=2) series.push({label:`${e} late-life median`,pts:rcMedian(late),color:RC_COL[e],width:2.2,op:.9,dash:'5 4',bold:1});
+    });
+  } else {
+    const ks=eraSets(rcEra);
+    ks.forEach(k=>{const S=RETENTION.sets[k];series.push({label:k.replace(/^(SWSH|SV|ME)\d*:\s*/,''),pts:rcPts(k),color:RC_COL[rcEra],width:1.3,op:.55,dash:S.late?'4 3':null,set:k});});
+    const rel=ks.filter(k=>!RETENTION.sets[k].late), late=ks.filter(k=>RETENTION.sets[k].late);
+    if(rel.length>=2) series.push({label:`${rcEra} median`,pts:rcMedian(rel),color:RC_COL[rcEra],width:3,op:1,bold:1,era:rcEra});
+    if(late.length>=2) series.push({label:`${rcEra} late-life median`,pts:rcMedian(late),color:RC_COL[rcEra],width:3,op:1,dash:'6 4',bold:1});
+  }
+  series=series.filter(s=>s.pts.length);
+  if(!series.length){svg.innerHTML=`<text x="450" y="115" text-anchor="middle" class="axis-label">No curves for this view${adjOnly?' (market-adjusted needs sets tracked from release)':''}</text>`;
+    document.getElementById('rcSub').textContent='';return;}
+  const ms=series.flatMap(s=>s.pts.map(p=>p[0])), vs=series.flatMap(s=>s.pts.map(p=>p[1])).concat([100]);
+  const m0=Math.min(...ms), m1=Math.max(...ms);
+  const yt=niceTicks(Math.min(...vs),Math.max(...vs),4), lo=yt[0], hi=yt[yt.length-1];
+  const X=m=>P.l+(m-m0)/Math.max(1,m1-m0)*pw, Y=v=>P.t+(1-(v-lo)/(hi-lo))*ph;
+  let g='';
+  yt.forEach(v=>{g+=`<line class="gridline" x1="${P.l}" x2="${P.l+pw}" y1="${Y(v)}" y2="${Y(v)}"/><text class="axis-label" x="${P.l-6}" y="${Y(v)+3}" text-anchor="end">${v}%</text>`;});
+  const step=(m1-m0)>48?12:(m1-m0)>18?6:(m1-m0)>12?2:1;
+  for(let m=Math.ceil(m0/step)*step;m<=m1;m+=step) g+=`<text class="axis-label" x="${X(m)}" y="${H-8}" text-anchor="middle">${m===0?'Release':'M'+m}</text>`;
+  g+=`<line class="ei-ref" x1="${P.l}" x2="${P.l+pw}" y1="${Y(100)}" y2="${Y(100)}"/>`;
+  // dashed marker = the low of each bold era median curve (M1 on), i.e. the month a typical set bottoms
+  const troughs=series.filter(s=>s.bold&&!s.dash).map(s=>{const c=s.pts.filter(p=>p[0]>=1);if(!c.length)return null;
+    const lo=c.reduce((a,b)=>b[1]<a[1]?b:a), near=c.filter(p=>p[1]<=lo[1]+2).map(p=>p[0]);   // floor = months within 2 pts of the low
+    return {e:s.era,m:lo[0],m0:Math.min(...near),m1:Math.max(...near),v:lo[1],color:s.color};}).filter(Boolean);
+  const floorTxt=t=>t.m0===t.m1?`M${t.m}`:`M${t.m0}–M${t.m1}`;
+  troughs.forEach((t,ri)=>{const x0=X(t.m0),x1=X(t.m1);
+    if(t.m1>t.m0) g+=`<rect x="${x0}" y="${P.t}" width="${x1-x0}" height="${ph}" fill="${t.color}" opacity=".07"/>`;
+    g+=`<line x1="${x0}" x2="${x0}" y1="${P.t}" y2="${P.t+ph}" stroke="${t.color}" stroke-opacity=".7" stroke-dasharray="4 3"/><text class="axis-label" x="${x0+4}" y="${P.t+10+ri*12}">${t.e} floor ${floorTxt(t)} (~${t.v.toFixed(0)}%)</text>`;});
+  const path=pts=>pts.map((p,i)=>(i?'L':'M')+X(p[0]).toFixed(1)+','+Y(p[1]).toFixed(1)).join('');
+  const ends=[];
+  series.forEach(s=>{g+=`<path d="${path(s.pts)}" fill="none" stroke="${s.color}" stroke-width="${s.width}" opacity="${s.op}"${s.dash?` stroke-dasharray="${s.dash}"`:''} stroke-linejoin="round" stroke-linecap="round"/>`;
+    const p=s.pts[s.pts.length-1]; g+=`<circle cx="${X(p[0])}" cy="${Y(p[1])}" r="${s.bold?3.5:2.5}" fill="${s.color}" opacity="${s.bold?1:.7}"/>`;
+    ends.push({x:X(p[0]),y:Y(p[1]),t:`${s.label} ${p[1].toFixed(0)}%`,b:s.bold});});
+  // labels: bold always; per-set labels only when few enough to stay legible
+  const lab=ends.filter(e=>e.b||series.length<=10);
+  lab.forEach(p=>{p.y=Math.min(p.y,P.t+ph-8);});
+  lab.sort((a,b)=>b.y-a.y).forEach((p,i,a)=>{if(i&&a[i-1].y-p.y<12)p.y=a[i-1].y-12;});
+  lab.forEach(p=>{g+=`<text x="${Math.min(p.x+6,P.l+pw+6)}" y="${p.y+4}" style="fill:${p.b?'var(--text-primary)':'var(--text-secondary)'};font-size:10.5px;font-weight:${p.b?700:500}">${p.t}</text>`;});
+  g+=`<circle id="rcDot" r="5" style="opacity:0;stroke:var(--surface,#fff);stroke-width:2"/><rect id="rcHit" x="0" y="0" width="${Wd}" height="${H}" fill="transparent"/>`;
+  svg.innerHTML=g;
+  const nRel=series.filter(s=>!s.dash&&!s.bold).length, nLate=series.filter(s=>s.dash&&!s.bold).length;
+  const refTxt=e=>{const t=troughs.find(t=>t.e===e);return t?`${e} median set hits its floor ${floorTxt(t)} (~${t.v.toFixed(0)}% of release value)`:'';};
+  const hasSets=e=>Object.values(RETENTION.sets).some(S=>S.era===e), noRel=eiActive&&!hasSets(EI_SHORT[eiActive]);
+  document.getElementById('rcSub').textContent=(noRel?`No ${eiActive} set was tracked from release — ${['SWSH','SV','ME'].filter(hasSets).join(', ')} shown for reference · `:'')+(rcEra==='ALL'
+    ? `When do sets bottom after launch? · ${['SWSH','ME','SV'].filter(hasSets).map(refTxt).filter(Boolean).join(' · ')} · SWSH and SV pre-2025 sets use monthly PriceCharting prices`
+    : `${rcEra}: ${nRel} set${nRel===1?'':'s'}${rcEra==='SV'?' (Destined Rivals daily; the rest monthly from PriceCharting)':rcEra==='SWSH'?' (monthly from PriceCharting; none tracked from release)':' tracked from release'} · ${refTxt(rcEra)}`);
+  const hit=document.getElementById('rcHit'), dot=document.getElementById('rcDot'), box=svg.parentElement;
+  const hitPts=series.flatMap(s=>s.pts.map(p=>({s,m:p[0],v:p[1],x:X(p[0]),y:Y(p[1])})));
+  hit.addEventListener('pointermove',ev=>{const b=svg.getBoundingClientRect(),k=Wd/b.width,sx=(ev.clientX-b.left)*k,sy=(ev.clientY-b.top)*k;
+    let best=null,bd=Infinity;hitPts.forEach(p=>{const d=Math.hypot(p.x-sx,p.y-sy);if(d<bd||(d===bd&&p.s.bold)){bd=d;best=p;}});
+    if(!best||bd>10){tip.style.display='none';dot.style.opacity=0;return;}
+    dot.setAttribute('cx',best.x);dot.setAttribute('cy',best.y);dot.setAttribute('fill',best.s.color);dot.style.opacity=1;
+    const name=best.s.set||best.s.label;
+    tip.innerHTML='';const t1=document.createElement('div');t1.style.fontWeight='700';t1.textContent=name;
+    const t2=document.createElement('div');t2.textContent=`${best.m===0?'Release month':'Month '+best.m}: ${best.v.toFixed(0)}% of release value`;
+    tip.append(t1,t2);tip.style.display='block';
+    const px=ev.clientX-box.getBoundingClientRect().left, py=ev.clientY-box.getBoundingClientRect().top;
+    tip.style.left=(px+14+tip.offsetWidth>box.clientWidth?px-tip.offsetWidth-14:px+14)+'px';tip.style.top=Math.max(0,py-50)+'px';});
+  hit.addEventListener('pointerleave',()=>{tip.style.display='none';dot.style.opacity=0;});
+}
+
+// ── Era index panel ─────────────────────────────────────────────────────────
+const EI_SHORT=Object.fromEntries(ERA_META.map(m=>[m.name,m.short]));
+const EI_KEY=Object.fromEntries(ERA_META.map(m=>[m.name,m.key]));
+// Dataviz: no more than a few categorical hues — the active era is drawn in the accent colour,
+// every other era as a thin neutral reference line.
+const EI_COL=Object.fromEntries(ERA_ORDER.map(e=>[e,'var(--series)']));
+let eiGroup='auto';
+document.querySelectorAll('#eiGroup button').forEach(b=>b.addEventListener('click',()=>{
+  document.querySelectorAll('#eiGroup button').forEach(x=>x.classList.toggle('on',x===b));
+  eiGroup=b.dataset.g; renderEraIndex(eiActive);
+}));
+let eiMode='index', eiActive=null, eiW='price', eiLB=0;   // eiLB 0 = All (full history)
+const EI_LB={30:'1M',91:'3M',182:'6M'};
+let eiAnchor=null;   // ISO date; when set, chart = index rebased to 100 on that date (fixed anchor)
+document.querySelectorAll('#eiLB button').forEach(b=>b.addEventListener('click',()=>{
+  document.querySelectorAll('#eiLB button').forEach(x=>x.classList.toggle('on',x===b));
+  eiLB=+b.dataset.d; eiAnchor=null; document.getElementById('eiAnchor').value='';
+  document.querySelector('.ei-anchor').classList.remove('on'); renderEraIndex(eiActive);
+}));
+document.getElementById('eiAnchor').addEventListener('change',ev=>{
+  if(!ev.target.value) return;
+  eiAnchor=ev.target.value; eiLB=0;
+  document.querySelectorAll('#eiLB button').forEach(x=>x.classList.remove('on'));
+  document.querySelector('.ei-anchor').classList.add('on'); renderEraIndex(eiActive);
+});
+// % change of a 7d-avg series over `days`, ending `endOffset` days before its last point
+function eiChg(E,arr,days,endOffset=0){
+  const pts=E.dates.map((d,i)=>[+new Date(d+'T00:00:00'),arr[i]]).filter(p=>p[1]!=null);
+  if(!pts.length) return null;
+  const tEnd=pts[pts.length-1][0]-endOffset*864e5, at=t=>{let v=null;for(const p of pts){if(p[0]<=t)v=p[1];else break;}return v;};
+  const a=at(tEnd), b=at(tEnd-days*864e5);
+  return (a==null||b==null||pts[0][0]>tEnd-days*864e5)?null:(a/b-1)*100;
+}
+document.querySelectorAll('#eiW button').forEach(b=>b.addEventListener('click',()=>{
+  document.querySelectorAll('#eiW button').forEach(x=>x.classList.toggle('on',x===b));
+  eiW=b.dataset.w; renderEraIndex(eiActive);
+}));
+const eiPct=v=>v==null?'—':(v>0?'+':'')+v.toFixed(1)+'%';
+const atPeak=v=>v!=null&&Math.abs(v)<0.05;
+const peakTxt=(v,w)=>atPeak(v)?'at peak':`${eiPct(v)} ${w}`;   // "−0.0% vs peak" reads as no movement
+const eiCls=v=>v==null?'':v<0?'ei-neg':v>0?'ei-pos':'';
+const eiK=v=>v>=1000?'$'+(v/1000).toFixed(v>=10000?0:1)+'k':'$'+Math.round(v);
+document.querySelectorAll('#eiMode button').forEach(b=>b.addEventListener('click',()=>{
+  document.querySelectorAll('#eiMode button').forEach(x=>x.classList.toggle('on',x===b));
+  eiMode=b.dataset.m; renderEraIndex(eiActive);
+}));
+
+function renderEraIndex(active){
+  eiActive=active;
+  const IDX_ERAS=ERA_ORDER.filter(e=>ERA_INDEX[e]);
+  if(!ERA_INDEX[active]){document.getElementById('eiTiles').innerHTML='<div class="ei-base">No index data for this era yet.</div>';}
+  const chips=[], details={};
+  IDX_ERAS.forEach((era,ci)=>{
+    const s={...ERA_INDEX[era].stats,...(eiW==='equal'?ERA_INDEX[era].stats_ew:{})};
+    const E=ERA_INDEX[era], arr=eiW==='equal'?E.ew_ma7:E.ma7;
+    const firstV=arr.find(v=>v!=null), lastV=[...arr].reverse().find(v=>v!=null);
+    const anchorIdx=eiAnchor?E.dates.findIndex((d,i)=>d>=eiAnchor&&arr[i]!=null):-1;
+    const anchorV=anchorIdx>=0?arr[anchorIdx]:null;
+    const lb=eiAnchor?(anchorV==null?null:(lastV/anchorV-1)*100):eiLB?eiChg(E,arr,eiLB):(lastV/firstV-1)*100;
+    const shareV=eiLB?ERA_INDEX[era].stats.share_w[String(eiLB)]:s.share_now, shareL=eiLB?`L${eiLB}D`:'L30D';
+    const ladder=Object.entries(EI_LB).map(([d,l])=>{const v=eiChg(E,arr,+d);
+      return `<span class="${+d===eiLB?'sel':''}">${l} <span class="${eiCls(v)}">${v==null?'n/a':(v>0?'+':'')+v.toFixed(1)}</span></span>`;}).join('');
+    const months=[2,1,0].map(k=>eiChg(E,arr,30,30*k));                     // oldest -> latest month
+    const pace=months.every(v=>v!=null)?months.map(v=>`<span class="${eiCls(v)}">${(v>0?'+':'')+v.toFixed(1)}%</span>`).join(' → ')
+      +(months[2]>months[1]&&months[1]<0?' <b>slowing</b>':months[2]<months[1]&&months[2]<0?' <b>speeding up</b>':''):'';
+    // chip: compact value for every era (same metric as the detail card's headline)
+    const chipVal=eiAnchor&&eiMode==='index'?(lb==null?'n/a':(100+lb).toFixed(1)):eiLB&&eiMode==='index'?(lb==null?'n/a':eiPct(lb)):s.now.toFixed(1);
+    const chipSub=eiAnchor&&eiMode==='index'?'vs anchor':eiLB&&eiMode==='index'?`rolling ${EI_LB[eiLB]}`:peakTxt(s.from_peak,'vs peak');
+    if(ci&&ERA_BY_NAME[era].group!==ERA_BY_NAME[IDX_ERAS[ci-1]].group) chips.push('<span class="ei-chip-sep"></span>');
+    chips.push(`<button class="ei-chip${era===active?' on':''}" data-era="${era}" title="${era}: index ${s.now.toFixed(1)}, ${peakTxt(s.from_peak,'from its peak')}"><span class="c-name">${EI_SHORT[era]}</span><span class="c-val ${eiLB||eiAnchor?eiCls(lb):''}">${chipVal}</span><span class="c-sub ${eiCls(eiAnchor||eiLB?lb:s.from_peak)}">${chipSub}</span></button>`);
+    details[era]=`<div class="ei-tile">
+      <div class="ei-name"><span class="ei-sw"></span>${era}</div>
+      <div class="ei-val">${eiAnchor&&eiMode==='index'?(lb==null?'n/a':(100+lb).toFixed(1)):eiLB&&eiMode==='index'?`<span class="${eiCls(lb)}">${lb==null?'n/a':eiPct(lb)}</span>`:s.now.toFixed(1)}<small class="${eiCls(eiAnchor?lb:s.from_peak)}">${eiAnchor&&eiMode==='index'?`${lb==null?'':eiPct(lb)} vs ${fmtDate(E.dates[anchorIdx]||eiAnchor)}`:eiLB&&eiMode==='index'?`rolling ${EI_LB[eiLB]} · index ${s.now.toFixed(1)}`:peakTxt(s.from_peak,'from peak')}</small></div>
+      <div class="ei-line">${eiAnchor?'Since anchor':eiLB?EI_LB[eiLB]:'Since base'} <span class="${eiCls(lb)}">${lb==null?'n/a (history too short)':eiPct(lb)}</span> · Trending up share (${shareL}) ${shareV==null?'—':shareV.toFixed(0)+'%'}</div>
+      <div class="ei-ladder">${ladder}</div>
+      ${pace?`<div class="ei-pace">Monthly pace: ${pace}</div>`:''}
+      <div class="ei-base">Base 100 = ${fmtDate(s.base_date)} · ${s.n_now} cards · ${fmtUSD(s.total_now)}</div></div>`;
+  });
+  document.getElementById('eiChips').innerHTML=chips.join('');
+  if(details[active]) document.getElementById('eiTiles').innerHTML=details[active];
+  document.querySelectorAll('.ei-chip').forEach(t=>t.addEventListener('click',()=>activateTab(t.dataset.era)));
+  if(!ERA_INDEX[active]){document.getElementById('eiChart').innerHTML='';return;}
+  // eras drawn: the active one (accent) + gray reference lines for its group / the chosen group
+  const grp=eiGroup==='auto'?ERA_BY_NAME[active].group:eiGroup;
+  const SHOWN=IDX_ERAS.filter(e=>e===active||grp==='all'||ERA_BY_NAME[e].group===grp);
+  const sa={...ERA_INDEX[active].stats,...(eiW==='equal'?ERA_INDEX[active].stats_ew:{})};
+  document.getElementById('eiSub').textContent=eiAnchor&&eiMode==='index'?`Anchored: ${fmtDate(eiAnchor)} = 100 · every point vs that date`:eiLB&&eiMode==='index'?`Rolling ${EI_LB[eiLB]} % change · each day vs ${EI_LB[eiLB]} before it · above 0 = higher than ${EI_LB[eiLB]} earlier`:`${active}: peak ${sa.peak.toFixed(1)} on ${fmtDate(sa.peak_date)}`;
+
+  const svg=document.getElementById('eiChart'), tip=document.getElementById('eiTip');
+  const Wd=900,H=230,P={l:46,r:104,t:10,b:22},pw=Wd-P.l-P.r,ph=H-P.t-P.b;
+  const T=d=>+new Date(d+'T00:00:00');
+  const val=(E,i)=>eiMode==='index'?(eiW==='equal'?E.ew_ma7[i]:E.ma7[i]):E.total[i];
+  const daily=E=>eiW==='equal'?E.ew:E.index;
+  // Rolling view: with a lookback selected (Index mode), each point = that day's 7d-avg index vs
+  // the value N days earlier, as % change. Starts N days after each era's first index day.
+  const rolling=eiLB>0&&eiMode==='index';
+  const rollSeries={};
+  SHOWN.forEach(era=>{const E=ERA_INDEX[era], t=E.dates.map(T), v=E.dates.map((d,i)=>val(E,i)); let j=0, last=null;
+    rollSeries[era]=t.map((ti,i)=>{
+      while(j<t.length&&t[j]<=ti-eiLB*864e5){if(v[j]!=null)last=v[j];j++;}
+      return (v[i]==null||last==null)?null:(v[i]/last-1)*100;});});
+  // Fixed anchor: rebase each era to 100 on the anchor date (or its first day after it), from there on.
+  const anchored=!!eiAnchor&&eiMode==='index', aT=anchored?T(eiAnchor):-Infinity, aBase={};
+  if(anchored) SHOWN.forEach(era=>{const E=ERA_INDEX[era];const i0=E.dates.findIndex((d,i)=>T(d)>=aT&&val(E,i)!=null);
+    aBase[era]=i0<0?null:{m:val(E,i0),d:daily(E)[i0]};});
+  const V=(era,i)=>{const E=ERA_INDEX[era];
+    if(rolling) return rollSeries[era][i];
+    if(anchored){const b=aBase[era],v=val(E,i);return !b||v==null||T(E.dates[i])<aT?null:v/b.m*100;}
+    return val(E,i);};
+  const Dl=(era,i)=>{const E=ERA_INDEX[era];
+    if(rolling) return null;
+    if(anchored){const b=aBase[era],v=daily(E)[i];return !b||v==null||T(E.dates[i])<aT?null:v/b.d*100;}
+    return daily(E)[i];};
+  const all=SHOWN.flatMap(era=>ERA_INDEX[era].dates.map((d,i)=>[T(d),V(era,i),eiMode==='index'&&era===active?Dl(era,i):null])).filter(a=>a[1]!=null);
+  const t0=Math.min(...all.map(a=>a[0])),t1=Math.max(...all.map(a=>a[0]));
+  const ys=all.flatMap(a=>[a[1],a[2]]).filter(v=>v!=null).concat(rolling?[0]:eiMode==='index'?[100]:[]);
+  let lo=Math.min(...ys),hi=Math.max(...ys);const yt=niceTicks(lo,hi,4);lo=yt[0];hi=yt[yt.length-1];
+  const X=t=>P.l+(t-t0)/(t1-t0)*pw, Y=v=>P.t+(1-(v-lo)/(hi-lo))*ph;
+  const fmtV=rolling?(v=>(v>0?'+':'')+v.toFixed(0)+'%'):eiMode==='index'?(v=>v.toFixed(0)):eiK;
+  let g='';
+  yt.forEach(v=>{g+=`<line class="gridline" x1="${P.l}" x2="${P.l+pw}" y1="${Y(v)}" y2="${Y(v)}"/><text class="axis-label" x="${P.l-6}" y="${Y(v)+3}" text-anchor="end">${fmtV(v)}</text>`;});
+  if(t1-t0<100*864e5){   // short windows: weekly ticks
+    for(let t=t0;t<=t1;t+=7*864e5) g+=`<text class="axis-label" x="${X(t)}" y="${H-6}" text-anchor="middle">${new Date(t).toLocaleDateString('en-US',{month:'short',day:'numeric'})}</text>`;
+  } else for(let d=new Date(t0);;){d.setDate(1);d.setMonth(d.getMonth()+1);if(+d>t1)break;
+    g+=`<text class="axis-label" x="${X(+d)}" y="${H-6}" text-anchor="middle">${d.toLocaleDateString('en-US',{month:'short'})}${d.getMonth()===0?" '"+String(d.getFullYear()).slice(2):''}</text>`;}
+  if(eiMode==='index') g+=`<line class="ei-ref" x1="${P.l}" x2="${P.l+pw}" y1="${Y(rolling?0:100)}" y2="${Y(rolling?0:100)}"/>`;
+  const path=(E,arr)=>E.dates.map((d,i)=>arr[i]==null?null:`${X(T(d)).toFixed(1)},${Y(arr[i]).toFixed(1)}`).filter(Boolean).map((p,i)=>(i?'L':'M')+p).join('');
+  const seriesOf=(era,f)=>ERA_INDEX[era].dates.map((d,i)=>f(era,i));
+  const order=SHOWN.filter(e=>e!==active).concat([active]);       // active drawn last (on top)
+  const ends=[];
+  order.forEach(era=>{const E=ERA_INDEX[era],on=era===active,c=EI_COL[era];
+    const arr=seriesOf(era,V);
+    if(on&&eiMode==='index') g+=`<path d="${path(E,seriesOf(era,Dl))}" fill="none" stroke="${c}" stroke-width="1" opacity=".35"/>`;
+    g+=`<path d="${path(E,arr)}" fill="none" stroke="${on?c:'var(--text-muted)'}" stroke-width="${on?2.75:1.25}" opacity="${on?1:.45}" stroke-linejoin="round" stroke-linecap="round"/>`;
+    const li=arr.length-1; if(arr[li]==null) return; const ex=X(T(E.dates[li])), ey=Y(arr[li]);
+    g+=`<circle cx="${ex}" cy="${ey}" r="${on?5:3.5}" fill="var(--surface-1)"/><circle cx="${ex}" cy="${ey}" r="${on?3.5:2.5}" fill="${on?c:'var(--text-muted)'}" opacity="${on?1:.6}"/>`;
+    ends.push({x:ex,y:ey,t:`${EI_SHORT[era]} ${fmtV(arr[li])}`,on});
+    if(on&&EI_SHORT[era]==='ME') E.joins.filter(j=>T(j.date)>=t0).forEach(j=>{const x=X(T(j.date));
+      g+=`<path d="M${x-4},${P.t+ph} L${x+4},${P.t+ph} L${x},${P.t+ph-7} Z" fill="${c}"><title>${fmtDate(j.date)}: +${j.added} cards joined</title></path>`;});
+  });
+  ends.sort((a,b)=>a.y-b.y).forEach((p,i,a)=>{if(i&&p.y-a[i-1].y<13)p.y=a[i-1].y+13;});
+  ends.forEach(p=>{g+=`<text x="${p.x+8}" y="${p.y+4}" style="fill:${p.on?'var(--text-primary)':'var(--text-muted)'};font-size:11px;font-weight:${p.on?700:500}">${p.t}</text>`;});
+  g+=`<line id="eiX" class="crosshair" x1="0" x2="0" y1="${P.t}" y2="${P.t+ph}" style="opacity:0;stroke:var(--baseline)"/><rect id="eiHit" x="${P.l}" y="${P.t}" width="${pw}" height="${ph}" fill="transparent"/>`;
+  svg.innerHTML=g;
+  // hover snaps to each era's nearest plotted day (within 3 days) so skipped/incomplete days
+  // don't blank the tooltip; times stay in local time like the plotted dates
+  const times={};SHOWN.forEach(era=>{times[era]=ERA_INDEX[era].dates.map(T);});
+  const nearest=(era,t)=>{const a=times[era];let lo=0,hi=a.length-1;if(hi<0)return null;
+    while(hi-lo>1){const m=(lo+hi)>>1;if(a[m]<t)lo=m;else hi=m;}
+    const i=Math.abs(a[lo]-t)<=Math.abs(a[hi]-t)?lo:hi;return Math.abs(a[i]-t)<=3*864e5?i:null;};
+  const hit=document.getElementById('eiHit'),xh=document.getElementById('eiX'),box=svg.parentElement;
+  hit.addEventListener('pointermove',ev=>{const b=svg.getBoundingClientRect(),sx=(ev.clientX-b.left)/b.width*Wd;
+    const tc=t0+(sx-P.l)/pw*(t1-t0);
+    const ia=nearest(active,tc), day=ia!=null?ERA_INDEX[active].dates[ia]:new Date(tc).toLocaleDateString('en-CA');
+    xh.setAttribute('x1',sx);xh.setAttribute('x2',sx);xh.style.opacity=1;
+    const rows=SHOWN.map(era=>{const E=ERA_INDEX[era],i=nearest(era,tc);if(i==null)return'';
+      const m=V(era,i), dd=Dl(era,i);
+      if(m==null)return'';
+      const v=rolling?`<b>${eiPct(m)}</b> vs ${EI_LB[eiLB]} earlier · index ${val(E,i).toFixed(1)}`:eiMode==='index'?`<b>${m.toFixed(1)}</b> (day ${dd==null?'—':dd.toFixed(1)}) · ${E.n[i]} cards`:`<b>${fmtUSD(E.total[i])}</b> · ${E.n_total[i]} cards`;
+      return `<div style="${era===active?'':'opacity:.7'}"><span class="ei-sw" style="--tile-col:${era===active?EI_COL[era]:'var(--text-muted)'};display:inline-block"></span> ${EI_SHORT[era]} ${v}</div>`;}).join('');
+    if(!rows){tip.style.display='none';return;}
+    tip.innerHTML=`<div style="margin-bottom:3px">${fmtDate(day)}</div>${rows}`;tip.style.display='block';
+    const px=ev.clientX-box.getBoundingClientRect().left, py=ev.clientY-box.getBoundingClientRect().top;
+    tip.style.left=(px+14+tip.offsetWidth>box.clientWidth?px-tip.offsetWidth-14:px+14)+'px';tip.style.top=Math.max(4,py-60)+'px';});
+  hit.addEventListener('pointerleave',()=>{tip.style.display='none';xh.style.opacity=0;});
+}
+
+function renderStats(era){
+  const data=ERAS[era];
+  const panel=document.querySelector(`.tab-panel[data-era="${era}"]`);
+  const breakout=data.filter(d=>d.urgency==='breakout').length;
+  const altArt=data.filter(d=>d.is_alt_art).length;
+  panel.querySelector('.stat-row').innerHTML=`
+    <div class="stat-tile"><div class="stat-label">Cards tracked</div><div class="stat-value">${data.length}</div></div>
+    <div class="stat-tile"><div class="stat-label">Combined value</div><div class="stat-value">${fmtUSD(data.reduce((a,d)=>a+d.current_price,0))}</div></div>
+    <div class="stat-tile"><div class="stat-label">${ERA_BY_NAME[era].group==='vintage'?'Alt / full art':'Alt art / SIR'}</div><div class="stat-value">${altArt}</div></div>
+    <div class="stat-tile"><div class="stat-label">🔥 Breakout now</div><div class="stat-value good">${breakout}</div></div>
+    <div class="stat-tile"><div class="stat-label">Grade 10 EV &gt; 0</div><div class="stat-value good">${data.some(d=>d.grade_ev!=null)?`${data.filter(d=>d.grade_ev>0).length}<span class="stat-sub"> of ${data.filter(d=>d.grade_ev!=null).length} with PSA prices</span>`:'<span class="stat-sub">No PSA data yet</span>'}</div></div>`;
+}
+
+function applyFilters(era){
+  const panel=document.querySelector(`.tab-panel[data-era="${era}"]`);
+  const st=state[era];
+  const setVal=panel.querySelector('.set-filter').value;
+  const urgVal=panel.querySelector('.urgency-filter').value;
+  const q=panel.querySelector('.search-box').value.trim().toLowerCase();
+  const mp=parseFloat(panel.querySelector('.min-price').value);
+  const minPrice=isNaN(mp)?null:mp;
+  const altOnly=panel.querySelector('.alt-only').checked;
+  const evOnly=panel.querySelector('.ev-only').checked;
+
+  let rows=ERAS[era].filter(d=>
+    (!setVal||d.set_name===setVal) &&
+    (!urgVal||d.urgency===urgVal) &&
+    (!q||d.card_name.toLowerCase().includes(q)) &&
+    (minPrice==null||d.current_price>=minPrice) &&
+    (!altOnly||d.is_alt_art) &&
+    (!evOnly||d.grade_ev>0)
+  );
+
+  rows.sort((a,b)=>{
+    let av=a[st.sortKey], bv=b[st.sortKey];
+    if(av==null) av=st.sortDir===1?Infinity:-Infinity;
+    if(bv==null) bv=st.sortDir===1?Infinity:-Infinity;
+    if(typeof av==='string') return st.sortDir*av.localeCompare(bv);
+    return st.sortDir*(av-bv);
+  });
+
+  panel.querySelector('.result-count').textContent=`${rows.length} of ${ERAS[era].length} cards`;
+  renderTable(era, rows);
+}
+
+// TCGplayer product page when we have its id; otherwise a TCGplayer search for name + set
+function tcgLink(item){
+  if(item.tcgplayer_id) return `https://www.tcgplayer.com/product/${item.tcgplayer_id}`;
+  const name=String(item.card_name||'').replace(/\s+-\s+[A-Za-z]*\d+\/\d+$/,'');
+  return `https://www.tcgplayer.com/search/pokemon/product?q=${encodeURIComponent(name+' '+(item.set_name||''))}`;
+}
+
+function renderTable(era, rows){
+  const tbody=document.querySelector(`.tab-panel[data-era="${era}"] .main-table tbody`);
+  tbody.innerHTML='';
+  const all=ERAS[era]; if(all.length&&all[0]._i==null) all.forEach((d,i)=>{d._i=i;});   // stable row -> data index
+  rows.forEach(item=>{
+    const tr=document.createElement('tr');
+    tr.className='data-row';
+    tr.dataset.idx=item._i;
+    const altPill=item.is_alt_art?'<span class="alt-art-pill">ALT ART</span>':'';
+    const exclPill=item.idx_excl?`<span class="excl-pill" title="${item.idx_excl==='variant'?'Staff / prerelease / winner / stamped variant':item.idx_excl==='price'?'Price check: JustTCG NM price differs more than 5× from PriceCharting — likely a data error':'Thinly traded: fewer than 12 price changes in a year'} — shown here, but left out of the era index">not in index</span>`:'';
+
+    tr.innerHTML=`
+      <td>${item.rank}</td>
+      <td><a class="card-link" target="_blank" rel="noopener noreferrer" href="${tcgLink(item)}"${item.tcgplayer_id?` data-tcg="${item.tcgplayer_id}"`:''}></a>${altPill}${exclPill}</td>
+      <td class="set-name-cell"></td>
+      <td>${fmtUSD(item.current_price)}${item.raw_est?`<span class="raw-est" title="Estimated. JustTCG shows ${fmtUSD(item.raw_jt)}, which is ${item.raw_est==='low'?'below this card\'s PSA 3':'above its PSA 9'} price with few recent trades, so it is likely a mismatched listing. Shown: PSA 8 × ${item.raw_norm} (typical raw ÷ PSA 8 for this era), kept between PSA 3 and PSA 9.">est.</span>`:''}</td>
+      ${COL_GROUPS[state[era].group].cols.map(c=>{const [h,cl]=c.c(item);return `<td class="m-val ${cl}">${h}</td>`;}).join('')}`;
+    tr.querySelector('.card-link').textContent=item.card_name;
+    tr.querySelector('.set-name-cell').textContent=item.set_name;
+    tr.querySelector('.card-link').addEventListener('click', e=>e.stopPropagation());
+    tr.addEventListener('click', ()=>toggleChart(era, item, tr));
+    tbody.appendChild(tr);
+
+    const chartTr=document.createElement('tr');
+    chartTr.className='chart-row';
+    chartTr.style.display='none';
+    const td=document.createElement('td');
+    td.colSpan=CORE_COLS.length+COL_GROUPS[state[era].group].cols.length;
+    const p=document.createElement('div');
+    p.className='chart-panel';
+    td.appendChild(p); chartTr.appendChild(td); tbody.appendChild(chartTr);
+  });
+}
+
+function toggleChart(era, item, tr){
+  const chartTr=tr.nextElementSibling;
+  const panel=chartTr.querySelector('.chart-panel');
+  const wasShown=panel.classList.contains('shown');
+  const container=tr.closest('.tab-panel');
+  container.querySelectorAll('.chart-panel.shown').forEach(p=>{p.classList.remove('shown'); p.closest('tr').style.display='none';});
+  container.querySelectorAll('tr.data-row.expanded').forEach(r=>r.classList.remove('expanded'));
+  if(wasShown) return;
+  if(!panel.firstChild){
+    const wrap=document.createElement('div'); wrap.className='flap-grid';
+    wrap.appendChild(buildChart(item)); wrap.appendChild(buildPsaLadder(item));
+    panel.appendChild(wrap);
+  }
+  chartTr.style.display='';
+  panel.classList.add('shown');
+  tr.classList.add('expanded');
+}
+
+const W=600,H=170,PAD={top:10,right:12,bottom:20,left:50};
+const plotW=W-PAD.left-PAD.right, plotH=H-PAD.top-PAD.bottom;
+
+// PSA grade ladder for a row's flap: price + PSA pop per grade, 10 -> 1
+function buildPsaLadder(item){
+  const box=document.createElement('div'); box.className='psa-ladder';
+  if(!item.gp&&!item.gpop){box.innerHTML='<div class="pl-empty">No PSA data for this card yet.</div>';return box;}
+  const gp=item.gp||[], pop=item.gpop||[], total=pop.reduce((a,v)=>a+(v||0),0), raw=item.current_price;
+  const maxPop=Math.max(1,...pop.map(v=>v||0));
+  const rows=[];
+  for(let g=10;g>=1;g--){const p=gp[g-1], n=pop[g-1];
+    rows.push(`<tr${g===10?' class="pl-gem"':''}><td>${g===10?'PSA 10':'Grade '+g}</td>
+      <td>${p==null?'—':fmtUSD(p)}</td><td class="pl-mult">${p!=null&&raw?(p/raw).toFixed(1)+'×':''}</td>
+      <td>${n==null?'—':n.toLocaleString('en-US')}</td>
+      <td class="pl-bar"><span style="width:${n?Math.max(2,n/maxPop*100):0}%"></span><em>${n&&total?(n/total<.001?'<0.1':(n/total*100).toFixed(n/total<.01?1:0))+'%':''}</em></td></tr>`);}
+  box.innerHTML=`<div class="pl-title">PSA grades <span>raw NM ${fmtUSD(raw)}${total?` · ${total.toLocaleString('en-US')} graded`:''}</span></div>
+    <table class="pl-table"><thead><tr><th>Grade</th><th>Price</th><th>× raw</th><th>PSA pop</th><th>Share</th></tr></thead><tbody>${rows.join('')}</tbody></table>
+    <div class="pl-note">PSA 10 price is PSA-specific; grades 1–9.5 are PriceCharting's blended graded prices. Pop as of ${item.pop_date?fmtDate(item.pop_date):'—'} (updates ~monthly).</div>`;
+  return box;
+}
+
+function niceTicks(min,max,count){
+  const range=max-min||1, rawStep=range/count;
+  const mag=Math.pow(10,Math.floor(Math.log10(rawStep))), norm=rawStep/mag;
+  let step = norm<1.5?1*mag:norm<3?2*mag:norm<7?5*mag:10*mag;
+  const lo=Math.floor(min/step)*step, hi=Math.ceil(max/step)*step;
+  const t=[]; for(let v=lo;v<=hi+1e-9;v+=step) t.push(Math.round(v*100)/100);
+  return t;
+}
+
+function getSeries(item){
+  if(item._s) return item._s;
+  // decode the compact series: runs of consecutive days (dr) + quantized price deltas (qe, pq)
+  const base=new Date(item.d0+'T00:00:00').getTime(), sc=Math.pow(10,item.qe), out=[];
+  let k=0, v=0;
+  item.dr.forEach(([o,len])=>{for(let j=0;j<len;j++,k++){v+=item.pq[k];
+    out.push({date:new Date(base+(o+j)*86400000).toISOString().slice(0,10), price:Math.round(v*sc*100)/100});}});
+  item._s=out;
+  return item._s;
+}
+
+function buildChart(item){
+  const series=getSeries(item);
+  const prices=series.map(d=>d.price);
+  const ticks=niceTicks(Math.min(...prices),Math.max(...prices),4);
+  const yMin=ticks[0], yMax=ticks[ticks.length-1], n=series.length;
+  const t0=new Date(item.d0+'T00:00:00').getTime();
+  const t1=new Date(item.window_last_date+'T00:00:00').getTime();
+  const x = i => n<2 ? PAD.left+plotW/2 : PAD.left+(i/(n-1))*plotW;
+  const xForDate = ds => PAD.left + ((new Date(ds+'T00:00:00').getTime()-t0)/(t1-t0||1))*plotW;
+  const y = v => PAD.top+plotH-((v-yMin)/(yMax-yMin||1))*plotH;
+
+  const pts=series.map((d,i)=>`${x(i)},${y(d.price)}`).join(' L ');
+  const container=document.createElement('div');
+  container.innerHTML=`
+    <svg class="chart" viewBox="0 0 ${W} ${H}" preserveAspectRatio="none">
+      <g class="grid-g"></g><g class="band-g"></g>
+      <path class="area-path" d="M ${x(0)},${y(series[0].price)} L ${pts} L ${x(n-1)},${PAD.top+plotH} L ${x(0)},${PAD.top+plotH} Z"></path>
+      <path class="line-path" d="M ${pts}"></path>
+      <g class="axis-g"></g>
+      <circle class="end-dot-ring" r="6" cx="${x(n-1)}" cy="${y(series[n-1].price)}"></circle>
+      <circle class="end-dot" r="4" cx="${x(n-1)}" cy="${y(series[n-1].price)}"></circle>
+      <line class="crosshair" x1="0" x2="0" y1="${PAD.top}" y2="${PAD.top+plotH}"></line>
+      <circle class="hover-dot" r="4.5"></circle>
+      <rect class="hit-layer" x="${PAD.left}" y="0" width="${plotW}" height="${H}"></rect>
+    </svg>`;
+
+  const gridG=container.querySelector('.grid-g'), bandG=container.querySelector('.band-g'), axisG=container.querySelector('.axis-g');
+  const SVGNS='http://www.w3.org/2000/svg';
+
+  const bandX=Math.max(PAD.left, xForDate(new Date(t1-7*86400000).toISOString().slice(0,10)));
+  const bandW=(PAD.left+plotW)-bandX;
+  if(bandW>0){
+    const r=document.createElementNS(SVGNS,'rect');
+    r.setAttribute('class','momentum-band'); r.setAttribute('x',bandX); r.setAttribute('y',PAD.top);
+    r.setAttribute('width',bandW); r.setAttribute('height',plotH); bandG.appendChild(r);
+    const l=document.createElementNS(SVGNS,'text');
+    l.setAttribute('class','momentum-band-label'); l.setAttribute('x',bandX+bandW/2); l.setAttribute('y',PAD.top+8);
+    l.setAttribute('text-anchor','middle'); l.textContent='7d'; bandG.appendChild(l);
+  }
+
+  ticks.forEach(t=>{
+    const yy=y(t);
+    const gl=document.createElementNS(SVGNS,'line');
+    gl.setAttribute('class', t===yMin?'baseline':'gridline');
+    gl.setAttribute('x1',PAD.left); gl.setAttribute('x2',W-PAD.right);
+    gl.setAttribute('y1',yy); gl.setAttribute('y2',yy); gridG.appendChild(gl);
+    const lb=document.createElementNS(SVGNS,'text');
+    lb.setAttribute('class','axis-label'); lb.setAttribute('x',PAD.left-6); lb.setAttribute('y',yy+3);
+    lb.setAttribute('text-anchor','end');
+    lb.textContent = t>=1000 ? `$${Math.round(t/1000*10)/10}k` : `$${Math.round(t)}`;
+    axisG.appendChild(lb);
+  });
+
+  let lastM=null; const monthIdx=[];
+  series.forEach((d,i)=>{const m=d.date.slice(0,7); if(m!==lastM){monthIdx.push(i); lastM=m;}});
+  monthIdx.filter((_,k)=>k%2===0).forEach(i=>{
+    const lb=document.createElementNS(SVGNS,'text');
+    lb.setAttribute('class','axis-label'); lb.setAttribute('x',x(i)); lb.setAttribute('y',H-4);
+    lb.setAttribute('text-anchor','middle'); lb.textContent=fmtAxisMonth(series[i].date);
+    axisG.appendChild(lb);
+  });
+
+  const svg=container.querySelector('svg.chart');
+  const crosshair=container.querySelector('.crosshair'), hoverDot=container.querySelector('.hover-dot');
+  container.querySelector('.hit-layer').addEventListener('pointermove', evt=>{
+    const rect=svg.getBoundingClientRect();
+    const mouseX=(evt.clientX-rect.left)*(W/rect.width);
+    const idx=Math.max(0,Math.min(n-1,Math.round(((mouseX-PAD.left)/plotW)*(n-1))));
+    const d=series[idx], px=x(idx), py=y(d.price);
+    crosshair.setAttribute('x1',px); crosshair.setAttribute('x2',px); crosshair.style.opacity=1;
+    hoverDot.setAttribute('cx',px); hoverDot.setAttribute('cy',py); hoverDot.style.opacity=1;
+    ttDate.textContent=fmtDate(d.date); ttVal.textContent=fmtUSD(d.price);
+    tooltip.style.left=(rect.left+(px/W)*rect.width+window.scrollX)+'px';
+    tooltip.style.top=(rect.top+(py/H)*rect.height+window.scrollY-10)+'px';
+    tooltip.style.opacity=1;
+  });
+  container.querySelector('.hit-layer').addEventListener('pointerleave', ()=>{
+    crosshair.style.opacity=0; hoverDot.style.opacity=0; tooltip.style.opacity=0;
+  });
+  return container;
+}
+
+activateTab(DEFAULT_ERA);
+// ---------- Ask about the data: Claude answers with page tools over ERAS / ERA_INDEX ----------
+(function(){
+  const fab=document.getElementById('askFab'), panel=document.getElementById('askPanel'), log=document.getElementById('askLog'),
+        form=document.getElementById('askForm'), input=document.getElementById('askInput'), send=document.getElementById('askSend');
+  const r1=v=>v==null||isNaN(v)?null:Math.round(v*10)/10;
+  const findEra=q=>{q=String(q||'').toLowerCase().trim(); if(!q) return null;
+    return ERA_META.find(m=>[m.name,m.short,m.key].some(x=>String(x).toLowerCase()===q))
+        || ERA_META.find(m=>[m.name,m.short,m.key].some(x=>String(x).toLowerCase().includes(q)||q.includes(String(x).toLowerCase())));};
+  // Same rules as the table: * when PSA 10 >= 100x raw; price suspect when raw sits outside its own PSA 3..PSA 9
+  // band (below: only when PSA 3 is above the ~$30 slab-cost floor; above: only HGSS and older, since SM/XY
+  // and newer raw often beats PSA 9). Vintage rows the build already replaced carry raw_est instead.
+  const OLD_ERAS=new Set(['ORIG','NEO','PLAT','HGSS','MISC']);
+  const eraKey=n=>(ERA_META.find(m=>m.name===n)||{}).key;
+  const flags=(c,era)=>{const f=[], p=c.current_price, g=c.gp||[];
+    if(c.psa10&&p&&c.psa10/p>=PSA_FLAG_MULT) f.push('psa10_100x_raw');
+    if(c.raw_est) f.push('raw_estimated_from_psa_ladder');
+    else{
+      if(p&&g[2]>=30&&p<g[2]*0.8) f.push('raw_below_psa3');
+      if(p&&g[8]&&p>g[8]*1.1&&OLD_ERAS.has(eraKey(era))) f.push('raw_above_psa9');}
+    if(c.gpop&&c.gpop.reduce((a,b)=>a+(b||0),0)<20&&c.gem!=null) f.push('gem_rate_from_<20_graded');
+    if(c.idx_excl) f.push('not_in_index:'+c.idx_excl);
+    return f;};
+  const row=(c,era)=>({name:c.card_name,set:c.set_name,era,rarity:c.rarity,raw:r1(c.current_price),chg_7d:r1(c.velocity_7d_pct),chg_30d:r1(c.velocity_30d_pct),
+    signal:c.urgency,psa10:r1(c.psa10),psa10_x_raw:c.psa10&&c.current_price?r1(c.psa10/c.current_price):null,gem_pct:c.gem==null?null:r1(c.gem*100),
+    pop10:c.pop10,sales_vol:c.sales_vol,grade10_ev:c.grade_ev,gem_adj_ev:c.gem_ev,rs_1m:c.rs_1m,rs_3m:c.rs_3m,from_52w_high:c.below_high,
+    range_pos_1y:c.range_pos,vs_ma90:c.gap_ma90,vol_30d:c.vol30,max_dd_1y:c.max_dd,stage:c.stage,bottom_confirmed:c.nadir_conf,
+    days_since_low:c.since_nadir,days_to_typical_bottom:c.to_ref_nadir,raw_justtcg:c.raw_jt==null?undefined:r1(c.raw_jt),flags:flags(c,era)});
+  const allCards=eraName=>(eraName?[eraName]:ERA_ORDER).flatMap(e=>(ERAS[e]||[]).map(c=>[c,e]));
+  const NUM=['raw','chg_7d','chg_30d','psa10','psa10_x_raw','gem_pct','pop10','sales_vol','grade10_ev','gem_adj_ev','rs_1m','rs_3m','from_52w_high','range_pos_1y','vs_ma90','vol_30d','max_dd_1y','days_since_low','days_to_typical_bottom'];
+  const tools=[
+    {name:'era_overview',description:'Every era index: level now (base 100), % from peak, 30-day change, trending-up share (% of cards above their own 30d average; <50% = weak regime), card count. Call first for timing questions.',
+     execute:()=>ERA_ORDER.filter(e=>ERA_INDEX[e]).map(e=>{const s=ERA_INDEX[e].stats;return{era:e,index_now:s.now,from_peak_pct:s.from_peak,peak_date:s.peak_date,chg_30d_pct:s.chg30,trending_up_share_30d:s.share_now,trending_up_share_by_window:s.share_w,base_date:s.base_date,cards:(ERAS[e]||[]).length};})},
+    {name:'find_cards',description:'Filter and rank tracked cards. Returns up to `limit` rows (default 15, max 30) with prices, momentum, PSA and risk fields plus data-quality flags. Numeric filters use the field names listed in sort_by.',
+     inputSchema:{type:'object',properties:{
+       era:{type:'string',description:'Era name, short name or key (e.g. "XY", "Sun & Moon", "SWSH"). Omit for all eras.'},
+       name_contains:{type:'string'},set_contains:{type:'string'},
+       sort_by:{type:'string',enum:NUM},order:{type:'string',enum:['desc','asc']},
+       min:{type:'object',description:'Field -> minimum, e.g. {"gem_pct":30,"sales_vol":100}'},
+       max:{type:'object',description:'Field -> maximum, e.g. {"raw":500,"range_pos_1y":40}'},
+       exclude_flagged:{type:'boolean',description:'Drop cards with suspect prices (psa10_100x_raw, raw_below_psa3, raw_above_psa9). Default true.'},
+       limit:{type:'number'}}},
+     execute:(a)=>{const em=a.era?findEra(a.era):null; if(a.era&&!em) throw new Error('Unknown era. Options: '+ERA_META.map(m=>m.name).join(', '));
+       let rows=allCards(em&&em.name).map(([c,e])=>row(c,e));
+       const nc=String(a.name_contains||'').toLowerCase(), sc=String(a.set_contains||'').toLowerCase();
+       if(nc) rows=rows.filter(r=>String(r.name).toLowerCase().includes(nc));
+       if(sc) rows=rows.filter(r=>String(r.set).toLowerCase().includes(sc));
+       for(const [k,v] of Object.entries(a.min||{})) if(NUM.includes(k)) rows=rows.filter(r=>r[k]!=null&&r[k]>=Number(v));
+       for(const [k,v] of Object.entries(a.max||{})) if(NUM.includes(k)) rows=rows.filter(r=>r[k]!=null&&r[k]<=Number(v));
+       if(a.exclude_flagged!==false) rows=rows.filter(r=>!r.flags.some(f=>/^(psa10_100x|raw_below|raw_above)/.test(f)));
+       const k=NUM.includes(a.sort_by)?a.sort_by:'raw', dir=a.order==='asc'?1:-1;
+       rows=rows.filter(r=>r[k]!=null).sort((x,y)=>(x[k]-y[k])*dir);
+       return {matched:rows.length,rows:rows.slice(0,Math.min(30,Math.max(1,Number(a.limit)||15)))};}},
+    {name:'card_detail',description:'One card by name (and optional set): every field plus the PSA 1-10 price and population ladder.',
+     inputSchema:{type:'object',properties:{name:{type:'string'},set:{type:'string'}},required:['name']},
+     execute:(a)=>{const n=String(a.name||'').toLowerCase(), s=String(a.set||'').toLowerCase();
+       const hits=allCards().filter(([c])=>String(c.card_name).toLowerCase().includes(n)&&(!s||String(c.set_name).toLowerCase().includes(s))).slice(0,5);
+       if(!hits.length) throw new Error('No card matches that name.');
+       return hits.map(([c,e])=>({...row(c,e),psa_price_by_grade_1_to_10:c.gp,psa_pop_by_grade_1_to_10:c.gpop,pop_date:c.pop_date}));}}];
+  const RULES=`You answer questions about a Pokémon TCG price dashboard for collectors and investors. Use ONLY the data from the tools; never invent prices. Data is a daily snapshot as of ${ERA_INDEX[DEFAULT_ERA]?.dates?.slice(-1)[0]||'the latest refresh'}.
+Definitions: raw = TCGplayer near-mint price (JustTCG). psa10 = PriceCharting PSA 10 sold price. grade10_ev = PSA 10 − raw − PSA fee (best case: the copy gems). gem_adj_ev = PSA-population-weighted expected value of grading minus raw and fee; an upper bound because people submit their best copies, and neither EV includes selling fees (~13%) or shipping. gem_pct = share of PSA-graded copies that got a 10. rs_1m/rs_3m = card return minus its era index (pct points). range_pos_1y 0 = at 1-year low, 100 = at high. vs_ma90 = % vs its 90-day average. stage: launch / decay (no confirmed bottom yet) / seasoned. days_to_typical_bottom > 0 means the set's typical bottom day is still ahead. Era trending-up share below 50% has rarely been followed by a rising 30 days.
+Data quality: flags psa10_100x_raw / raw_below_psa3 / raw_above_psa9 mean the raw or PSA 10 price is likely mismatched; don't recommend those without saying so. raw_estimated_from_psa_ladder means JustTCG's raw price (raw_justtcg) looked wrong, so raw is an estimate from the PSA 8 price; you may use it, but write the raw as \"~$X (est.)\". A gem rate from fewer than 20 graded copies is unreliable. For vintage, PriceCharting's ungraded price blends played copies, so it runs lower than near-mint raw; that alone isn't an error.
+Method for grading picks: prefer positive gem_adj_ev, gem_pct >= 30 (modern) or a clear value for vintage, decent sales_vol and pop, unflagged, and not at a 1-year high. For buys: favour confirmed bottoms, low range_pos_1y, positive rs_1m, and eras whose trending-up share is improving. For sells: high range_pos_1y, big vs_ma90, era at/near peak.
+Format the answer in Markdown so it is easy to scan:
+- Start with a one-line **Verdict**.
+- Put recommendations in ONE Markdown table, one row per card, with the SAME metric columns for every row, chosen for the question (grading: Card | Set | Raw | PSA 10 | Gem % | Gem-adj EV | Pop 10 | Why; buying: Card | Set | Raw | 30d % | RS 1M | 1Y range | Bottom | Why; selling: Card | Set | Raw | 1Y range | Vs 90d | From high | Why). Keep cells short: "$48", "+2.1%", "30%", "Yes". "Why" is at most ~8 words. Up to 8 rows.
+- Era or timing comparisons also go in a table (Era | Index | From peak | 30d | Trending up | Read).
+- Then 2-4 short bullets: timing/how to act, and caveats (flags, thin data). No long paragraphs.
+- Not financial advice (say it once, briefly, at the end).`;
+  const SUGG=['Best XY cards to grade right now?','Which era looks closest to a bottom?','Sun & Moon cards under $200 with a confirmed bottom and rising strength','What vintage cards look like sell candidates?'];
+  // Minimal Markdown (tables, bullets, bold, headings) — everything escaped first, so Claude's text is never markup
+  const esc=t=>String(t).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;');
+  const inline=t=>esc(t).replace(/\*\*(.+?)\*\*/g,'<b>$1</b>').replace(/`([^`]+)`/g,'<code>$1</code>');
+  const cells=l=>l.trim().replace(/^\|/,'').replace(/\|$/,'').split('|').map(c=>c.trim());
+  const isNum=c=>/^[−+\-]?\$?[\d,.]+[%×x]?( pts)?$/.test(c)||/^[−+\-]?\$[\d,.]+$/.test(c);
+  function renderMd(src){const L=src.replace(/\r/g,'').split('\n'), out=[]; let i=0;
+    while(i<L.length){const l=L[i];
+      if(/^\s*\|.*\|\s*$/.test(l)&&i+1<L.length&&/^\s*\|?\s*:?-{2,}/.test(L[i+1])){
+        const head=cells(l); i+=2; const rows=[];
+        while(i<L.length&&/^\s*\|.*\|?\s*$/.test(L[i])&&L[i].includes('|')){rows.push(cells(L[i]));i++;}
+        out.push('<div class="md-tbl"><table><thead><tr>'+head.map(h=>`<th>${inline(h)}</th>`).join('')+'</tr></thead><tbody>'+
+          rows.map(r=>'<tr>'+head.map((_,k)=>{const c=r[k]??'';return `<td${isNum(c)?' class="num"':''}>${inline(c)}</td>`;}).join('')+'</tr>').join('')+'</tbody></table></div>');
+        continue;}
+      if(/^\s*([-*•]|\d+\.)\s+/.test(l)){const ol=/^\s*\d+\./.test(l), items=[];
+        while(i<L.length&&/^\s*([-*•]|\d+\.)\s+/.test(L[i])){items.push(L[i].replace(/^\s*([-*•]|\d+\.)\s+/,''));i++;}
+        out.push(`<${ol?'ol':'ul'}>`+items.map(t=>`<li>${inline(t)}</li>`).join('')+`</${ol?'ol':'ul'}>`); continue;}
+      const h=l.match(/^\s*#{1,6}\s+(.*)/); if(h){out.push(`<h4>${inline(h[1])}</h4>`);i++;continue;}
+      if(!l.trim()){i++;continue;}
+      const para=[]; while(i<L.length&&L[i].trim()&&!/^\s*(\||[-*•]\s|\d+\.\s|#)/.test(L[i])){para.push(L[i]);i++;}
+      if(para.length) out.push(`<p>${para.map(inline).join('<br>')}</p>`); else {out.push(`<p>${inline(l)}</p>`);i++;}}
+    return out.join('');}
+  let turns=[], ctl=null, busy=false;
+  const add=(cls,text)=>{const d=document.createElement('div');d.className='ask-msg '+cls;d.textContent=text;log.appendChild(d);log.scrollTop=log.scrollHeight;return d;};
+  const COPY={not_granted:'Claude access was not allowed for this page.',sampling_disabled:'Claude is not available on this account.',rate_limited:'Too many questions right now; try again in a bit.',session_expired:'Please sign in to Claude again.',refused:'Claude could not answer that one; try rephrasing.',tools_unavailable:'This Claude app can’t run the data lookups. Try claude.ai in a browser.'};
+  const HIDE=['not_granted','sampling_disabled','not_declared','capability_disabled','capability_removed','tools_unavailable'];
+  async function ask(q, sample){
+    if(busy||!q.trim()) return; busy=true; document.getElementById('askSugg')?.remove();
+    add('user',q); const bot=add('bot','Thinking…'); turns.push({role:'user',content:q});
+    ctl=new AbortController(); send.textContent='Stop'; send.classList.add('stop');
+    try{
+      const {text,truncated}=await sample([{role:'user',content:RULES},...turns.slice(-8)],{cache:false,signal:ctl.signal,tools,
+        onText:({text})=>{bot.innerHTML=renderMd(text);log.scrollTop=log.scrollHeight;}});
+      bot.innerHTML=renderMd(text+(truncated?'\n\n(Cut short — ask for less at once.)':'')); turns.push({role:'assistant',content:text});
+    }catch(e){
+      turns.pop();
+      if(e.code==='cancelled'){bot.innerHTML=renderMd(e.text||'Stopped.');}
+      else{bot.innerHTML=e.code==='refused'?'':renderMd(e.text||''); add('note',COPY[e.code]||'Something went wrong; try again.');
+        if(HIDE.includes(e.code)){form.querySelector('textarea').disabled=true;send.disabled=true;}}
+    }finally{busy=false;ctl=null;send.textContent='Ask';send.classList.remove('stop');}
+  }
+  (async()=>{
+    const sample=window.claude?await window.claude.use('sample'):null;
+    if(!sample) return;                               // not in a Claude viewer: no chat
+    const lim=await sample.limits().catch(()=>null); if(lim&&!lim.tools) return;
+    fab.style.display='block';
+    const sg=document.getElementById('askSugg');
+    SUGG.forEach(t=>{const b=document.createElement('button');b.type='button';b.textContent=t;b.onclick=()=>ask(t,sample);sg.appendChild(b);});
+    fab.onclick=()=>{panel.classList.toggle('open');if(panel.classList.contains('open')) input.focus();};
+    document.getElementById('askClose').onclick=()=>panel.classList.remove('open');
+    form.onsubmit=ev=>{ev.preventDefault(); if(busy){ctl?.abort();return;} const q=input.value; input.value=''; ask(q,sample);};
+    input.onkeydown=ev=>{if(ev.key==='Enter'&&!ev.shiftKey){ev.preventDefault();form.requestSubmit();}};
+  })();
+})();
+
+</script>

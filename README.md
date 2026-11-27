@@ -1,17 +1,26 @@
 # slowbros
 
-Daily Pokemon TCG price-tracking pipeline across three eras:
+Daily Pokémon TCG price-tracking pipeline behind the Chase Cards dashboard (10 eras: Original, Neo, Platinum, HGSS, XY, Sun & Moon, Promos & specials, Sword & Shield, Scarlet & Violet, Mega Evolution).
 
-- `pokemon-tcg-analytics/` — Scarlet & Violet + Mega Evolution SIR/IR chase cards, set values, pull rates, retention curves, and the published dashboards' build scripts.
-- `pokemon-sealed-analytics/` — SV/ME sealed product (ETB, booster boxes, special collections) price history.
-- `pokemon-swsh-sealed-analytics/` — Sword & Shield era (closed, 2020-02-07 through 2023-01-20) chase cards and sealed products.
+- `pokemon tcg analytics/` — chase cards for every era, PriceCharting/PSA graded prices (`psa/`), vintage history (`scripts/vintage/`), era indexes, card signals, retention curves and the dashboard build scripts.
+- `pokemon sealed analytics/` — SV/ME sealed products.
+- `pokemon swsh sealed analytics/` — Sword & Shield chase cards (frozen top 600) and sealed products.
+- `ops/` — the launchd job and refresh script that run everything, plus the sync script that pushes this repo.
 
-Each subdirectory mirrors its source project's internal `scripts/`/`data/`/(`artifacts/`) layout so the fetch/build scripts' relative paths work unchanged whether run locally or by the cloud routine that clones this repo daily.
+Folder names match the local project folders exactly (spaces included) so the scripts' relative sibling paths work in a clone.
 
-## Running locally
+## Schedule
 
-Each script expects `JUSTTCG_API_KEY` in the environment — copy `.env.example` to `.env` (per subdirectory, or at the repo root) and fill in a real key; `python-dotenv` loads it automatically when a script runs with its project directory as the working directory.
+Runs on the Mac via launchd (`ops/com.bobatious.pokemon-tcg-daily.plist`), which starts `ops/pokemon_daily_refresh.sh` hourly until the day's jobs succeed. JustTCG's quota resets at 6 PM CST (00:00 UTC).
 
-## Pipeline shape
+| Cadence | What |
+|---|---|
+| Daily | PriceCharting graded prices + PSA pop batch; SV/ME cards (by card ID), sealed, SWSH top 600 (by card ID), Sun & Moon; all builds; GitHub sync |
+| Every 3 days | XY and older, Promos & specials (`data/era_config.json` `refresh_days`) |
+| Every 14 days | Set total value history (job 4) |
 
-All fetchers are incremental and append-only — they track what's already been fetched (via `fetch_log.json` / row-level dedup / `auto_discovered_sets.json`) and only pull new data, never re-pulling the full dataset. This is what keeps a daily cloud run cheap and fast.
+If the JustTCG quota is spent, the builds still run on the PriceCharting data and the JustTCG jobs retry after the reset.
+
+## Not in the repo
+
+`.env` (JustTCG key), API keys (macOS Keychain: `pricecharting_api_key`, `psa_api_token`), logs, the card-art image caches (rebuilt by `scripts/build_card_art.py`) and generated page HTML. Copy `.env.example` to `.env` in each project folder to run locally.
