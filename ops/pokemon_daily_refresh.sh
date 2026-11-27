@@ -179,6 +179,12 @@ run_job "20. Card art sprites"                   "$BASE/pokemon tcg analytics"  
 run_job "8. Build chase-cards artifact HTML"     "$BASE/pokemon tcg analytics"      "scripts/build_chase_cards_page.py"
 run_job "10. Build retention-curves artifact HTML" "$BASE/pokemon tcg analytics"    "scripts/build_retention_page.py"
 run_job "11. Pull-rate board (no API)"           "$BASE/pokemon tcg analytics"      "scripts/build_pull_rate_table.py"
+# 21. Push code changes to GitHub (robodeng/slowbros). Data stays local (see the repo's
+# .gitignore); a failed push is logged but doesn't fail the day.
+echo ""
+echo "--- 21. GitHub sync ---"
+/bin/bash "$HOME/Library/Scripts/pokemon_github_sync.sh" || echo "[WARN] GitHub sync failed — retried next run"
+
 echo ""
 echo "============================================================"
 if [ "$QUOTA_SPENT" -eq 1 ]; then
