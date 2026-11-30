@@ -19,6 +19,15 @@ for p in "pokemon tcg analytics" "pokemon sealed analytics" "pokemon swsh sealed
     --exclude 'artifacts/sir_top10_trends.html' \
     "$SRC/$p/" "$REPO/$p/"
 done
+# Built dashboard for the claude.ai Scheduled-tab routine, which publishes it to the shared
+# artifact link (cloud sessions have the Artifact tool; this Mac's headless runs don't).
+# Sprite sheets are deterministic, so unchanged ones add nothing to git.
+mkdir -p publish/art
+cp "$SRC/pokemon tcg analytics/artifacts/chase_cards.html" publish/chase_cards.html
+rsync -a --delete "$SRC/pokemon tcg analytics/artifacts/art/" publish/art/
+# Fingerprint of the sheet set; the routine re-uploads the 99 sheets only when it differs
+# from the art_manifest.txt already published with the page.
+(cd publish/art && md5 -q sheet_*.webp | md5 -q) > publish/art_manifest.txt
 mkdir -p ops
 cp "$HOME/Library/Scripts/pokemon_daily_refresh.sh" "$HOME/Library/Scripts/pokemon_github_sync.sh" ops/
 cp "$HOME/Library/LaunchAgents/com.bobatious.pokemon-tcg-daily.plist" ops/

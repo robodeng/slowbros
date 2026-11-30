@@ -316,6 +316,9 @@ def main():
         print(f"\nMerged with existing: {before:,} -> {len(df):,} rows (+{added:,} new)")
         print(f"Local history now reaches back to {oldest}")
     df = df.sort_values(["card_id", "date"])
+    # The by-ID POST returns tcgplayerId as a string, the set pull as an int; mixed types
+    # made to_parquet fail on 2026-11-28/29 (and each retry re-spent 30 requests).
+    df["tcgplayer_id"] = pd.to_numeric(df["tcgplayer_id"], errors="coerce").astype("Int64")
 
     df.to_parquet(HISTORY_PARQUET, index=False)
     print(f"Wrote {len(df):,} rows / {df['card_id'].nunique()} cards -> {HISTORY_PARQUET}")
