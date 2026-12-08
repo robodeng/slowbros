@@ -1,0 +1,8 @@
+# Pinned to the Mac's versions (anaconda, Python 3.10) so the cloud pipeline computes the same results.
+# pyarrow: newest Linux wheel for Python 3.10 (the Mac has 25.0); same parquet format.
+pandas==1.5.3
+numpy==1.23.5
+pyarrow==20.0.0
+requests==2.28.1
+python-dotenv==1.2.2
+Pillow==9.4.0

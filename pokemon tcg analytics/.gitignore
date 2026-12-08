@@ -24,3 +24,8 @@ __pycache__/
 artifacts/art/
 artifacts/art_index.json
 data/card_art/
+
+# Pipeline state: written by the daily pipeline, lives on the `data` branch
+data/fetch_log.json
+data/sealed_fetch_log.json
+data/auto_discovered_sets.json

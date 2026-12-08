@@ -3,3 +3,8 @@ __pycache__/
 .DS_Store
 .env
 *.bak*
+
+# Pipeline outputs: live on the `data` branch (ops/ci_data.sh), not main
+publish/
+ops/state/
+ops/last_run.txt

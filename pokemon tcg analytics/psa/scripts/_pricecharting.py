@@ -1,8 +1,10 @@
 """
 Shared helpers for the PriceCharting graded-price + PSA population pipeline.
 
-API key lives in the macOS login Keychain (service: pricecharting_api_key),
-never in a file:  security add-generic-password -U -a "$USER" -s pricecharting_api_key -w <key>
+API key: the PRICECHARTING_API_KEY environment variable when set (the GitHub Actions
+pipeline passes it from an encrypted repo secret), else the macOS login Keychain
+(service: pricecharting_api_key). Never in a file:
+  security add-generic-password -U -a "$USER" -s pricecharting_api_key -w <key>
 """
 
 import os
@@ -67,6 +69,8 @@ GRADE_COLUMNS = {
 
 
 def api_key():
+    if os.environ.get("PRICECHARTING_API_KEY"):
+        return os.environ["PRICECHARTING_API_KEY"].strip()
     return subprocess.check_output(
         ["security", "find-generic-password", "-s", "pricecharting_api_key", "-w"],
         text=True,
