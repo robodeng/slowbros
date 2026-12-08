@@ -141,6 +141,9 @@ def _probe_has_priced_cards(set_id):
 
 
 REFRESH_BATCH = 20
+# 30d, not 7d: same request count, and any missed days (quota, outage) up to 30 back refill
+# themselves on the next run; rows already stored are skipped/deduped on (card_id, date).
+REFRESH_WINDOW = "30d"
 
 
 def fetch_frozen_by_id(frozen_ids):
@@ -157,10 +160,10 @@ def fetch_frozen_by_id(frozen_ids):
     out, quota = [], None
     for i in range(0, len(ids), REFRESH_BATCH):
         body = [{"cardId": c, "condition": "NM", "printing": printing.get(c, "Holofoil"),
-                 "priceHistoryDuration": "7d"} for c in ids[i:i + REFRESH_BATCH]]
+                 "priceHistoryDuration": REFRESH_WINDOW} for c in ids[i:i + REFRESH_BATCH]]
         while True:
             r = requests.post(f"{BASE_URL}/cards", headers=HEADERS, json=body,
-                              params={"priceHistoryDuration": "7d"}, timeout=60)
+                              params={"priceHistoryDuration": REFRESH_WINDOW}, timeout=60)
             if r.status_code == 429 and "LIMIT_EXCEEDED" not in r.text:
                 print("      rate limited — sleeping 10s")
                 time.sleep(10)

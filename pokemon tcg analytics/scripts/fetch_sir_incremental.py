@@ -506,6 +506,9 @@ def build_snapshot_row(card, release_ts, fetched_date):
 # tracked cards by ID instead costs 1 request per 20 cards (~40/day for all SV + ME), so
 # every SV/ME card now gets a new price every day. Added 2026-11-27.
 REFRESH_BATCH = 20
+# 30d, not 7d: same request count, and any missed days (quota, outage) up to 30 back refill
+# themselves on the next run; rows already stored are skipped/deduped on (card_id, date).
+REFRESH_WINDOW = "30d"
 
 
 def refresh_by_id(set_ids, today, existing_keys):
@@ -519,10 +522,10 @@ def refresh_by_id(set_ids, today, existing_keys):
           f"({-(-len(todo) // REFRESH_BATCH)} requests)")
     rows, snaps, quota = [], {}, None
     for i in range(0, len(todo), REFRESH_BATCH):
-        body = [{"cardId": c, "condition": "NM", "printing": p, "priceHistoryDuration": "7d"}
+        body = [{"cardId": c, "condition": "NM", "printing": p, "priceHistoryDuration": REFRESH_WINDOW}
                 for c, p in todo[i:i + REFRESH_BATCH]]
         r = requests.post(f"{BASE_URL}/cards", headers=HEADERS, json=body,
-                          params={"priceHistoryDuration": "7d"}, timeout=60)
+                          params={"priceHistoryDuration": REFRESH_WINDOW}, timeout=60)
         if r.status_code != 200:
             print(f"  batch {i // REFRESH_BATCH + 1}: HTTP {r.status_code} {r.text[:150]}")
             if r.status_code == 429 or "LIMIT" in r.text:
