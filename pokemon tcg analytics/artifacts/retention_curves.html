@@ -1,0 +1,438 @@
+<title>Post-Release Price Retention — Pokemon Chase Cards</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+/*
+  Canonical "look and feel" base for all Pokemon-analytics artifact pages.
+
+  WHY THIS FILE EXISTS:
+  Every artifact page used to carry its own hand-copied version of this CSS
+  block. That's how the dark-mode bug happened — the fix landed on the Top 10
+  SIR/IR page but not on the 15 others, because there was never one shared
+  source of truth to fix. Treat this file as that source of truth: copy it
+  into a new page's <style> block wholesale rather than retyping it, and when
+  a bug is found in it, fix it HERE and re-copy into every page, don't patch
+  pages individually.
+
+  THE TWO RULES THAT MATTER MOST (found the hard way, 2026-10-28):
+
+  1. Declare color-scheme on the true document root (:root), not only on an
+     inner wrapper div. Some mobile browsers' automatic dark-mode heuristics
+     key off the root element specifically — without a root-level signal,
+     they can inconsistently auto-darken elements that have no explicit
+     color/background of their own ("weird black ink" on an otherwise-dark
+     page). The artifact platform wraps published files in its own
+     <html>/<head>, so you never write <html> yourself — but a `:root { }`
+     CSS rule still correctly targets whatever <html> element the platform
+     generates, so this works even without writing the tag.
+
+  2. Every text-bearing leaf element gets its OWN explicit `color:` — never
+     rely purely on inherited color for anything a user actually reads
+     (prices, stat values, labels). Inheritance is fragile exactly where it
+     matters: the deepest, most-specific "ambiguous" elements (no declared
+     color or background) are what dark-mode heuristics target.
+
+  Everything below mirrors references/palette.md from the dataviz skill —
+  if that palette changes, update this file to match.
+*/
+
+:root{color-scheme:light}
+@media (prefers-color-scheme:dark){:root:where(:not([data-theme="light"])){color-scheme:dark}}
+:root[data-theme="dark"]{color-scheme:dark}
+
+.viz-root{
+  color-scheme:light;
+  --surface-1:#fcfcfb;--page:#f9f9f7;--text-primary:#0b0b0b;--text-secondary:#52514e;
+  --text-muted:#898781;--gridline:#e1e0d9;--baseline:#c3c2b7;--border:rgba(11,11,11,0.10);
+  --good:#006300;--good-bg:#e8f3e8;--warning-bg:#fdf3de;--warning-text:#8a5c00;
+  --critical:#d03b3b;--critical-bg:#fbe9e8;--series:#2a78d6;--series-fill:rgba(42,120,214,0.10);
+  --muted-bg:#eeede9;
+}
+@media (prefers-color-scheme:dark){
+  :root:where(:not([data-theme="light"])) .viz-root{
+    color-scheme:dark;
+    --surface-1:#1a1a19;--page:#0d0d0d;--text-primary:#fff;--text-secondary:#c3c2b7;
+    --text-muted:#898781;--gridline:#2c2c2a;--baseline:#383835;--border:rgba(255,255,255,0.10);
+    --good:#0ca30c;--good-bg:#123312;--warning-bg:#332a10;--warning-text:#eac16a;
+    --critical:#e66767;--critical-bg:#3a1616;--series:#3987e5;--series-fill:rgba(57,135,229,0.14);
+    --muted-bg:#262625;
+  }
+}
+:root[data-theme="dark"] .viz-root{
+  color-scheme:dark;
+  --surface-1:#1a1a19;--page:#0d0d0d;--text-primary:#fff;--text-secondary:#c3c2b7;
+  --text-muted:#898781;--gridline:#2c2c2a;--baseline:#383835;--border:rgba(255,255,255,0.10);
+  --good:#0ca30c;--good-bg:#123312;--warning-bg:#332a10;--warning-text:#eac16a;
+  --critical:#e66767;--critical-bg:#3a1616;--series:#3987e5;--series-fill:rgba(57,135,229,0.14);
+  --muted-bg:#262625;
+}
+
+*{box-sizing:border-box}
+body{margin:0;background:var(--page);font-family:system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--text-primary)}
+.viz-root{padding:28px 24px 40px;max-width:1180px;margin:0 auto}
+
+.page-head{margin-bottom:8px}
+.page-head h1{font-size:20px;font-weight:600;margin:0 0 4px;color:var(--text-primary)}
+.page-head p{font-size:13px;color:var(--text-secondary);margin:0}
+
+.callout{display:flex;gap:10px;align-items:flex-start;border-radius:8px;padding:10px 12px;font-size:12.5px;
+line-height:1.5;background:var(--warning-bg);margin:12px 0 18px}
+.callout .ic{flex:none;font-size:14px;line-height:1.4}
+.callout .bd{color:var(--text-secondary)}
+.callout .bd strong{color:var(--warning-text)}
+
+.stat-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px;margin-bottom:18px}
+.stat-tile{border:1px solid var(--border);border-radius:8px;padding:10px 12px;background:var(--surface-1)}
+.stat-label{font-size:11px;color:var(--text-muted);margin-bottom:3px}
+.stat-value{font-size:20px;font-weight:600;font-variant-numeric:tabular-nums;color:var(--text-primary)}
+.stat-value.good{color:var(--good)}
+
+.legend-box{border:1px solid var(--border);border-radius:8px;padding:12px 14px;margin-bottom:20px;
+background:var(--surface-1);font-size:12px;color:var(--text-secondary)}
+.legend-title{font-weight:600;color:var(--text-primary);margin-bottom:8px;font-size:12.5px}
+.legend-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:8px 16px}
+.legend-def{display:flex;align-items:baseline;gap:6px}
+
+.urgency-badge,.coverage-badge{display:inline-flex;align-items:center;gap:3px;font-size:10.5px;font-weight:700;
+padding:2px 8px;border-radius:20px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.urgency-badge.breakout{background:var(--good-bg);color:var(--good)}
+.urgency-badge.rising{background:rgba(42,120,214,0.12);color:var(--series)}
+.urgency-badge.flat{background:var(--muted-bg);color:var(--text-muted)}
+.urgency-badge.declining{background:var(--critical-bg);color:var(--critical)}
+.coverage-badge.good{background:var(--good-bg);color:var(--good)}
+.coverage-badge.warning{background:var(--warning-bg);color:var(--warning-text)}
+.coverage-badge.critical{background:var(--critical-bg);color:var(--critical)}
+
+svg.chart{display:block;width:100%;overflow:visible}
+.gridline{stroke:var(--gridline);stroke-width:1}
+.baseline{stroke:var(--baseline);stroke-width:1}
+.line-path{fill:none;stroke:var(--series);stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+.area-path{fill:var(--series-fill);stroke:none}
+.end-dot-ring{fill:var(--surface-1)}
+.end-dot{fill:var(--series)}
+.axis-label{fill:var(--text-muted);font-size:10px}
+.momentum-band{fill:var(--warning-text);opacity:.08}
+.momentum-band-label{fill:var(--warning-text);font-size:8.5px;font-weight:700;opacity:.85}
+.crosshair{stroke:var(--baseline);stroke-width:1;pointer-events:none;opacity:0}
+.hover-dot{fill:var(--series);stroke:var(--surface-1);stroke-width:2;pointer-events:none;opacity:0}
+.hit-layer{fill:transparent;cursor:crosshair}
+
+.card-link,.card-title{color:var(--text-primary);text-decoration:none;font-weight:600;display:inline-flex;
+align-items:center;gap:4px}
+.card-link:hover,.card-title:hover{color:var(--series);text-decoration:underline}
+.card-link::after,.card-title::after{content:"↗";font-size:9px;font-weight:400;color:var(--text-muted);
+text-decoration:none;margin-left:1px}
+.card-link:hover::after,.card-title:hover::after{color:var(--series)}
+
+.m-val{font-weight:700;font-variant-numeric:tabular-nums;color:var(--text-primary)}
+.m-val.pos{color:var(--good)}
+.m-val.neg{color:var(--critical)}
+
+.table-toggle,.btn{font-size:12px;color:var(--text-secondary);background:var(--surface-1);
+border:1px solid var(--border);border-radius:6px;padding:5px 10px;cursor:pointer;font-family:inherit}
+.table-toggle:hover,.btn:hover{background:var(--muted-bg)}
+.btn.on{background:var(--series);color:#fff;border-color:transparent;font-weight:600}
+
+table.main-table,table.data-table{width:100%;border-collapse:collapse;font-size:12.5px;
+background:var(--surface-1);border:1px solid var(--border);border-radius:10px;overflow:hidden}
+table.main-table th,table.data-table th{text-align:right;padding:8px 10px;font-size:10.5px;font-weight:600;
+color:var(--text-muted);background:var(--muted-bg);white-space:nowrap}
+table.main-table th:first-child,table.data-table th:first-child{text-align:left}
+table.main-table td,table.data-table td{text-align:right;padding:7px 10px;border-top:1px solid var(--gridline);
+font-variant-numeric:tabular-nums;white-space:nowrap;color:var(--text-primary)}
+table.main-table td:first-child,table.data-table td:first-child{text-align:left}
+
+.tooltip{position:absolute;pointer-events:none;background:var(--surface-1);border:1px solid var(--border);
+border-radius:6px;padding:6px 9px;font-size:11.5px;box-shadow:0 4px 14px rgba(0,0,0,.16);opacity:0;
+transform:translate(-50%,-100%);white-space:nowrap;z-index:5}
+.tt-date,.tt-title{color:var(--text-muted);font-size:10.5px;margin-bottom:2px}
+.tt-val{color:var(--text-primary);font-weight:700;font-variant-numeric:tabular-nums}
+
+
+  .ctl{display:flex;gap:8px;margin-bottom:14px;flex-wrap:wrap;align-items:center}
+  .ctl-label{font-size:11.5px;color:var(--text-muted);margin-right:2px}
+  svg{display:block;width:100%;height:auto;overflow:visible}
+  .band{fill:var(--series);opacity:.10}
+  .lgd{display:flex;gap:10px 14px;flex-wrap:wrap;font-size:11.5px;color:var(--text-secondary);margin-top:12px}
+  .lgd-i{display:flex;align-items:center;gap:5px;cursor:pointer;user-select:none;padding:2px 6px 2px 2px;border-radius:5px}
+  .lgd-i:hover{background:var(--muted-bg)}
+  .lgd-i.off{opacity:.35}
+  .lgd-i .lgd-val{font-weight:600;font-variant-numeric:tabular-nums;color:var(--text-primary);margin-left:2px}
+  .sw{width:14px;height:2.5px;border-radius:2px;flex:none}
+  .filter-row{display:flex;gap:10px;align-items:center;margin-bottom:12px;flex-wrap:wrap}
+  .filter-row select{font-size:12.5px;font-family:inherit;padding:6px 10px;border-radius:6px;
+  border:1px solid var(--border);background:var(--surface-1);color:var(--text-primary)}
+  .nsets{font-size:10px;color:var(--text-muted)}
+  .tbl-wrap{overflow-x:auto}
+  section{background:var(--surface-1);border:1px solid var(--border);border-radius:12px;padding:18px 20px 20px;margin-bottom:18px}
+  h2{font-size:15px;font-weight:600;margin:0 0 3px;color:var(--text-primary)}
+  .sec-sub{font-size:12px;color:var(--text-muted);margin:0 0 14px}
+</style>
+
+<div class="viz-root">
+  <div class="page-head">
+    <h1>Post-release price retention — where chase cards bottom out</h1>
+    <p>Every card indexed to <strong>100% at its set's release</strong>, then tracked monthly. Built from the <span id="nSets"></span> Scarlet &amp; Violet / Mega Evolution sets we observed from day one.</p>
+  </div>
+
+  <div class="callout">
+    <span class="ic">⚠</span>
+    <span class="bd"><strong>Read this before trusting the right-hand side.</strong> Only a handful of sets were caught at release, and the sample shrinks as months pass. Several of the newest sets are <strong>still making new lows</strong> at our latest data, so their curves are truncated, not finished. Early months are solid; past ~M6 treat it as suggestive only. This is not a market-timing prediction — see the full caveat on what it can and can't tell you below the chart.</span>
+  </div>
+
+  <div class="hero stat-row" id="hero"></div>
+
+  <section>
+    <h2>Cohort retention curve</h2>
+    <p class="sec-sub" id="c1sub"></p>
+    <div class="filter-row">
+      <span class="ctl-label">Era:</span>
+      <select id="eraFilter">
+        <option value="">All eras</option>
+        <option value="SV">Scarlet &amp; Violet</option>
+        <option value="ME">Mega Evolution</option>
+      </select>
+    </div>
+    <div class="ctl">
+      <span class="ctl-label">View:</span>
+      <button class="btn" data-adj="adj">Market-adjusted</button>
+      <button class="btn" data-adj="raw">Raw</button>
+      <span class="ctl-label" style="margin-left:12px">Show:</span>
+      <button class="btn" data-view="sets">Per set</button>
+      <button class="btn" data-view="pooled">Cohort median</button>
+      <button class="btn" data-view="rarity">IR vs SIR</button>
+    </div>
+    <svg id="chart" viewBox="0 0 900 400" preserveAspectRatio="none"></svg>
+    <div class="lgd" id="legend"></div>
+    <p class="sec-sub" id="perSetHint" style="margin:8px 0 0"></p>
+  </section>
+
+  <section>
+    <h2>The numbers</h2>
+    <p class="sec-sub">% of release price retained (market-adjusted). Cells dim where fewer than 4 sets contribute.</p>
+    <div class="tbl-wrap"><table class="data-table" id="tbl"></table></div>
+  </section>
+</div>
+
+<script>
+const D = {"as_of":"2026-12-02","n_release_observed_sets":9,"sets":{"SV10: Destined Rivals":{"era":"SV","src":"justtcg_daily","release_date":"2025-05-31","age_days":550,"cards":34,"curve_adj":{"0":{"vw":100.0,"p50":100.0,"lo":100.0,"hi":100.0,"n":34},"1":{"vw":92.8,"p50":94.8,"lo":66.5,"hi":137.9,"n":34},"2":{"vw":91.8,"p50":98.9,"lo":73.4,"hi":139.8,"n":34},"3":{"vw":89.4,"p50":93.4,"lo":68.3,"hi":130.4,"n":34},"4":{"vw":123.9,"p50":96.7,"lo":65.9,"hi":172.6,"n":34},"5":{"vw":123.0,"p50":87.0,"lo":47.8,"hi":184.6,"n":34},"6":{"vw":91.2,"p50":71.0,"lo":35.4,"hi":153.8,"n":34},"7":{"vw":80.3,"p50":59.8,"lo":36.3,"hi":133.6,"n":34},"8":{"vw":77.8,"p50":60.4,"lo":44.4,"hi":126.2,"n":34},"9":{"vw":83.4,"p50":64.8,"lo":43.1,"hi":141.8,"n":34},"10":{"vw":96.1,"p50":65.3,"lo":49.7,"hi":165.3,"n":34},"11":{"vw":109.6,"p50":70.2,"lo":52.8,"hi":159.3,"n":34},"12":{"vw":131.8,"p50":75.7,"lo":53.5,"hi":154.8,"n":34}},"curve_raw":{"0":{"vw":100.0,"p50":100.0,"n":34},"1":{"vw":97.9,"p50":89.8,"n":34},"2":{"vw":98.1,"p50":92.5,"n":34},"3":{"vw":95.3,"p50":87.6,"n":34},"4":{"vw":124.9,"p50":95.9,"n":34},"5":{"vw":124.3,"p50":86.1,"n":34},"6":{"vw":96.4,"p50":67.2,"n":34},"7":{"vw":84.9,"p50":56.5,"n":34},"8":{"vw":82.3,"p50":57.1,"n":34},"9":{"vw":87.2,"p50":61.9,"n":34},"10":{"vw":96.3,"p50":65.2,"n":34},"11":{"vw":103.6,"p50":74.3,"n":34},"12":{"vw":115.3,"p50":86.6,"n":34}},"curve_adj_IR":{"0":{"vw":100.0,"p50":100.0,"lo":100.0,"hi":100.0,"n":23},"1":{"vw":91.7,"p50":95.9,"lo":66.5,"hi":137.9,"n":23},"2":{"vw":89.8,"p50":96.5,"lo":73.4,"hi":139.8,"n":23},"3":{"vw":84.7,"p50":88.6,"lo":68.3,"hi":130.4,"n":23},"4":{"vw":106.6,"p50":87.5,"lo":65.9,"hi":160.9,"n":23},"5":{"vw":91.9,"p50":82.4,"lo":47.8,"hi":126.5,"n":23},"6":{"vw":61.5,"p50":62.1,"lo":35.4,"hi":103.7,"n":23},"7":{"vw":55.9,"p50":54.6,"lo":36.3,"hi":96.4,"n":23},"8":{"vw":60.7,"p50":55.4,"lo":44.4,"hi":119.8,"n":23},"9":{"vw":66.7,"p50":60.7,"lo":43.1,"hi":117.7,"n":23},"10":{"vw":75.7,"p50":63.1,"lo":49.7,"hi":119.7,"n":23},"11":{"vw":95.4,"p50":69.5,"lo":52.8,"hi":152.2,"n":23},"12":{"vw":118.9,"p50":75.7,"lo":53.5,"hi":149.1,"n":23}},"curve_adj_SIR":{"0":{"vw":100.0,"p50":100.0,"lo":100.0,"hi":100.0,"n":11},"1":{"vw":93.0,"p50":86.4,"lo":74.0,"hi":133.5,"n":11},"2":{"vw":92.4,"p50":102.7,"lo":76.9,"hi":123.0,"n":11},"3":{"vw":90.6,"p50":99.5,"lo":76.3,"hi":118.1,"n":11},"4":{"vw":128.4,"p50":114.2,"lo":76.1,"hi":172.6,"n":11},"5":{"vw":131.2,"p50":112.2,"lo":82.5,"hi":184.6,"n":11},"6":{"vw":99.0,"p50":92.4,"lo":72.4,"hi":153.8,"n":11},"7":{"vw":86.7,"p50":79.4,"lo":57.8,"hi":133.6,"n":11},"8":{"vw":82.3,"p50":73.8,"lo":60.1,"hi":126.2,"n":11},"9":{"vw":87.8,"p50":74.8,"lo":58.7,"hi":141.8,"n":11},"10":{"vw":101.5,"p50":75.7,"lo":56.6,"hi":165.3,"n":11},"11":{"vw":113.3,"p50":75.0,"lo":55.1,"hi":159.3,"n":11},"12":{"vw":135.2,"p50":69.9,"lo":59.4,"hi":154.8,"n":11}}},"ME01: Mega Evolution":{"era":"ME","src":"justtcg_daily","release_date":"2025-09-27","age_days":431,"cards":32,"curve_adj":{"0":{"vw":100.0,"p50":100.0,"lo":100.0,"hi":100.0,"n":32},"1":{"vw":87.8,"p50":71.5,"lo":38.2,"hi":135.7,"n":32},"2":{"vw":61.4,"p50":52.5,"lo":29.0,"hi":110.2,"n":32},"3":{"vw":53.8,"p50":45.0,"lo":27.3,"hi":101.8,"n":32},"4":{"vw":49.5,"p50":47.6,"lo":30.4,"hi":90.0,"n":32},"5":{"vw":51.0,"p50":47.2,"lo":29.8,"hi":91.4,"n":32},"6":{"vw":55.0,"p50":49.8,"lo":29.4,"hi":91.3,"n":32},"7":{"vw":64.5,"p50":49.7,"lo":29.7,"hi":95.0,"n":32},"8":{"vw":76.6,"p50":52.0,"lo":30.6,"hi":90.4,"n":32},"9":{"vw":84.9,"p50":52.5,"lo":31.9,"hi":86.2,"n":32},"10":{"vw":75.9,"p50":48.1,"lo":31.0,"hi":82.0,"n":32},"11":{"vw":72.3,"p50":49.5,"lo":29.2,"hi":81.8,"n":32},"12":{"vw":67.0,"p50":45.7,"lo":26.4,"hi":76.7,"n":32}},"curve_raw":{"0":{"vw":100.0,"p50":100.0,"n":32},"1":{"vw":87.6,"p50":71.6,"n":32},"2":{"vw":64.0,"p50":50.3,"n":32},"3":{"vw":56.3,"p50":43.0,"n":32},"4":{"vw":51.7,"p50":45.6,"n":32},"5":{"vw":52.8,"p50":45.6,"n":32},"6":{"vw":54.5,"p50":50.3,"n":32},"7":{"vw":60.4,"p50":53.0,"n":32},"8":{"vw":66.2,"p50":60.1,"n":32},"9":{"vw":69.5,"p50":64.1,"n":32},"10":{"vw":62.3,"p50":58.6,"n":32},"11":{"vw":60.0,"p50":59.7,"n":32},"12":{"vw":55.8,"p50":54.8,"n":32}},"curve_adj_IR":{"0":{"vw":100.0,"p50":100.0,"lo":100.0,"hi":100.0,"n":22},"1":{"vw":72.5,"p50":65.9,"lo":38.2,"hi":103.8,"n":22},"2":{"vw":47.5,"p50":50.2,"lo":29.0,"hi":67.4,"n":22},"3":{"vw":40.2,"p50":43.6,"lo":27.3,"hi":65.4,"n":22},"4":{"vw":42.9,"p50":47.2,"lo":30.4,"hi":72.6,"n":22},"5":{"vw":42.6,"p50":46.4,"lo":29.8,"hi":61.4,"n":22},"6":{"vw":50.2,"p50":48.4,"lo":29.4,"hi":72.4,"n":22},"7":{"vw":59.0,"p50":48.6,"lo":29.7,"hi":79.4,"n":22},"8":{"vw":71.9,"p50":50.2,"lo":30.6,"hi":68.7,"n":22},"9":{"vw":82.7,"p50":51.5,"lo":31.9,"hi":81.9,"n":22},"10":{"vw":74.9,"p50":48.3,"lo":31.5,"hi":77.4,"n":22},"11":{"vw":76.7,"p50":51.5,"lo":29.6,"hi":80.2,"n":22},"12":{"vw":68.7,"p50":46.4,"lo":28.0,"hi":76.7,"n":22}},"curve_adj_SIR":{"0":{"vw":100.0,"p50":100.0,"lo":100.0,"hi":100.0,"n":10},"1":{"vw":90.2,"p50":82.9,"lo":61.9,"hi":135.7,"n":10},"2":{"vw":63.6,"p50":68.8,"lo":45.8,"hi":110.2,"n":10},"3":{"vw":56.0,"p50":64.1,"lo":33.2,"hi":101.8,"n":10},"4":{"vw":50.5,"p50":54.3,"lo":33.3,"hi":90.0,"n":10},"5":{"vw":52.4,"p50":53.3,"lo":32.9,"hi":91.4,"n":10},"6":{"vw":55.8,"p50":54.3,"lo":32.9,"hi":91.3,"n":10},"7":{"vw":65.4,"p50":52.5,"lo":33.0,"hi":95.0,"n":10},"8":{"vw":77.3,"p50":54.9,"lo":33.0,"hi":90.4,"n":10},"9":{"vw":85.2,"p50":53.8,"lo":32.2,"hi":86.2,"n":10},"10":{"vw":76.0,"p50":43.5,"lo":31.0,"hi":82.0,"n":10},"11":{"vw":71.6,"p50":41.2,"lo":29.2,"hi":81.8,"n":10},"12":{"vw":66.7,"p50":40.7,"lo":26.4,"hi":73.4,"n":10}}},"ME02: Phantasmal Flames":{"era":"ME","src":"justtcg_daily","release_date":"2025-11-15","age_days":382,"cards":18,"curve_adj":{"0":{"vw":100.0,"p50":100.0,"lo":100.0,"hi":100.0,"n":18},"1":{"vw":68.7,"p50":65.5,"lo":47.6,"hi":86.3,"n":18},"2":{"vw":69.9,"p50":57.2,"lo":36.2,"hi":77.5,"n":18},"3":{"vw":75.5,"p50":51.5,"lo":32.5,"hi":89.6,"n":18},"4":{"vw":92.3,"p50":53.5,"lo":33.1,"hi":102.8,"n":18},"5":{"vw":103.7,"p50":56.4,"lo":34.0,"hi":105.8,"n":18},"6":{"vw":119.9,"p50":54.2,"lo":34.8,"hi":102.5,"n":18},"7":{"vw":123.9,"p50":54.7,"lo":34.0,"hi":92.7,"n":18},"8":{"vw":126.1,"p50":52.8,"lo":31.2,"hi":94.7,"n":18},"9":{"vw":105.3,"p50":54.0,"lo":28.4,"hi":78.3,"n":18},"10":{"vw":101.8,"p50":49.9,"lo":24.3,"hi":78.2,"n":18},"11":{"vw":88.2,"p50":44.6,"lo":22.5,"hi":72.7,"n":18},"12":{"vw":76.2,"p50":39.2,"lo":20.3,"hi":72.6,"n":18}},"curve_raw":{"0":{"vw":100.0,"p50":100.0,"n":18},"1":{"vw":69.3,"p50":64.9,"n":18},"2":{"vw":71.4,"p50":56.0,"n":18},"3":{"vw":76.3,"p50":50.9,"n":18},"4":{"vw":90.6,"p50":54.5,"n":18},"5":{"vw":96.8,"p50":60.5,"n":18},"6":{"vw":102.8,"p50":63.2,"n":18},"7":{"vw":99.7,"p50":68.0,"n":18},"8":{"vw":100.7,"p50":66.1,"n":18},"9":{"vw":84.7,"p50":67.1,"n":18},"10":{"vw":82.7,"p50":61.5,"n":18},"11":{"vw":73.8,"p50":53.2,"n":18},"12":{"vw":65.6,"p50":45.5,"n":18}},"curve_adj_IR":{"0":{"vw":100.0,"p50":100.0,"lo":100.0,"hi":100.0,"n":13},"1":{"vw":60.3,"p50":59.9,"lo":47.6,"hi":79.9,"n":13},"2":{"vw":51.5,"p50":53.5,"lo":36.2,"hi":73.6,"n":13},"3":{"vw":50.0,"p50":50.3,"lo":32.5,"hi":89.6,"n":13},"4":{"vw":56.6,"p50":51.4,"lo":33.1,"hi":70.8,"n":13},"5":{"vw":68.0,"p50":57.4,"lo":36.6,"hi":99.2,"n":13},"6":{"vw":89.5,"p50":55.5,"lo":34.8,"hi":93.2,"n":13},"7":{"vw":97.6,"p50":58.4,"lo":34.0,"hi":92.7,"n":13},"8":{"vw":91.5,"p50":55.4,"lo":39.9,"hi":80.9,"n":13},"9":{"vw":86.9,"p50":55.9,"lo":37.4,"hi":74.9,"n":13},"10":{"vw":79.3,"p50":50.8,"lo":36.1,"hi":75.3,"n":13},"11":{"vw":66.7,"p50":46.8,"lo":37.4,"hi":71.0,"n":13},"12":{"vw":57.8,"p50":40.4,"lo":27.7,"hi":72.6,"n":13}},"curve_adj_SIR":{"0":{"vw":100.0,"p50":100.0,"lo":100.0,"hi":100.0,"n":5},"1":{"vw":69.7,"p50":75.9,"lo":61.4,"hi":86.3,"n":5},"2":{"vw":72.1,"p50":69.4,"lo":56.4,"hi":77.5,"n":5},"3":{"vw":78.4,"p50":65.0,"lo":50.4,"hi":84.9,"n":5},"4":{"vw":96.5,"p50":58.6,"lo":40.5,"hi":102.8,"n":5},"5":{"vw":107.9,"p50":53.9,"lo":34.0,"hi":105.8,"n":5},"6":{"vw":123.4,"p50":47.6,"lo":35.4,"hi":102.5,"n":5},"7":{"vw":127.0,"p50":44.3,"lo":35.8,"hi":92.1,"n":5},"8":{"vw":130.1,"p50":38.6,"lo":31.2,"hi":94.7,"n":5},"9":{"vw":107.4,"p50":37.4,"lo":28.4,"hi":78.3,"n":5},"10":{"vw":104.4,"p50":35.6,"lo":24.3,"hi":78.2,"n":5},"11":{"vw":90.7,"p50":30.0,"lo":22.5,"hi":72.7,"n":5},"12":{"vw":78.3,"p50":29.7,"lo":20.3,"hi":66.2,"n":5}}},"ME: Ascended Heroes":{"era":"ME","src":"justtcg_daily","release_date":"2026-01-31","age_days":305,"cards":55,"curve_adj":{"0":{"vw":100.0,"p50":100.0,"lo":100.0,"hi":100.0,"n":43},"1":{"vw":71.1,"p50":51.1,"lo":19.2,"hi":142.2,"n":43},"2":{"vw":75.9,"p50":46.6,"lo":16.0,"hi":158.3,"n":43},"3":{"vw":90.7,"p50":38.7,"lo":13.9,"hi":187.1,"n":43},"4":{"vw":99.8,"p50":39.5,"lo":14.2,"hi":166.6,"n":43},"5":{"vw":97.6,"p50":34.4,"lo":13.0,"hi":154.8,"n":43},"6":{"vw":87.2,"p50":31.9,"lo":11.2,"hi":143.4,"n":43},"7":{"vw":77.7,"p50":28.7,"lo":10.8,"hi":127.2,"n":43},"8":{"vw":64.2,"p50":25.4,"lo":7.7,"hi":106.9,"n":43},"9":{"vw":48.1,"p50":19.4,"lo":6.8,"hi":88.9,"n":43},"10":{"vw":39.6,"p50":17.6,"lo":6.3,"hi":78.1,"n":43}},"curve_raw":{"0":{"vw":100.0,"p50":100.0,"n":43},"1":{"vw":69.7,"p50":52.1,"n":43},"2":{"vw":71.6,"p50":49.3,"n":43},"3":{"vw":79.9,"p50":43.9,"n":43},"4":{"vw":80.8,"p50":48.8,"n":43},"5":{"vw":76.5,"p50":43.9,"n":43},"6":{"vw":68.8,"p50":40.5,"n":43},"7":{"vw":61.7,"p50":36.1,"n":43},"8":{"vw":51.6,"p50":31.6,"n":43},"9":{"vw":40.2,"p50":23.3,"n":43},"10":{"vw":34.5,"p50":20.2,"n":43}},"curve_adj_IR":{"0":{"vw":100.0,"p50":100.0,"lo":100.0,"hi":100.0,"n":33},"1":{"vw":55.1,"p50":51.1,"lo":19.2,"hi":91.4,"n":33},"2":{"vw":53.7,"p50":42.6,"lo":16.0,"hi":78.5,"n":33},"3":{"vw":55.3,"p50":36.7,"lo":13.9,"hi":86.7,"n":33},"4":{"vw":66.9,"p50":37.8,"lo":14.2,"hi":95.9,"n":33},"5":{"vw":63.1,"p50":33.3,"lo":13.0,"hi":79.3,"n":33},"6":{"vw":52.4,"p50":28.1,"lo":11.2,"hi":63.2,"n":33},"7":{"vw":48.2,"p50":26.6,"lo":10.8,"hi":60.7,"n":33},"8":{"vw":37.6,"p50":24.2,"lo":7.7,"hi":46.2,"n":33},"9":{"vw":30.0,"p50":18.4,"lo":6.8,"hi":42.7,"n":33},"10":{"vw":26.4,"p50":16.9,"lo":6.3,"hi":40.1,"n":33}},"curve_adj_SIR":{"0":{"vw":100.0,"p50":100.0,"lo":100.0,"hi":100.0,"n":10},"1":{"vw":78.4,"p50":52.9,"lo":23.5,"hi":142.2,"n":10},"2":{"vw":86.0,"p50":54.0,"lo":29.0,"hi":158.3,"n":10},"3":{"vw":106.9,"p50":49.0,"lo":27.9,"hi":187.1,"n":10},"4":{"vw":114.8,"p50":46.8,"lo":24.3,"hi":166.6,"n":10},"5":{"vw":113.4,"p50":39.7,"lo":22.3,"hi":154.8,"n":10},"6":{"vw":103.1,"p50":37.2,"lo":19.0,"hi":143.4,"n":10},"7":{"vw":91.1,"p50":35.0,"lo":15.1,"hi":127.2,"n":10},"8":{"vw":76.4,"p50":29.6,"lo":16.0,"hi":106.9,"n":10},"9":{"vw":56.4,"p50":22.2,"lo":13.4,"hi":88.9,"n":10},"10":{"vw":45.6,"p50":20.1,"lo":11.9,"hi":78.1,"n":10}}},"ME03: Perfect Order":{"era":"ME","src":"justtcg_daily","release_date":"2026-03-28","age_days":249,"cards":17,"curve_adj":{"0":{"vw":100.0,"p50":100.0,"lo":100.0,"hi":100.0,"n":17},"1":{"vw":96.0,"p50":84.9,"lo":39.0,"hi":111.5,"n":17},"2":{"vw":108.7,"p50":74.9,"lo":38.1,"hi":125.5,"n":17},"3":{"vw":98.1,"p50":60.7,"lo":26.0,"hi":105.4,"n":17},"4":{"vw":82.7,"p50":57.3,"lo":32.6,"hi":83.2,"n":17},"5":{"vw":75.5,"p50":49.4,"lo":29.1,"hi":78.2,"n":17},"6":{"vw":60.4,"p50":44.7,"lo":27.0,"hi":61.0,"n":17},"7":{"vw":51.3,"p50":40.7,"lo":26.1,"hi":63.9,"n":17},"8":{"vw":44.4,"p50":38.5,"lo":25.5,"hi":51.0,"n":17}},"curve_raw":{"0":{"vw":100.0,"p50":100.0,"n":17},"1":{"vw":90.5,"p50":90.1,"n":17},"2":{"vw":94.9,"p50":85.8,"n":17},"3":{"vw":81.2,"p50":73.3,"n":17},"4":{"vw":68.8,"p50":68.9,"n":17},"5":{"vw":63.4,"p50":58.8,"n":17},"6":{"vw":51.1,"p50":52.8,"n":17},"7":{"vw":45.1,"p50":46.2,"n":17},"8":{"vw":40.5,"p50":42.2,"n":17}},"curve_adj_IR":{"0":{"vw":100.0,"p50":100.0,"lo":100.0,"hi":100.0,"n":11},"1":{"vw":92.0,"p50":82.4,"lo":39.0,"hi":107.6,"n":11},"2":{"vw":102.2,"p50":74.5,"lo":38.1,"hi":118.2,"n":11},"3":{"vw":85.1,"p50":57.2,"lo":26.0,"hi":88.0,"n":11},"4":{"vw":81.2,"p50":57.3,"lo":32.6,"hi":69.9,"n":11},"5":{"vw":75.4,"p50":49.4,"lo":29.1,"hi":76.9,"n":11},"6":{"vw":54.8,"p50":44.7,"lo":27.0,"hi":59.1,"n":11},"7":{"vw":54.2,"p50":43.9,"lo":30.6,"hi":63.9,"n":11},"8":{"vw":45.0,"p50":38.5,"lo":25.6,"hi":50.7,"n":11}},"curve_adj_SIR":{"0":{"vw":100.0,"p50":100.0,"lo":100.0,"hi":100.0,"n":6},"1":{"vw":96.6,"p50":87.6,"lo":62.7,"hi":111.5,"n":6},"2":{"vw":109.6,"p50":79.4,"lo":53.6,"hi":125.5,"n":6},"3":{"vw":100.0,"p50":64.9,"lo":42.3,"hi":105.4,"n":6},"4":{"vw":82.9,"p50":54.8,"lo":39.2,"hi":83.2,"n":6},"5":{"vw":75.6,"p50":48.7,"lo":36.7,"hi":78.2,"n":6},"6":{"vw":61.1,"p50":42.5,"lo":30.0,"hi":61.0,"n":6},"7":{"vw":50.8,"p50":37.0,"lo":26.1,"hi":56.3,"n":6},"8":{"vw":44.3,"p50":35.9,"lo":25.5,"hi":51.0,"n":6}}},"ME04: Chaos Rising":{"era":"ME","src":"justtcg_daily","release_date":"2026-05-23","age_days":193,"cards":17,"curve_adj":{"0":{"vw":100.0,"p50":100.0,"lo":100.0,"hi":100.0,"n":17},"1":{"vw":71.5,"p50":67.0,"lo":43.9,"hi":86.0,"n":17},"2":{"vw":55.6,"p50":46.9,"lo":31.5,"hi":70.0,"n":17},"3":{"vw":47.2,"p50":39.4,"lo":24.7,"hi":64.4,"n":17},"4":{"vw":37.8,"p50":35.1,"lo":19.5,"hi":52.3,"n":17},"5":{"vw":29.2,"p50":27.7,"lo":17.3,"hi":44.8,"n":17},"6":{"vw":23.6,"p50":25.6,"lo":13.0,"hi":39.4,"n":17}},"curve_raw":{"0":{"vw":100.0,"p50":100.0,"n":17},"1":{"vw":67.6,"p50":70.9,"n":17},"2":{"vw":52.6,"p50":49.5,"n":17},"3":{"vw":45.3,"p50":41.1,"n":17},"4":{"vw":36.3,"p50":36.5,"n":17},"5":{"vw":29.3,"p50":27.7,"n":17},"6":{"vw":24.6,"p50":24.7,"n":17}},"curve_adj_IR":{"0":{"vw":100.0,"p50":100.0,"lo":100.0,"hi":100.0,"n":11},"1":{"vw":68.0,"p50":60.9,"lo":43.9,"hi":78.5,"n":11},"2":{"vw":49.3,"p50":45.7,"lo":31.5,"hi":67.1,"n":11},"3":{"vw":39.8,"p50":37.8,"lo":24.7,"hi":49.1,"n":11},"4":{"vw":28.8,"p50":27.6,"lo":19.5,"hi":42.9,"n":11},"5":{"vw":24.4,"p50":27.4,"lo":17.3,"hi":39.0,"n":11},"6":{"vw":18.7,"p50":23.0,"lo":13.0,"hi":34.8,"n":11}},"curve_adj_SIR":{"0":{"vw":100.0,"p50":100.0,"lo":100.0,"hi":100.0,"n":6},"1":{"vw":72.1,"p50":67.8,"lo":58.7,"hi":86.0,"n":6},"2":{"vw":56.6,"p50":50.8,"lo":46.9,"hi":70.0,"n":6},"3":{"vw":48.4,"p50":47.4,"lo":39.0,"hi":64.4,"n":6},"4":{"vw":39.2,"p50":37.4,"lo":32.2,"hi":52.3,"n":6},"5":{"vw":30.0,"p50":35.8,"lo":25.0,"hi":44.8,"n":6},"6":{"vw":24.4,"p50":30.0,"lo":22.3,"hi":39.4,"n":6}}},"ME05: Pitch Black":{"era":"ME","src":"justtcg_daily","release_date":"2026-07-18","age_days":137,"cards":17,"curve_adj":{"0":{"vw":100.0,"p50":100.0,"lo":100.0,"hi":100.0,"n":17},"1":{"vw":81.6,"p50":80.8,"lo":60.6,"hi":127.6,"n":17},"2":{"vw":67.7,"p50":51.9,"lo":34.6,"hi":106.4,"n":17},"3":{"vw":48.4,"p50":43.2,"lo":28.5,"hi":90.5,"n":17},"4":{"vw":44.3,"p50":48.4,"lo":27.6,"hi":80.9,"n":17}},"curve_raw":{"0":{"vw":100.0,"p50":100.0,"n":17},"1":{"vw":82.6,"p50":79.8,"n":17},"2":{"vw":68.8,"p50":51.1,"n":17},"3":{"vw":51.2,"p50":40.8,"n":17},"4":{"vw":48.4,"p50":44.3,"n":17}},"curve_adj_IR":{"0":{"vw":100.0,"p50":100.0,"lo":100.0,"hi":100.0,"n":11},"1":{"vw":71.4,"p50":72.6,"lo":60.6,"hi":94.7,"n":11},"2":{"vw":43.4,"p50":44.5,"lo":34.6,"hi":62.6,"n":11},"3":{"vw":32.2,"p50":34.8,"lo":28.5,"hi":61.8,"n":11},"4":{"vw":29.4,"p50":39.0,"lo":27.6,"hi":64.8,"n":11}},"curve_adj_SIR":{"0":{"vw":100.0,"p50":100.0,"lo":100.0,"hi":100.0,"n":6},"1":{"vw":82.9,"p50":91.4,"lo":72.6,"hi":127.6,"n":6},"2":{"vw":70.9,"p50":76.6,"lo":64.9,"hi":106.4,"n":6},"3":{"vw":50.5,"p50":62.6,"lo":48.5,"hi":90.5,"n":6},"4":{"vw":46.3,"p50":59.4,"lo":48.4,"hi":80.9,"n":6}}},"ME: 30th Celebration":{"era":"ME","src":"justtcg_daily","release_date":"2026-09-17","age_days":76,"cards":28,"curve_adj":{"0":{"vw":100.0,"p50":100.0,"lo":100.0,"hi":100.0,"n":28},"1":{"vw":40.5,"p50":42.7,"lo":22.9,"hi":68.8,"n":28},"2":{"vw":24.8,"p50":24.6,"lo":12.1,"hi":42.4,"n":28}},"curve_raw":{"0":{"vw":100.0,"p50":100.0,"n":28},"1":{"vw":42.2,"p50":41.0,"n":28},"2":{"vw":26.7,"p50":22.8,"n":28}},"curve_adj_IR":{"0":{"vw":100.0,"p50":100.0,"lo":100.0,"hi":100.0,"n":18},"1":{"vw":30.4,"p50":40.1,"lo":22.9,"hi":56.7,"n":18},"2":{"vw":14.4,"p50":18.7,"lo":12.1,"hi":36.2,"n":18}},"curve_adj_SIR":{"0":{"vw":100.0,"p50":100.0,"lo":100.0,"hi":100.0,"n":10},"1":{"vw":43.1,"p50":47.3,"lo":40.6,"hi":68.8,"n":10},"2":{"vw":27.4,"p50":30.7,"lo":27.9,"hi":42.4,"n":10}}},"ME06: Delta Reign":{"era":"ME","src":"justtcg_daily","release_date":"2026-11-07","age_days":25,"cards":20,"curve_adj":{"0":{"vw":100.0,"p50":100.0,"lo":100.0,"hi":100.0,"n":20}},"curve_raw":{"0":{"vw":100.0,"p50":100.0,"n":20}},"curve_adj_IR":{"0":{"vw":100.0,"p50":100.0,"lo":100.0,"hi":100.0,"n":14}},"curve_adj_SIR":{"0":{"vw":100.0,"p50":100.0,"lo":100.0,"hi":100.0,"n":6}}},"SV01: Scarlet & Violet Base Set":{"era":"SV","release_date":"2023-04-01","age_days":1341,"cards":34,"curve_raw":{"0":{"vw":100.0,"p50":100.0,"n":34},"1":{"vw":91.5,"p50":106.7,"n":34},"2":{"vw":84.3,"p50":99.7,"n":34},"3":{"vw":72.7,"p50":88.1,"n":34},"4":{"vw":68.7,"p50":80.9,"n":34},"5":{"vw":67.3,"p50":87.9,"n":34},"6":{"vw":59.0,"p50":75.7,"n":34},"7":{"vw":59.4,"p50":81.6,"n":34},"8":{"vw":58.0,"p50":74.5,"n":34},"9":{"vw":60.4,"p50":83.8,"n":34},"10":{"vw":57.7,"p50":72.2,"n":34},"11":{"vw":57.1,"p50":75.7,"n":34},"12":{"vw":54.4,"p50":70.6,"n":34}},"curve_adj":{"0":{"vw":100.0,"p50":100.0,"n":34},"1":{"vw":91.5,"p50":106.7,"n":34},"2":{"vw":84.3,"p50":99.7,"n":34},"3":{"vw":72.7,"p50":88.1,"n":34},"4":{"vw":68.7,"p50":80.9,"n":34},"5":{"vw":67.3,"p50":87.9,"n":34},"6":{"vw":59.0,"p50":75.7,"n":34},"7":{"vw":59.4,"p50":81.6,"n":34},"8":{"vw":58.0,"p50":74.5,"n":34},"9":{"vw":58.9,"p50":81.8,"n":34},"10":{"vw":62.0,"p50":77.5,"n":34},"11":{"vw":61.4,"p50":81.3,"n":34},"12":{"vw":60.2,"p50":78.3,"n":34}},"src":"pc_monthly","bottom_day":244.0,"n_bottoms":28},"SV02: Paldea Evolved":{"era":"SV","release_date":"2023-06-01","age_days":1280,"cards":51,"curve_raw":{"0":{"vw":100.0,"p50":100.0,"n":51},"1":{"vw":85.5,"p50":93.8,"n":51},"2":{"vw":84.4,"p50":94.4,"n":51},"3":{"vw":84.5,"p50":94.8,"n":51},"4":{"vw":82.0,"p50":93.9,"n":51},"5":{"vw":77.4,"p50":90.6,"n":51},"6":{"vw":75.7,"p50":87.4,"n":51},"7":{"vw":76.6,"p50":91.1,"n":51},"8":{"vw":71.7,"p50":86.4,"n":51},"9":{"vw":72.6,"p50":90.7,"n":51},"10":{"vw":75.5,"p50":84.0,"n":51},"11":{"vw":85.8,"p50":92.2,"n":51},"12":{"vw":99.6,"p50":88.4,"n":51}},"curve_adj":{"0":{"vw":100.0,"p50":100.0,"n":51},"1":{"vw":85.5,"p50":93.8,"n":51},"2":{"vw":84.4,"p50":94.4,"n":51},"3":{"vw":84.5,"p50":94.8,"n":51},"4":{"vw":82.0,"p50":93.9,"n":51},"5":{"vw":77.4,"p50":90.6,"n":51},"6":{"vw":75.7,"p50":87.4,"n":51},"7":{"vw":74.7,"p50":88.8,"n":51},"8":{"vw":77.0,"p50":92.9,"n":51},"9":{"vw":78.0,"p50":97.4,"n":51},"10":{"vw":83.6,"p50":93.1,"n":51},"11":{"vw":86.6,"p50":93.1,"n":51},"12":{"vw":99.4,"p50":88.3,"n":51}},"src":"pc_monthly","bottom_day":245.0,"n_bottoms":47},"SV03: Obsidian Flames":{"era":"SV","release_date":"2023-08-01","age_days":1219,"cards":18,"curve_raw":{"0":{"vw":100.0,"p50":100.0,"n":18},"1":{"vw":73.2,"p50":72.3,"n":18},"2":{"vw":72.7,"p50":73.6,"n":18},"3":{"vw":63.4,"p50":74.4,"n":18},"4":{"vw":60.8,"p50":66.5,"n":18},"5":{"vw":56.7,"p50":66.3,"n":18},"6":{"vw":56.1,"p50":63.3,"n":18},"7":{"vw":52.8,"p50":62.7,"n":18},"8":{"vw":56.8,"p50":67.8,"n":18},"9":{"vw":60.8,"p50":77.9,"n":18},"10":{"vw":61.0,"p50":70.7,"n":18},"11":{"vw":56.0,"p50":67.3,"n":18},"12":{"vw":56.0,"p50":66.2,"n":18}},"curve_adj":{"0":{"vw":100.0,"p50":100.0,"n":18},"1":{"vw":73.2,"p50":72.3,"n":18},"2":{"vw":72.7,"p50":73.6,"n":18},"3":{"vw":63.4,"p50":74.4,"n":18},"4":{"vw":60.8,"p50":66.5,"n":18},"5":{"vw":55.3,"p50":64.7,"n":18},"6":{"vw":60.2,"p50":68.0,"n":18},"7":{"vw":56.7,"p50":67.4,"n":18},"8":{"vw":62.9,"p50":75.1,"n":18},"9":{"vw":61.4,"p50":78.6,"n":18},"10":{"vw":60.9,"p50":70.6,"n":18},"11":{"vw":55.7,"p50":66.9,"n":18},"12":{"vw":58.9,"p50":69.6,"n":18}},"src":"pc_monthly","bottom_day":198.5,"n_bottoms":16},"SV: Scarlet & Violet 151":{"era":"SV","release_date":"2023-10-01","age_days":1158,"cards":23,"curve_raw":{"0":{"vw":100.0,"p50":100.0,"n":23},"1":{"vw":101.4,"p50":102.2,"n":23},"2":{"vw":89.8,"p50":86.9,"n":23},"3":{"vw":89.6,"p50":86.1,"n":23},"4":{"vw":84.4,"p50":83.3,"n":23},"5":{"vw":84.2,"p50":87.9,"n":23},"6":{"vw":81.9,"p50":81.3,"n":23},"7":{"vw":86.0,"p50":82.3,"n":23},"8":{"vw":88.3,"p50":86.6,"n":23},"9":{"vw":87.8,"p50":88.6,"n":23},"10":{"vw":86.9,"p50":84.6,"n":23},"11":{"vw":95.1,"p50":93.9,"n":23},"12":{"vw":132.1,"p50":116.1,"n":23}},"curve_adj":{"0":{"vw":100.0,"p50":100.0,"n":23},"1":{"vw":101.4,"p50":102.2,"n":23},"2":{"vw":89.8,"p50":86.9,"n":23},"3":{"vw":87.4,"p50":84.0,"n":23},"4":{"vw":90.7,"p50":89.5,"n":23},"5":{"vw":90.4,"p50":94.4,"n":23},"6":{"vw":90.7,"p50":90.1,"n":23},"7":{"vw":86.8,"p50":83.1,"n":23},"8":{"vw":88.2,"p50":86.4,"n":23},"9":{"vw":87.3,"p50":88.2,"n":23},"10":{"vw":91.4,"p50":89.0,"n":23},"11":{"vw":95.6,"p50":94.4,"n":23},"12":{"vw":130.4,"p50":114.7,"n":23}},"src":"pc_monthly","bottom_day":183.0,"n_bottoms":23},"SV04: Paradox Rift":{"era":"SV","release_date":"2023-11-01","age_days":1127,"cards":49,"curve_raw":{"0":{"vw":100.0,"p50":100.0,"n":49},"1":{"vw":93.2,"p50":92.0,"n":49},"2":{"vw":93.5,"p50":92.6,"n":49},"3":{"vw":83.3,"p50":84.4,"n":49},"4":{"vw":77.4,"p50":79.4,"n":49},"5":{"vw":80.6,"p50":83.9,"n":49},"6":{"vw":85.3,"p50":89.1,"n":49},"7":{"vw":93.8,"p50":92.2,"n":49},"8":{"vw":89.3,"p50":93.2,"n":49},"9":{"vw":81.3,"p50":88.6,"n":49},"10":{"vw":81.1,"p50":87.5,"n":49},"11":{"vw":81.3,"p50":94.9,"n":49},"12":{"vw":82.3,"p50":96.7,"n":49}},"curve_adj":{"0":{"vw":100.0,"p50":100.0,"n":49},"1":{"vw":93.2,"p50":92.0,"n":49},"2":{"vw":91.2,"p50":90.4,"n":49},"3":{"vw":89.4,"p50":90.7,"n":49},"4":{"vw":83.2,"p50":85.3,"n":49},"5":{"vw":89.3,"p50":93.0,"n":49},"6":{"vw":86.1,"p50":89.9,"n":49},"7":{"vw":93.7,"p50":92.1,"n":49},"8":{"vw":88.9,"p50":92.7,"n":49},"9":{"vw":85.5,"p50":93.1,"n":49},"10":{"vw":81.5,"p50":88.0,"n":49},"11":{"vw":80.3,"p50":93.8,"n":49},"12":{"vw":80.0,"p50":94.0,"n":49}},"src":"pc_monthly","bottom_day":121.0,"n_bottoms":41},"SV: Paldean Fates":{"era":"SV","release_date":"2024-02-01","age_days":1035,"cards":11,"curve_raw":{"0":{"vw":100.0,"p50":100.0,"n":11},"1":{"vw":85.5,"p50":80.2,"n":11},"2":{"vw":86.5,"p50":83.7,"n":11},"3":{"vw":81.1,"p50":77.2,"n":11},"4":{"vw":83.2,"p50":81.2,"n":11},"5":{"vw":81.8,"p50":85.1,"n":11},"6":{"vw":79.9,"p50":74.5,"n":11},"7":{"vw":79.6,"p50":81.8,"n":11},"8":{"vw":83.6,"p50":88.0,"n":11},"9":{"vw":115.5,"p50":76.5,"n":11},"10":{"vw":136.3,"p50":72.2,"n":11},"11":{"vw":168.1,"p50":103.5,"n":11},"12":{"vw":190.3,"p50":106.5,"n":11}},"curve_adj":{"0":{"vw":100.0,"p50":100.0,"n":11},"1":{"vw":85.5,"p50":80.2,"n":11},"2":{"vw":89.3,"p50":86.3,"n":11},"3":{"vw":76.2,"p50":72.5,"n":11},"4":{"vw":77.4,"p50":75.5,"n":11},"5":{"vw":75.7,"p50":78.8,"n":11},"6":{"vw":78.2,"p50":72.9,"n":11},"7":{"vw":74.4,"p50":76.5,"n":11},"8":{"vw":76.9,"p50":80.9,"n":11},"9":{"vw":104.5,"p50":69.2,"n":11},"10":{"vw":119.1,"p50":63.1,"n":11},"11":{"vw":122.8,"p50":75.7,"n":11},"12":{"vw":120.2,"p50":67.3,"n":11}},"src":"pc_monthly","bottom_day":243.0,"n_bottoms":11},"SV05: Temporal Forces":{"era":"SV","release_date":"2024-04-01","age_days":975,"cards":32,"curve_raw":{"0":{"vw":100.0,"p50":100.0,"n":32},"1":{"vw":94.2,"p50":102.0,"n":32},"2":{"vw":95.5,"p50":96.4,"n":32},"3":{"vw":87.4,"p50":97.9,"n":32},"4":{"vw":83.3,"p50":101.1,"n":32},"5":{"vw":85.3,"p50":108.1,"n":32},"6":{"vw":84.0,"p50":111.5,"n":32},"7":{"vw":85.3,"p50":106.3,"n":32},"8":{"vw":98.4,"p50":114.8,"n":32},"9":{"vw":111.0,"p50":150.8,"n":32},"10":{"vw":130.6,"p50":204.4,"n":32},"11":{"vw":127.0,"p50":230.1,"n":32},"12":{"vw":117.1,"p50":201.8,"n":32}},"curve_adj":{"0":{"vw":100.0,"p50":100.0,"n":32},"1":{"vw":85.8,"p50":92.9,"n":32},"2":{"vw":86.1,"p50":86.9,"n":32},"3":{"vw":78.5,"p50":87.9,"n":32},"4":{"vw":79.0,"p50":96.0,"n":32},"5":{"vw":77.3,"p50":98.1,"n":32},"6":{"vw":74.9,"p50":99.4,"n":32},"7":{"vw":74.8,"p50":93.2,"n":32},"8":{"vw":83.3,"p50":97.3,"n":32},"9":{"vw":78.6,"p50":106.8,"n":32},"10":{"vw":80.0,"p50":125.2,"n":32},"11":{"vw":76.1,"p50":138.0,"n":32},"12":{"vw":75.4,"p50":129.9,"n":32}},"src":"pc_monthly","bottom_day":61.0,"n_bottoms":31},"SV06: Twilight Masquerade":{"era":"SV","release_date":"2024-06-01","age_days":914,"cards":32,"curve_raw":{"0":{"vw":100.0,"p50":100.0,"n":32},"1":{"vw":105.4,"p50":93.1,"n":32},"2":{"vw":98.0,"p50":86.9,"n":32},"3":{"vw":96.5,"p50":96.2,"n":32},"4":{"vw":95.1,"p50":91.7,"n":32},"5":{"vw":97.7,"p50":90.6,"n":32},"6":{"vw":98.9,"p50":91.8,"n":32},"7":{"vw":112.3,"p50":110.6,"n":32},"8":{"vw":117.2,"p50":143.8,"n":32},"9":{"vw":119.9,"p50":156.6,"n":32},"10":{"vw":110.3,"p50":141.5,"n":32},"11":{"vw":106.0,"p50":132.5,"n":32},"12":{"vw":100.7,"p50":127.9,"n":32}},"curve_adj":{"0":{"vw":100.0,"p50":100.0,"n":32},"1":{"vw":105.0,"p50":92.7,"n":32},"2":{"vw":103.2,"p50":91.5,"n":32},"3":{"vw":97.1,"p50":96.8,"n":32},"4":{"vw":94.0,"p50":90.6,"n":32},"5":{"vw":95.1,"p50":88.2,"n":32},"6":{"vw":93.0,"p50":86.3,"n":32},"7":{"vw":88.3,"p50":87.0,"n":32},"8":{"vw":79.7,"p50":97.8,"n":32},"9":{"vw":79.8,"p50":104.2,"n":32},"10":{"vw":78.7,"p50":101.1,"n":32},"11":{"vw":79.1,"p50":98.9,"n":32},"12":{"vw":79.9,"p50":101.5,"n":32}},"src":"pc_monthly","bottom_day":61.0,"n_bottoms":25},"SV: Shrouded Fable":{"era":"SV","release_date":"2024-08-01","age_days":853,"cards":20,"curve_raw":{"0":{"vw":100.0,"p50":100.0,"n":20},"1":{"vw":89.1,"p50":93.0,"n":20},"2":{"vw":83.0,"p50":84.6,"n":20},"3":{"vw":81.0,"p50":86.4,"n":20},"4":{"vw":80.7,"p50":91.7,"n":20},"5":{"vw":90.1,"p50":103.6,"n":20},"6":{"vw":114.5,"p50":147.0,"n":20},"7":{"vw":105.1,"p50":132.7,"n":20},"8":{"vw":99.0,"p50":129.4,"n":20},"9":{"vw":94.5,"p50":120.8,"n":20},"10":{"vw":87.7,"p50":112.5,"n":20},"11":{"vw":86.6,"p50":111.8,"n":20},"12":{"vw":85.3,"p50":108.9,"n":20}},"curve_adj":{"0":{"vw":100.0,"p50":100.0,"n":20},"1":{"vw":85.1,"p50":88.8,"n":20},"2":{"vw":77.9,"p50":79.4,"n":20},"3":{"vw":74.9,"p50":79.9,"n":20},"4":{"vw":72.0,"p50":81.9,"n":20},"5":{"vw":67.2,"p50":77.3,"n":20},"6":{"vw":73.9,"p50":94.9,"n":20},"7":{"vw":66.4,"p50":83.8,"n":20},"8":{"vw":67.2,"p50":87.7,"n":20},"9":{"vw":67.0,"p50":85.6,"n":20},"10":{"vw":66.1,"p50":84.8,"n":20},"11":{"vw":65.3,"p50":84.2,"n":20},"12":{"vw":64.3,"p50":82.1,"n":20}},"src":"pc_monthly","bottom_day":61.0,"n_bottoms":16},"SV07: Stellar Crown":{"era":"SV","release_date":"2024-09-01","age_days":822,"cards":19,"curve_raw":{"0":{"vw":100.0,"p50":100.0,"n":19},"1":{"vw":89.8,"p50":94.2,"n":19},"2":{"vw":78.9,"p50":88.4,"n":19},"3":{"vw":78.8,"p50":98.7,"n":19},"4":{"vw":91.4,"p50":101.6,"n":19},"5":{"vw":97.8,"p50":133.3,"n":19},"6":{"vw":89.2,"p50":127.6,"n":19},"7":{"vw":82.2,"p50":121.2,"n":19},"8":{"vw":77.6,"p50":116.8,"n":19},"9":{"vw":71.1,"p50":105.9,"n":19},"10":{"vw":70.8,"p50":119.0,"n":19},"11":{"vw":68.9,"p50":103.4,"n":19},"12":{"vw":75.9,"p50":108.2,"n":19}},"curve_adj":{"0":{"vw":100.0,"p50":100.0,"n":19},"1":{"vw":88.3,"p50":92.6,"n":19},"2":{"vw":76.3,"p50":85.5,"n":19},"3":{"vw":73.6,"p50":92.3,"n":19},"4":{"vw":71.4,"p50":79.4,"n":19},"5":{"vw":66.1,"p50":90.1,"n":19},"6":{"vw":59.0,"p50":84.4,"n":19},"7":{"vw":58.4,"p50":86.0,"n":19},"8":{"vw":57.6,"p50":86.6,"n":19},"9":{"vw":56.1,"p50":83.6,"n":19},"10":{"vw":55.9,"p50":93.9,"n":19},"11":{"vw":54.3,"p50":81.6,"n":19},"12":{"vw":58.0,"p50":82.7,"n":19}},"src":"pc_monthly","bottom_day":45.5,"n_bottoms":14},"SV08: Surging Sparks":{"era":"SV","release_date":"2024-11-01","age_days":761,"cards":34,"curve_raw":{"0":{"vw":100.0,"p50":100.0,"n":34},"1":{"vw":100.7,"p50":95.6,"n":34},"2":{"vw":104.9,"p50":114.3,"n":34},"3":{"vw":105.0,"p50":130.4,"n":34},"4":{"vw":96.3,"p50":114.3,"n":34},"5":{"vw":83.8,"p50":105.8,"n":34},"6":{"vw":77.3,"p50":100.5,"n":34},"7":{"vw":70.2,"p50":94.9,"n":34},"8":{"vw":67.6,"p50":87.4,"n":34},"9":{"vw":67.6,"p50":86.7,"n":34},"10":{"vw":73.7,"p50":87.9,"n":34},"11":{"vw":75.1,"p50":88.4,"n":34},"12":{"vw":66.5,"p50":79.8,"n":34}},"curve_adj":{"0":{"vw":100.0,"p50":100.0,"n":34},"1":{"vw":97.3,"p50":92.3,"n":34},"2":{"vw":84.7,"p50":92.3,"n":34},"3":{"vw":73.3,"p50":91.0,"n":34},"4":{"vw":65.8,"p50":78.1,"n":34},"5":{"vw":61.5,"p50":77.6,"n":34},"6":{"vw":59.3,"p50":77.0,"n":34},"7":{"vw":57.2,"p50":77.3,"n":34},"8":{"vw":55.1,"p50":71.2,"n":34},"9":{"vw":55.1,"p50":70.6,"n":34},"10":{"vw":58.2,"p50":69.4,"n":34},"11":{"vw":58.2,"p50":68.5,"n":34},"12":{"vw":55.7,"p50":67.0,"n":34}},"src":"pc_monthly","bottom_day":30.0,"n_bottoms":14},"SV: Prismatic Evolutions":{"era":"SV","release_date":"2025-02-01","age_days":669,"cards":32,"curve_raw":{"0":{"vw":100.0,"p50":100.0,"n":32},"1":{"vw":101.4,"p50":108.6,"n":32},"2":{"vw":99.2,"p50":105.9,"n":32},"3":{"vw":88.5,"p50":96.3,"n":32},"4":{"vw":75.5,"p50":79.9,"n":32},"5":{"vw":66.4,"p50":73.1,"n":32},"6":{"vw":63.2,"p50":69.1,"n":32},"7":{"vw":65.7,"p50":67.8,"n":32},"8":{"vw":72.2,"p50":66.6,"n":32},"9":{"vw":67.4,"p50":62.0,"n":32},"10":{"vw":63.8,"p50":60.2,"n":32},"11":{"vw":63.7,"p50":60.0,"n":32},"12":{"vw":64.0,"p50":58.7,"n":32}},"curve_adj":{"0":{"vw":100.0,"p50":100.0,"n":32},"1":{"vw":99.3,"p50":106.3,"n":32},"2":{"vw":104.3,"p50":111.3,"n":32},"3":{"vw":97.2,"p50":105.7,"n":32},"4":{"vw":88.1,"p50":93.3,"n":32},"5":{"vw":77.5,"p50":85.4,"n":32},"6":{"vw":73.8,"p50":80.7,"n":32},"7":{"vw":74.3,"p50":76.7,"n":32},"8":{"vw":80.1,"p50":73.9,"n":32},"9":{"vw":80.9,"p50":74.5,"n":32},"10":{"vw":76.8,"p50":72.5,"n":32},"11":{"vw":76.1,"p50":71.7,"n":32},"12":{"vw":74.3,"p50":68.1,"n":32}},"src":"pc_monthly","bottom_day":181.0,"n_bottoms":7},"SV09: Journey Together":{"era":"SV","release_date":"2025-04-01","age_days":610,"cards":17,"curve_raw":{"0":{"vw":100.0,"p50":100.0,"n":17},"1":{"vw":87.3,"p50":86.4,"n":17},"2":{"vw":74.1,"p50":73.8,"n":17},"3":{"vw":69.0,"p50":65.7,"n":17},"4":{"vw":67.9,"p50":66.3,"n":17},"5":{"vw":71.3,"p50":68.9,"n":17},"6":{"vw":70.8,"p50":65.6,"n":17},"7":{"vw":63.6,"p50":60.0,"n":17},"8":{"vw":59.5,"p50":51.3,"n":17},"9":{"vw":58.1,"p50":52.9,"n":17},"10":{"vw":55.4,"p50":51.8,"n":17},"11":{"vw":57.2,"p50":53.6,"n":17},"12":{"vw":60.8,"p50":57.3,"n":17}},"curve_adj":{"0":{"vw":100.0,"p50":100.0,"n":17},"1":{"vw":91.3,"p50":90.3,"n":17},"2":{"vw":82.4,"p50":82.0,"n":17},"3":{"vw":76.7,"p50":73.0,"n":17},"4":{"vw":75.4,"p50":73.7,"n":17},"5":{"vw":76.8,"p50":74.2,"n":17},"6":{"vw":74.8,"p50":69.2,"n":17},"7":{"vw":72.7,"p50":68.6,"n":17},"8":{"vw":68.2,"p50":58.8,"n":17},"9":{"vw":66.1,"p50":60.2,"n":17},"10":{"vw":61.2,"p50":57.3,"n":17},"11":{"vw":58.5,"p50":54.9,"n":17},"12":{"vw":57.1,"p50":53.8,"n":17}},"src":"pc_monthly","bottom_day":306.0,"n_bottoms":11},"SV: Black Bolt":{"era":"SV","release_date":"2025-08-01","age_days":488,"cards":76,"curve_raw":{"0":{"vw":100.0,"p50":100.0,"n":76},"1":{"vw":101.7,"p50":99.9,"n":76},"2":{"vw":109.9,"p50":104.3,"n":76},"3":{"vw":101.1,"p50":97.7,"n":76},"4":{"vw":96.8,"p50":99.1,"n":76},"5":{"vw":96.9,"p50":100.0,"n":76},"6":{"vw":96.3,"p50":99.2,"n":76},"7":{"vw":100.9,"p50":101.9,"n":76},"8":{"vw":111.2,"p50":114.5,"n":76},"9":{"vw":129.0,"p50":125.6,"n":76},"10":{"vw":152.2,"p50":156.0,"n":76},"11":{"vw":160.9,"p50":169.8,"n":76},"12":{"vw":156.4,"p50":168.4,"n":76}},"curve_adj":{"0":{"vw":100.0,"p50":100.0,"n":76},"1":{"vw":98.5,"p50":96.8,"n":76},"2":{"vw":104.4,"p50":99.1,"n":76},"3":{"vw":104.0,"p50":100.5,"n":76},"4":{"vw":99.9,"p50":102.2,"n":76},"5":{"vw":99.2,"p50":102.4,"n":76},"6":{"vw":95.7,"p50":98.6,"n":76},"7":{"vw":92.9,"p50":93.8,"n":76},"8":{"vw":93.9,"p50":96.7,"n":76},"9":{"vw":99.2,"p50":96.5,"n":76},"10":{"vw":107.6,"p50":110.4,"n":76},"11":{"vw":113.0,"p50":119.3,"n":76},"12":{"vw":112.0,"p50":120.5,"n":76}},"src":"pc_monthly","bottom_day":92.0,"n_bottoms":75},"SV: White Flare":{"era":"SV","release_date":"2025-08-01","age_days":488,"cards":77,"curve_raw":{"0":{"vw":100.0,"p50":100.0,"n":77},"1":{"vw":98.1,"p50":97.5,"n":77},"2":{"vw":106.2,"p50":102.7,"n":77},"3":{"vw":100.6,"p50":97.3,"n":77},"4":{"vw":101.4,"p50":98.7,"n":77},"5":{"vw":96.7,"p50":96.7,"n":77},"6":{"vw":96.9,"p50":96.8,"n":77},"7":{"vw":102.5,"p50":104.8,"n":77},"8":{"vw":110.3,"p50":111.4,"n":77},"9":{"vw":130.8,"p50":126.4,"n":77},"10":{"vw":149.2,"p50":155.6,"n":77},"11":{"vw":159.4,"p50":168.7,"n":77},"12":{"vw":156.7,"p50":169.3,"n":77}},"curve_adj":{"0":{"vw":100.0,"p50":100.0,"n":77},"1":{"vw":95.1,"p50":94.5,"n":77},"2":{"vw":100.9,"p50":97.6,"n":77},"3":{"vw":103.5,"p50":100.2,"n":77},"4":{"vw":104.5,"p50":101.8,"n":77},"5":{"vw":99.0,"p50":99.0,"n":77},"6":{"vw":96.4,"p50":96.2,"n":77},"7":{"vw":94.4,"p50":96.5,"n":77},"8":{"vw":93.1,"p50":94.1,"n":77},"9":{"vw":100.6,"p50":97.1,"n":77},"10":{"vw":105.5,"p50":110.0,"n":77},"11":{"vw":112.0,"p50":118.5,"n":77},"12":{"vw":112.2,"p50":121.2,"n":77}},"src":"pc_monthly","bottom_day":92.0,"n_bottoms":77},"Celebrations":{"era":"SWSH","release_date":"2021-10-01","age_days":1888,"cards":6,"curve_raw":{"0":{"vw":100.0,"p50":100.0,"n":6},"1":{"vw":85.2,"p50":84.9,"n":6},"2":{"vw":79.4,"p50":78.6,"n":6},"3":{"vw":75.9,"p50":80.2,"n":6},"4":{"vw":78.0,"p50":77.4,"n":6},"5":{"vw":67.2,"p50":69.1,"n":6},"6":{"vw":73.8,"p50":77.3,"n":6},"7":{"vw":66.5,"p50":78.2,"n":6},"8":{"vw":68.2,"p50":83.2,"n":6},"9":{"vw":64.2,"p50":86.3,"n":6},"10":{"vw":69.7,"p50":79.9,"n":6},"11":{"vw":60.9,"p50":79.3,"n":6},"12":{"vw":65.5,"p50":74.3,"n":6}},"curve_adj":{"0":{"vw":100.0,"p50":100.0,"n":6},"1":{"vw":91.5,"p50":91.2,"n":6},"2":{"vw":85.4,"p50":84.5,"n":6},"3":{"vw":81.0,"p50":85.5,"n":6},"4":{"vw":86.0,"p50":85.3,"n":6},"5":{"vw":74.1,"p50":76.1,"n":6},"6":{"vw":82.5,"p50":86.4,"n":6},"7":{"vw":69.2,"p50":81.4,"n":6},"8":{"vw":74.0,"p50":90.2,"n":6},"9":{"vw":73.0,"p50":98.2,"n":6},"10":{"vw":80.5,"p50":92.3,"n":6},"11":{"vw":70.8,"p50":92.1,"n":6},"12":{"vw":74.1,"p50":84.1,"n":6}},"src":"pc_monthly","bottom_day":167.5,"n_bottoms":6},"Pokemon GO":{"era":"SWSH","release_date":"2022-07-01","age_days":1615,"cards":24,"curve_raw":{"0":{"vw":100.0,"p50":100.0,"n":24},"1":{"vw":94.7,"p50":89.8,"n":24},"2":{"vw":85.9,"p50":86.0,"n":24},"3":{"vw":82.0,"p50":82.8,"n":24},"4":{"vw":79.1,"p50":79.6,"n":24},"5":{"vw":83.1,"p50":83.4,"n":24},"6":{"vw":84.0,"p50":85.4,"n":24},"7":{"vw":71.6,"p50":71.2,"n":24},"8":{"vw":68.4,"p50":71.1,"n":24},"9":{"vw":67.2,"p50":70.0,"n":24},"10":{"vw":65.4,"p50":62.8,"n":24},"11":{"vw":59.0,"p50":60.6,"n":24},"12":{"vw":56.1,"p50":64.3,"n":24}},"curve_adj":{"0":{"vw":100.0,"p50":100.0,"n":24},"1":{"vw":96.1,"p50":91.1,"n":24},"2":{"vw":87.7,"p50":87.8,"n":24},"3":{"vw":81.5,"p50":82.3,"n":24},"4":{"vw":80.5,"p50":81.0,"n":24},"5":{"vw":85.8,"p50":86.1,"n":24},"6":{"vw":81.6,"p50":82.9,"n":24},"7":{"vw":71.1,"p50":70.7,"n":24},"8":{"vw":69.4,"p50":72.2,"n":24},"9":{"vw":70.1,"p50":73.1,"n":24},"10":{"vw":68.4,"p50":65.7,"n":24},"11":{"vw":63.1,"p50":64.8,"n":24},"12":{"vw":62.3,"p50":71.4,"n":24}},"src":"pc_monthly","bottom_day":304.0,"n_bottoms":16},"Shining Fates":{"era":"SWSH","release_date":"2021-03-01","age_days":2102,"cards":8,"curve_raw":{"0":{"vw":100.0,"p50":100.0,"n":8},"1":{"vw":84.1,"p50":84.2,"n":8},"2":{"vw":58.3,"p50":53.5,"n":8},"3":{"vw":46.3,"p50":49.0,"n":8},"4":{"vw":40.2,"p50":46.2,"n":8},"5":{"vw":39.8,"p50":39.0,"n":8},"6":{"vw":37.2,"p50":34.7,"n":8},"7":{"vw":40.9,"p50":46.3,"n":8},"8":{"vw":33.1,"p50":42.2,"n":8},"9":{"vw":35.4,"p50":39.0,"n":8},"10":{"vw":35.2,"p50":40.8,"n":8},"11":{"vw":32.1,"p50":34.9,"n":8},"12":{"vw":35.4,"p50":47.4,"n":8}},"curve_adj":{"0":{"vw":100.0,"p50":100.0,"n":8},"1":{"vw":84.1,"p50":84.2,"n":8},"2":{"vw":58.3,"p50":53.5,"n":8},"3":{"vw":45.9,"p50":48.6,"n":8},"4":{"vw":40.2,"p50":46.2,"n":8},"5":{"vw":42.6,"p50":41.8,"n":8},"6":{"vw":43.2,"p50":40.4,"n":8},"7":{"vw":47.1,"p50":53.2,"n":8},"8":{"vw":40.9,"p50":52.1,"n":8},"9":{"vw":43.8,"p50":48.3,"n":8},"10":{"vw":43.1,"p50":50.0,"n":8},"11":{"vw":40.6,"p50":44.3,"n":8},"12":{"vw":44.8,"p50":60.1,"n":8}},"src":"pc_monthly","bottom_day":184.0,"n_bottoms":6},"SWSH: Crown Zenith":{"era":"SWSH","release_date":"2023-02-01","age_days":1400,"cards":19,"curve_raw":{"0":{"vw":100.0,"p50":100.0,"n":19},"1":{"vw":85.2,"p50":90.2,"n":19},"2":{"vw":74.7,"p50":80.8,"n":19},"3":{"vw":74.9,"p50":79.9,"n":19},"4":{"vw":71.7,"p50":70.5,"n":19},"5":{"vw":71.1,"p50":78.2,"n":19},"6":{"vw":71.0,"p50":73.5,"n":19},"7":{"vw":67.2,"p50":75.1,"n":19},"8":{"vw":65.7,"p50":75.2,"n":19},"9":{"vw":57.3,"p50":71.9,"n":19},"10":{"vw":60.7,"p50":67.1,"n":19},"11":{"vw":56.3,"p50":69.2,"n":19},"12":{"vw":56.1,"p50":64.9,"n":19}},"curve_adj":{"0":{"vw":100.0,"p50":100.0,"n":19},"1":{"vw":87.1,"p50":92.3,"n":19},"2":{"vw":78.5,"p50":84.9,"n":19},"3":{"vw":78.9,"p50":84.1,"n":19},"4":{"vw":77.2,"p50":75.9,"n":19},"5":{"vw":79.5,"p50":87.4,"n":19},"6":{"vw":81.2,"p50":84.0,"n":19},"7":{"vw":78.0,"p50":87.1,"n":19},"8":{"vw":79.3,"p50":90.7,"n":19},"9":{"vw":69.1,"p50":86.7,"n":19},"10":{"vw":73.2,"p50":81.0,"n":19},"11":{"vw":65.3,"p50":80.3,"n":19},"12":{"vw":69.1,"p50":79.9,"n":19}},"src":"pc_monthly","bottom_day":212.0,"n_bottoms":11},"SWSH05: Battle Styles":{"era":"SWSH","release_date":"2021-04-01","age_days":2071,"cards":37,"curve_raw":{"0":{"vw":100.0,"p50":100.0,"n":37},"1":{"vw":86.2,"p50":86.2,"n":37},"2":{"vw":74.8,"p50":76.7,"n":37},"3":{"vw":66.8,"p50":69.8,"n":37},"4":{"vw":65.0,"p50":65.7,"n":37},"5":{"vw":57.7,"p50":54.9,"n":37},"6":{"vw":53.7,"p50":55.3,"n":37},"7":{"vw":49.6,"p50":49.8,"n":37},"8":{"vw":47.3,"p50":50.9,"n":37},"9":{"vw":48.6,"p50":48.2,"n":37},"10":{"vw":46.4,"p50":51.8,"n":37},"11":{"vw":46.0,"p50":52.4,"n":37},"12":{"vw":47.2,"p50":53.2,"n":37}},"curve_adj":{"0":{"vw":100.0,"p50":100.0,"n":37},"1":{"vw":86.2,"p50":86.2,"n":37},"2":{"vw":74.0,"p50":76.0,"n":37},"3":{"vw":66.7,"p50":69.7,"n":37},"4":{"vw":69.6,"p50":70.3,"n":37},"5":{"vw":67.1,"p50":63.9,"n":37},"6":{"vw":61.7,"p50":63.6,"n":37},"7":{"vw":61.3,"p50":61.6,"n":37},"8":{"vw":58.5,"p50":63.0,"n":37},"9":{"vw":59.6,"p50":59.1,"n":37},"10":{"vw":58.9,"p50":65.6,"n":37},"11":{"vw":58.3,"p50":66.4,"n":37},"12":{"vw":60.6,"p50":68.3,"n":37}},"src":"pc_monthly","bottom_day":275.0,"n_bottoms":30},"SWSH06: Chilling Reign":{"era":"SWSH","release_date":"2021-07-01","age_days":1980,"cards":69,"curve_raw":{"0":{"vw":100.0,"p50":100.0,"n":69},"1":{"vw":94.0,"p50":93.0,"n":69},"2":{"vw":84.8,"p50":84.2,"n":69},"3":{"vw":77.3,"p50":76.0,"n":69},"4":{"vw":69.7,"p50":68.7,"n":69},"5":{"vw":67.6,"p50":69.2,"n":69},"6":{"vw":66.2,"p50":65.4,"n":69},"7":{"vw":64.4,"p50":64.2,"n":69},"8":{"vw":63.2,"p50":60.8,"n":69},"9":{"vw":65.2,"p50":60.9,"n":69},"10":{"vw":66.4,"p50":63.9,"n":69},"11":{"vw":63.4,"p50":60.5,"n":69},"12":{"vw":60.7,"p50":60.4,"n":69}},"curve_adj":{"0":{"vw":100.0,"p50":100.0,"n":69},"1":{"vw":100.7,"p50":99.6,"n":69},"2":{"vw":98.7,"p50":98.0,"n":69},"3":{"vw":89.0,"p50":87.5,"n":69},"4":{"vw":86.2,"p50":84.9,"n":69},"5":{"vw":83.7,"p50":85.6,"n":69},"6":{"vw":81.2,"p50":80.3,"n":69},"7":{"vw":81.8,"p50":81.4,"n":69},"8":{"vw":80.2,"p50":77.1,"n":69},"9":{"vw":84.0,"p50":78.5,"n":69},"10":{"vw":79.5,"p50":76.5,"n":69},"11":{"vw":79.1,"p50":75.5,"n":69},"12":{"vw":79.5,"p50":79.1,"n":69}},"src":"pc_monthly","bottom_day":243.0,"n_bottoms":43},"SWSH07: Evolving Skies":{"era":"SWSH","release_date":"2021-09-01","age_days":1918,"cards":82,"curve_raw":{"0":{"vw":100.0,"p50":100.0,"n":82},"1":{"vw":93.4,"p50":94.9,"n":82},"2":{"vw":83.7,"p50":86.2,"n":82},"3":{"vw":80.7,"p50":85.4,"n":82},"4":{"vw":83.8,"p50":83.3,"n":82},"5":{"vw":86.3,"p50":86.7,"n":82},"6":{"vw":90.5,"p50":80.9,"n":82},"7":{"vw":100.4,"p50":87.6,"n":82},"8":{"vw":96.0,"p50":89.3,"n":82},"9":{"vw":88.4,"p50":79.7,"n":82},"10":{"vw":84.2,"p50":75.4,"n":82},"11":{"vw":86.3,"p50":76.0,"n":82},"12":{"vw":92.7,"p50":70.6,"n":82}},"curve_adj":{"0":{"vw":100.0,"p50":100.0,"n":82},"1":{"vw":92.4,"p50":93.8,"n":82},"2":{"vw":88.9,"p50":91.6,"n":82},"3":{"vw":85.8,"p50":90.8,"n":82},"4":{"vw":88.4,"p50":87.9,"n":82},"5":{"vw":94.1,"p50":94.6,"n":82},"6":{"vw":98.6,"p50":88.1,"n":82},"7":{"vw":111.0,"p50":96.9,"n":82},"8":{"vw":98.8,"p50":91.9,"n":82},"9":{"vw":94.8,"p50":85.5,"n":82},"10":{"vw":94.8,"p50":84.9,"n":82},"11":{"vw":98.6,"p50":86.8,"n":82},"12":{"vw":106.5,"p50":81.1,"n":82}},"src":"pc_monthly","bottom_day":181.0,"n_bottoms":49},"SWSH08: Fusion Strike":{"era":"SWSH","release_date":"2021-11-01","age_days":1857,"cards":38,"curve_raw":{"0":{"vw":100.0,"p50":100.0,"n":38},"1":{"vw":88.0,"p50":85.6,"n":38},"2":{"vw":78.1,"p50":81.2,"n":38},"3":{"vw":75.7,"p50":77.7,"n":38},"4":{"vw":74.0,"p50":76.3,"n":38},"5":{"vw":72.0,"p50":71.3,"n":38},"6":{"vw":74.7,"p50":80.6,"n":38},"7":{"vw":68.1,"p50":74.0,"n":38},"8":{"vw":66.6,"p50":62.4,"n":38},"9":{"vw":65.9,"p50":59.4,"n":38},"10":{"vw":74.1,"p50":67.2,"n":38},"11":{"vw":76.9,"p50":59.9,"n":38},"12":{"vw":72.8,"p50":59.9,"n":38}},"curve_adj":{"0":{"vw":100.0,"p50":100.0,"n":38},"1":{"vw":88.1,"p50":85.7,"n":38},"2":{"vw":77.5,"p50":80.6,"n":38},"3":{"vw":77.7,"p50":79.8,"n":38},"4":{"vw":75.9,"p50":78.3,"n":38},"5":{"vw":75.0,"p50":74.2,"n":38},"6":{"vw":72.4,"p50":78.1,"n":38},"7":{"vw":68.8,"p50":74.7,"n":38},"8":{"vw":70.6,"p50":66.2,"n":38},"9":{"vw":70.9,"p50":63.9,"n":38},"10":{"vw":80.2,"p50":72.7,"n":38},"11":{"vw":81.0,"p50":63.1,"n":38},"12":{"vw":78.5,"p50":64.6,"n":38}},"src":"pc_monthly","bottom_day":273.0,"n_bottoms":21},"SWSH09: Brilliant Stars":{"era":"SWSH","release_date":"2022-03-01","age_days":1737,"cards":30,"curve_raw":{"0":{"vw":100.0,"p50":100.0,"n":30},"1":{"vw":94.8,"p50":92.4,"n":30},"2":{"vw":83.3,"p50":85.9,"n":30},"3":{"vw":76.6,"p50":79.5,"n":30},"4":{"vw":70.0,"p50":75.8,"n":30},"5":{"vw":68.5,"p50":72.4,"n":30},"6":{"vw":68.3,"p50":64.4,"n":30},"7":{"vw":69.4,"p50":70.5,"n":30},"8":{"vw":65.1,"p50":64.7,"n":30},"9":{"vw":61.7,"p50":62.9,"n":30},"10":{"vw":58.9,"p50":63.7,"n":30},"11":{"vw":57.4,"p50":59.6,"n":30},"12":{"vw":55.1,"p50":59.9,"n":30}},"curve_adj":{"0":{"vw":100.0,"p50":100.0,"n":30},"1":{"vw":96.2,"p50":93.7,"n":30},"2":{"vw":78.7,"p50":81.1,"n":30},"3":{"vw":75.3,"p50":78.2,"n":30},"4":{"vw":72.3,"p50":78.3,"n":30},"5":{"vw":71.8,"p50":75.9,"n":30},"6":{"vw":72.0,"p50":67.9,"n":30},"7":{"vw":71.2,"p50":72.4,"n":30},"8":{"vw":68.5,"p50":68.0,"n":30},"9":{"vw":65.8,"p50":67.1,"n":30},"10":{"vw":59.1,"p50":63.9,"n":30},"11":{"vw":58.9,"p50":61.2,"n":30},"12":{"vw":57.8,"p50":62.9,"n":30}},"src":"pc_monthly","bottom_day":275.0,"n_bottoms":15},"SWSH10: Astral Radiance":{"era":"SWSH","release_date":"2022-06-01","age_days":1645,"cards":49,"curve_raw":{"0":{"vw":100.0,"p50":100.0,"n":49},"1":{"vw":91.7,"p50":93.5,"n":49},"2":{"vw":87.0,"p50":86.4,"n":49},"3":{"vw":82.8,"p50":83.2,"n":49},"4":{"vw":85.3,"p50":85.8,"n":49},"5":{"vw":77.3,"p50":75.4,"n":49},"6":{"vw":75.3,"p50":71.8,"n":49},"7":{"vw":78.0,"p50":76.9,"n":49},"8":{"vw":74.1,"p50":73.3,"n":49},"9":{"vw":72.0,"p50":74.1,"n":49},"10":{"vw":68.1,"p50":67.8,"n":49},"11":{"vw":67.5,"p50":64.5,"n":49},"12":{"vw":65.4,"p50":67.8,"n":49}},"curve_adj":{"0":{"vw":100.0,"p50":100.0,"n":49},"1":{"vw":96.3,"p50":98.1,"n":49},"2":{"vw":92.7,"p50":92.0,"n":49},"3":{"vw":88.7,"p50":89.1,"n":49},"4":{"vw":89.0,"p50":89.5,"n":49},"5":{"vw":82.7,"p50":80.6,"n":49},"6":{"vw":81.6,"p50":77.8,"n":49},"7":{"vw":79.5,"p50":78.4,"n":49},"8":{"vw":77.3,"p50":76.5,"n":49},"9":{"vw":76.8,"p50":79.0,"n":49},"10":{"vw":74.7,"p50":74.3,"n":49},"11":{"vw":74.1,"p50":70.9,"n":49},"12":{"vw":73.4,"p50":76.2,"n":49}},"src":"pc_monthly","bottom_day":214.0,"n_bottoms":33},"SWSH11: Lost Origin":{"era":"SWSH","release_date":"2022-09-01","age_days":1553,"cards":36,"curve_raw":{"0":{"vw":100.0,"p50":100.0,"n":36},"1":{"vw":100.5,"p50":103.6,"n":36},"2":{"vw":96.3,"p50":102.5,"n":36},"3":{"vw":92.4,"p50":91.2,"n":36},"4":{"vw":91.6,"p50":93.0,"n":36},"5":{"vw":92.5,"p50":97.1,"n":36},"6":{"vw":96.3,"p50":96.6,"n":36},"7":{"vw":94.6,"p50":92.4,"n":36},"8":{"vw":97.1,"p50":86.7,"n":36},"9":{"vw":90.0,"p50":85.3,"n":36},"10":{"vw":83.9,"p50":73.8,"n":36},"11":{"vw":84.2,"p50":73.2,"n":36},"12":{"vw":80.3,"p50":70.1,"n":36}},"curve_adj":{"0":{"vw":100.0,"p50":100.0,"n":36},"1":{"vw":97.8,"p50":100.9,"n":36},"2":{"vw":96.1,"p50":102.3,"n":36},"3":{"vw":93.5,"p50":92.2,"n":36},"4":{"vw":87.1,"p50":88.4,"n":36},"5":{"vw":90.0,"p50":94.5,"n":36},"6":{"vw":95.8,"p50":96.2,"n":36},"7":{"vw":96.7,"p50":94.5,"n":36},"8":{"vw":99.5,"p50":88.9,"n":36},"9":{"vw":94.3,"p50":89.4,"n":36},"10":{"vw":91.3,"p50":80.3,"n":36},"11":{"vw":93.7,"p50":81.5,"n":36},"12":{"vw":90.6,"p50":79.1,"n":36}},"src":"pc_monthly","bottom_day":242.0,"n_bottoms":18},"SWSH12: Silver Tempest":{"era":"SWSH","release_date":"2022-11-01","age_days":1492,"cards":40,"curve_raw":{"0":{"vw":100.0,"p50":100.0,"n":40},"1":{"vw":84.0,"p50":88.3,"n":40},"2":{"vw":79.8,"p50":83.7,"n":40},"3":{"vw":73.2,"p50":77.7,"n":40},"4":{"vw":70.0,"p50":78.5,"n":40},"5":{"vw":67.5,"p50":76.3,"n":40},"6":{"vw":64.3,"p50":69.1,"n":40},"7":{"vw":64.8,"p50":72.7,"n":40},"8":{"vw":58.6,"p50":70.0,"n":40},"9":{"vw":57.4,"p50":66.2,"n":40},"10":{"vw":52.1,"p50":58.5,"n":40},"11":{"vw":47.8,"p50":55.7,"n":40},"12":{"vw":49.2,"p50":60.0,"n":40}},"curve_adj":{"0":{"vw":100.0,"p50":100.0,"n":40},"1":{"vw":85.1,"p50":89.5,"n":40},"2":{"vw":76.1,"p50":79.8,"n":40},"3":{"vw":71.4,"p50":75.8,"n":40},"4":{"vw":69.8,"p50":78.3,"n":40},"5":{"vw":69.2,"p50":78.3,"n":40},"6":{"vw":66.0,"p50":71.0,"n":40},"7":{"vw":68.1,"p50":76.4,"n":40},"8":{"vw":63.9,"p50":76.3,"n":40},"9":{"vw":64.0,"p50":73.8,"n":40},"10":{"vw":58.9,"p50":66.2,"n":40},"11":{"vw":56.2,"p50":65.5,"n":40},"12":{"vw":57.9,"p50":70.5,"n":40}},"src":"pc_monthly","bottom_day":304.0,"n_bottoms":20}},"pooled":{"0":{"p50":100.0,"lo":100.0,"hi":100.0,"n_sets":36},"1":{"p50":92.0,"lo":42.7,"hi":106.7,"n_sets":35},"2":{"p50":85.5,"lo":24.6,"hi":111.3,"n_sets":35},"3":{"p50":84.0,"lo":38.7,"hi":105.7,"n_sets":34},"4":{"p50":80.2,"lo":35.1,"hi":102.2,"n_sets":34},"5":{"p50":80.6,"lo":27.7,"hi":102.4,"n_sets":33},"6":{"p50":78.1,"lo":25.6,"hi":99.4,"n_sets":33},"7":{"p50":77.8,"lo":28.7,"hi":96.9,"n_sets":32},"8":{"p50":76.4,"lo":25.4,"hi":97.8,"n_sets":32},"9":{"p50":78.6,"lo":19.4,"hi":106.8,"n_sets":31},"10":{"p50":74.3,"lo":17.6,"hi":125.2,"n_sets":31},"11":{"p50":75.6,"lo":44.3,"hi":138.0,"n_sets":30},"12":{"p50":77.2,"lo":39.2,"hi":129.9,"n_sets":30}},"by_rarity":{"IR":{"0":{"p50":100.0,"n_sets":9},"1":{"p50":63.4,"n_sets":8},"2":{"p50":48.0,"n_sets":8},"3":{"p50":43.6,"n_sets":7},"4":{"p50":47.2,"n_sets":7},"5":{"p50":47.9,"n_sets":6},"6":{"p50":46.5,"n_sets":6},"7":{"p50":48.6,"n_sets":5},"8":{"p50":50.2,"n_sets":5},"9":{"p50":53.7,"n_sets":4},"10":{"p50":49.5,"n_sets":4},"11":{"p50":51.5,"n_sets":3},"12":{"p50":46.4,"n_sets":3}},"SIR":{"0":{"p50":100.0,"n_sets":9},"1":{"p50":79.4,"n_sets":8},"2":{"p50":69.1,"n_sets":8},"3":{"p50":64.1,"n_sets":7},"4":{"p50":54.8,"n_sets":7},"5":{"p50":51.0,"n_sets":6},"6":{"p50":45.0,"n_sets":6},"7":{"p50":44.3,"n_sets":5},"8":{"p50":38.6,"n_sets":5},"9":{"p50":45.6,"n_sets":4},"10":{"p50":39.5,"n_sets":4},"11":{"p50":41.2,"n_sets":3},"12":{"p50":40.7,"n_sets":3}}},"ref_nadir_day_pc":{"SV":122,"SWSH":243}};
+const MONTHS = 13;
+const SET_COLORS = ['--s1','--s2','--s3','--s4','--s5','--s6','--s7'];
+let adj = 'adj', view = 'sets', eraSel = '';
+const hiddenSets = new Set();
+
+const W = 900, H = 400, P = {t: 18, r: 18, b: 42, l: 52};
+const pw = W - P.l - P.r, ph = H - P.t - P.b;
+const x = m => P.l + (m / (MONTHS - 1)) * pw;
+const y = v => P.t + ph - (v / 120) * ph;
+const SVGNS = 'http://www.w3.org/2000/svg';
+const el = (t, a) => { const n = document.createElementNS(SVGNS, t); for (const k in a) n.setAttribute(k, a[k]); return n; };
+const cssv = n => {
+  const extra = {'--s1':'#2a78d6','--s2':'#eb6834','--s3':'#1baf7a','--s4':'#eda100','--s5':'#e87ba4','--s6':'#008300','--s7':'#4a3aa7'};
+  return extra[n] || getComputedStyle(document.querySelector('.viz-root')).getPropertyValue(n).trim();
+};
+
+document.getElementById('nSets').textContent = D.n_release_observed_sets;
+
+// All ranking/sorting uses M3 as the reference point — the earliest month
+// every release-observed set (even the youngest, ~100 days old) has cleared,
+// and roughly where the initial release-window decline has finished (see the
+// "decline flattens" marker on the chart). Using a fixed, always-available
+// month keeps the sort stable as filters change, rather than ranking by
+// whatever month happens to be each set's most recent.
+const RANK_MONTH = 3;
+
+function median(arr) {
+  const s = arr.slice().sort((a, b) => a - b);
+  const mid = Math.floor(s.length / 2);
+  return s.length % 2 ? s[mid] : (s[mid - 1] + s[mid]) / 2;
+}
+
+function filteredSetNames() {
+  const names = Object.keys(D.sets).filter(n => !eraSel || D.sets[n].era === eraSel);
+  return names.sort((a, b) => {
+    const va = D.sets[a].curve_adj[RANK_MONTH]?.p50 ?? -1;
+    const vb = D.sets[b].curve_adj[RANK_MONTH]?.p50 ?? -1;
+    return vb - va; // best-retaining first
+  });
+}
+
+// Pools (median + min/max band) across whichever sets currently pass the era
+// filter — computed client-side so the era filter can affect every view
+// (Cohort median, IR vs SIR) without needing every era combination
+// precomputed server-side.
+function pooledFrom(names, curveKey) {
+  const out = {};
+  for (let m = 0; m < MONTHS; m++) {
+    const vals = names.map(n => D.sets[n][curveKey]?.[m]?.p50).filter(v => v != null);
+    if (!vals.length) continue;
+    out[m] = { p50: median(vals), lo: Math.min(...vals), hi: Math.max(...vals), n_sets: vals.length };
+  }
+  return out;
+}
+
+function updateHero() {
+  const names = filteredSetNames();
+  const p = pooledFrom(names, 'curve_adj');
+  const m1 = p[1]?.p50, m2 = p[2]?.p50, m4 = p[4]?.p50;
+  document.getElementById('hero').innerHTML = `
+    <div class="stat-tile"><div class="stat-label">Sets in view</div><div class="stat-value">${names.length}</div></div>
+    <div class="stat-tile"><div class="stat-label">Retained at month 1</div><div class="stat-value">${m1!=null?m1.toFixed(0)+'%':'—'}</div></div>
+    <div class="stat-tile"><div class="stat-label">Retained at month 2</div><div class="stat-value">${m2!=null?m2.toFixed(0)+'%':'—'}</div></div>
+    <div class="stat-tile"><div class="stat-label">Retained at month 4</div><div class="stat-value good">${m4!=null?m4.toFixed(0)+'%':'—'}</div></div>`;
+}
+
+function seriesFor() {
+  if (view === 'pooled') {
+    const names = filteredSetNames();
+    const p = pooledFrom(names, adj === 'adj' ? 'curve_adj' : 'curve_raw');
+    const ms = Object.keys(p).map(Number).sort((a, b) => a - b);
+    return [{ name: `Cohort median (${names.length} sets)`, color: cssv('--series'), width: 2.5,
+      pts: ms.map(m => ({ m, v: p[m].p50 })),
+      band: ms.map(m => ({ m, lo: p[m].lo, hi: p[m].hi })) }];
+  }
+  if (view === 'rarity') {
+    const names = filteredSetNames();
+    return ['IR', 'SIR'].map((label, i) => {
+      const p = pooledFrom(names, `curve_adj_${label}`);
+      const ms = Object.keys(p).map(Number).sort((a, b) => a - b);
+      return { name: label === 'IR' ? 'Illustration Rare' : 'Special Illustration Rare',
+        color: cssv(SET_COLORS[i]), width: 2.5, pts: ms.map(m => ({ m, v: p[m].p50 })) };
+    });
+  }
+  // 'sets' — one line per set, ranked best-to-worst retention at RANK_MONTH,
+  // same rank order used for color assignment and the legend below so a
+  // set's color never changes as you toggle filters/views.
+  const names = filteredSetNames();
+  return names.map((name, i) => {
+    const curve = D.sets[name][adj === 'adj' ? 'curve_adj' : 'curve_raw'];
+    const ms = Object.keys(curve).map(Number).sort((a, b) => a - b);
+    const rankVal = D.sets[name].curve_adj[RANK_MONTH]?.p50;
+    return { name, color: cssv(SET_COLORS[i % 7]), width: 1.5, hidden: hiddenSets.has(name),
+      rankVal, pts: ms.map(m => ({ m, v: curve[m].p50 })) };
+  });
+}
+
+function draw() {
+  const svg = document.getElementById('chart');
+  svg.innerHTML = '';
+  const g = el('g', {});
+
+  [0, 25, 50, 75, 100].forEach(v => {
+    g.appendChild(el('line', { class: v === 100 ? 'baseline' : 'gridline', x1: P.l, x2: W - P.r, y1: y(v), y2: y(v) }));
+    const t = el('text', { class: 'axis-label', x: P.l - 8, y: y(v) + 3.5, 'text-anchor': 'end' });
+    t.textContent = v + '%'; g.appendChild(t);
+  });
+  for (let m = 0; m < MONTHS; m++) {
+    const t = el('text', { class: 'axis-label', x: x(m), y: H - 22, 'text-anchor': 'middle' });
+    t.textContent = 'M' + m; g.appendChild(t);
+  }
+  const xl = el('text', { class: 'axis-label', x: P.l + pw / 2, y: H - 6, 'text-anchor': 'middle' });
+  xl.textContent = 'months since set release'; g.appendChild(xl);
+
+  g.appendChild(el('line', { stroke: 'var(--critical)', 'stroke-width': 1.5, 'stroke-dasharray': '4 3', opacity: .8, x1: x(3.5), x2: x(3.5), y1: P.t, y2: P.t + ph }));
+  const pl = el('text', { fill: 'var(--critical)', 'font-size': 10.5, 'font-weight': 700, x: x(3.5) + 6, y: P.t + 13 });
+  pl.textContent = 'decline flattens'; g.appendChild(pl);
+
+  const ser = seriesFor();
+
+  if (view === 'pooled' && ser[0].band) {
+    const b = ser[0].band;
+    let d = 'M ' + b.map(p => `${x(p.m)},${y(p.hi)}`).join(' L ');
+    d += ' L ' + b.slice().reverse().map(p => `${x(p.m)},${y(p.lo)}`).join(' L ') + ' Z';
+    g.appendChild(el('path', { class: 'band', d }));
+  }
+
+  ser.forEach(s => {
+    if (!s.pts.length || s.hidden) return;
+    const d = 'M ' + s.pts.map(p => `${x(p.m)},${y(p.v)}`).join(' L ');
+    g.appendChild(el('path', { fill: 'none', stroke: s.color, 'stroke-width': s.width, 'stroke-linejoin': 'round', d }));
+    if (s.width > 2) s.pts.forEach(p => {
+      g.appendChild(el('circle', { fill: 'var(--surface-1)', cx: x(p.m), cy: y(p.v), r: 4.5 }));
+      g.appendChild(el('circle', { cx: x(p.m), cy: y(p.v), r: 3, fill: s.color }));
+    });
+  });
+
+  svg.appendChild(g);
+
+  const legend = document.getElementById('legend');
+  legend.innerHTML = '';
+  ser.forEach(s => {
+    const item = document.createElement('span');
+    item.className = 'lgd-i' + (s.hidden ? ' off' : '');
+    const valStr = s.rankVal != null ? `<span class="lgd-val">${s.rankVal.toFixed(0)}%</span>` : '';
+    item.innerHTML = `<span class="sw" style="background:${s.color}"></span>${s.name}${valStr}`;
+    if (view === 'sets') {
+      item.title = 'Click to show/hide this set';
+      item.addEventListener('click', () => {
+        if (hiddenSets.has(s.name)) hiddenSets.delete(s.name); else hiddenSets.add(s.name);
+        draw();
+      });
+    }
+    legend.appendChild(item);
+  });
+  if (view === 'pooled') {
+    const bandItem = document.createElement('span');
+    bandItem.className = 'lgd-i';
+    bandItem.innerHTML = `<span class="sw" style="background:var(--series);opacity:.25;height:9px"></span>min–max across sets`;
+    legend.appendChild(bandItem);
+  }
+
+  document.getElementById('perSetHint').textContent = view === 'sets'
+    ? `Ranked by retention at month ${RANK_MONTH} (best first). Click a legend entry to show/hide that set.`
+    : '';
+
+  document.getElementById('c1sub').textContent = adj === 'adj'
+    ? 'Market effect removed — this isolates the release-decay itself. The market factor is built from every mid-life set, which contains no release decay by construction.'
+    : 'Raw prices — what you would actually have experienced, release-decay and market moves combined.';
+}
+
+function table() {
+  const names = filteredSetNames();
+  const p = pooledFrom(names, 'curve_adj');
+  const rIR = pooledFrom(names, 'curve_adj_IR');
+  const rSIR = pooledFrom(names, 'curve_adj_SIR');
+  let h = '<thead><tr><th>Series</th>';
+  for (let m = 0; m < MONTHS; m++) h += `<th>M${m}</th>`;
+  h += '</tr></thead><tbody>';
+  const row = (label, obj, bold) => {
+    let t = `<tr><td${bold ? ' style="font-weight:600"' : ''}>${label}</td>`;
+    for (let m = 0; m < MONTHS; m++) {
+      const v = obj[m];
+      if (v === undefined) { t += '<td class="dim">—</td>'; continue; }
+      const ns = v.n_sets ?? v.n ?? 99;
+      t += `<td${ns < 4 ? ' class="dim"' : ''}>${v.p50.toFixed(0)}%</td>`;
+    }
+    return t + '</tr>';
+  };
+  h += row(`Cohort median (${names.length} sets)`, p, true);
+  h += row('— Illustration Rare', rIR);
+  h += row('— Special Illustration Rare', rSIR);
+  names.forEach(name => { h += row(name, D.sets[name].curve_adj); });
+  let nr = '<tr><td class="nsets">sets contributing</td>';
+  for (let m = 0; m < MONTHS; m++) nr += `<td class="nsets">${p[m] ? p[m].n_sets : '—'}</td>`;
+  h += nr + '</tr></tbody>';
+  document.getElementById('tbl').innerHTML = h;
+}
+
+function renderAll() { draw(); table(); updateHero(); }
+
+document.querySelectorAll('[data-adj]').forEach(b => b.addEventListener('click', () => {
+  adj = b.dataset.adj;
+  document.querySelectorAll('[data-adj]').forEach(o => o.classList.toggle('on', o === b));
+  renderAll();
+}));
+document.querySelectorAll('[data-view]').forEach(b => b.addEventListener('click', () => {
+  view = b.dataset.view;
+  document.querySelectorAll('[data-view]').forEach(o => o.classList.toggle('on', o === b));
+  draw(); table();
+}));
+document.getElementById('eraFilter').addEventListener('change', e => {
+  eraSel = e.target.value;
+  hiddenSets.clear(); // set list changes with era, stale hide-state would be confusing
+  renderAll();
+});
+
+document.querySelector('[data-adj="adj"]').classList.add('on');
+document.querySelector('[data-view="sets"]').classList.add('on');
+renderAll();
+</script>
