@@ -1,0 +1,45 @@
+set_id,set,release,set_type,rarity,odds_1_in_packs,pct_per_pack,cards_in_rarity,packs_per_specific_card,boxes_per_specific_card,median_price,top_price,total_value,median_price_per_100_packs
+sv01-scarlet-violet-base-set-pokemon,SV01: Scarlet & Violet Base Set,2023-03-31,Main,Illustration Rare,13.0,7.69,24,312.0,8.666666666666666,11.335,44.9,386.84,3.633012820512821
+sv01-scarlet-violet-base-set-pokemon,SV01: Scarlet & Violet Base Set,2023-03-31,Main,Special Illustration Rare,32.0,3.13,10,320.0,8.88888888888889,9.524999999999999,58.72,147.23999999999998,2.9765624999999996
+sv02-paldea-evolved-pokemon,SV02: Paldea Evolved,2023-06-09,Main,Illustration Rare,13.0,7.69,36,468.0,13.0,16.58,293.06,1142.7100000000003,3.542735042735042
+sv02-paldea-evolved-pokemon,SV02: Paldea Evolved,2023-06-09,Main,Special Illustration Rare,32.0,3.13,15,480.0,13.333333333333334,16.76,43.28,320.88999999999993,3.491666666666667
+sv03-obsidian-flames-pokemon,SV03: Obsidian Flames,2023-08-11,Main,Illustration Rare,13.0,7.69,12,156.0,4.333333333333333,10.530000000000001,33.71,156.82,6.75
+sv03-obsidian-flames-pokemon,SV03: Obsidian Flames,2023-08-11,Main,Special Illustration Rare,32.0,3.13,6,192.0,5.333333333333333,5.255,89.19,121.11000000000001,2.7369791666666665
+sv-scarlet-violet-151-pokemon,SV: Scarlet & Violet 151,2023-09-22,Special,Illustration Rare,12.0,8.33,16,192.0,5.333333333333333,37.5,82.8,614.76,19.53125
+sv-scarlet-violet-151-pokemon,SV: Scarlet & Violet 151,2023-09-22,Special,Special Illustration Rare,32.0,3.13,7,224.0,6.222222222222222,71.85,301.9,642.5300000000001,32.075892857142854
+sv04-paradox-rift-pokemon,SV04: Paradox Rift,2023-11-03,Main,Illustration Rare,13.0,7.69,34,442.0,12.277777777777779,12.735,84.64,624.58,2.8812217194570136
+sv04-paradox-rift-pokemon,SV04: Paradox Rift,2023-11-03,Main,Special Illustration Rare,47.0,2.13,15,705.0,19.583333333333332,12.21,43.66,268.24,1.7319148936170214
+sv-paldean-fates-pokemon,SV: Paldean Fates,2024-01-26,Special,Illustration Rare,14.0,7.14,3,42.0,1.1666666666666667,2.11,3.72,7.34,5.023809523809524
+sv-paldean-fates-pokemon,SV: Paldean Fates,2024-01-26,Special,Special Illustration Rare,,,8,,,19.34,735.75,1165.8600000000001,
+sv05-temporal-forces-pokemon,SV05: Temporal Forces,2024-03-22,Main,Illustration Rare,13.0,7.69,22,286.0,7.944444444444445,18.115000000000002,75.87,486.47,6.333916083916084
+sv05-temporal-forces-pokemon,SV05: Temporal Forces,2024-03-22,Main,Special Illustration Rare,86.0,1.16,10,860.0,23.88888888888889,33.599999999999994,54.97,336.14,3.9069767441860455
+sv06-twilight-masquerade-pokemon,SV06: Twilight Masquerade,2024-05-24,Main,Illustration Rare,13.0,7.69,21,273.0,7.583333333333333,7.79,79.37,292.94,2.8534798534798536
+sv06-twilight-masquerade-pokemon,SV06: Twilight Masquerade,2024-05-24,Main,Special Illustration Rare,86.0,1.16,11,946.0,26.27777777777778,26.48,238.09,571.21,2.799154334038055
+sv-shrouded-fable-pokemon,SV: Shrouded Fable,2024-08-02,Special,Illustration Rare,12.0,8.33,15,180.0,5.0,21.26,65.03,395.7,11.811111111111112
+sv-shrouded-fable-pokemon,SV: Shrouded Fable,2024-08-02,Special,Special Illustration Rare,67.0,1.49,5,335.0,9.305555555555555,25.51,34.15,117.94999999999999,7.614925373134329
+sv07-stellar-crown-pokemon,SV07: Stellar Crown,2024-09-13,Main,Illustration Rare,13.0,7.69,13,169.0,4.694444444444445,7.12,90.3,253.85,4.21301775147929
+sv07-stellar-crown-pokemon,SV07: Stellar Crown,2024-09-13,Main,Special Illustration Rare,90.0,1.11,6,540.0,15.0,25.880000000000003,70.37,186.40000000000003,4.792592592592593
+sv08-surging-sparks-pokemon,SV08: Surging Sparks,2024-11-08,Main,Illustration Rare,13.0,7.69,23,299.0,8.305555555555555,6.28,23.85,165.21999999999997,2.1003344481605355
+sv08-surging-sparks-pokemon,SV08: Surging Sparks,2024-11-08,Main,Special Illustration Rare,87.0,1.15,11,957.0,26.583333333333332,19.29,206.42,579.4899999999999,2.0156739811912225
+sv-prismatic-evolutions-pokemon,SV: Prismatic Evolutions,2025-01-17,Special,Illustration Rare,,,0,,,,,,
+sv-prismatic-evolutions-pokemon,SV: Prismatic Evolutions,2025-01-17,Special,Special Illustration Rare,45.0,2.22,32,1440.0,40.0,36.51,1006.84,3307.0100000000007,2.5354166666666664
+sv09-journey-together-pokemon,SV09: Journey Together,2025-03-28,Main,Illustration Rare,13.0,7.69,11,143.0,3.9722222222222223,4.34,13.37,63.89,3.034965034965035
+sv09-journey-together-pokemon,SV09: Journey Together,2025-03-28,Main,Special Illustration Rare,90.0,1.11,6,540.0,15.0,29.045,77.85,210.11,5.378703703703704
+sv10-destined-rivals-pokemon,SV10: Destined Rivals,2025-05-30,Main,Illustration Rare,13.0,7.69,23,299.0,8.305555555555555,5.15,41.85,182.88,1.722408026755853
+sv10-destined-rivals-pokemon,SV10: Destined Rivals,2025-05-30,Main,Special Illustration Rare,86.0,1.16,11,946.0,26.27777777777778,38.79,313.97,823.8499999999999,4.100422832980972
+sv-black-bolt-pokemon,SV: Black Bolt,2025-07-18,Main,Illustration Rare,6.0,16.67,69,414.0,11.5,10.76,169.24,1173.61,2.5990338164251208
+sv-white-flare-pokemon,SV: White Flare,2025-07-18,Main,Illustration Rare,6.0,16.67,70,420.0,11.666666666666666,12.405000000000001,67.54,1129.66,2.953571428571429
+sv-black-bolt-pokemon,SV: Black Bolt,2025-07-18,Main,Special Illustration Rare,80.0,1.25,7,560.0,15.555555555555555,34.16,186.47,399.78,6.099999999999999
+sv-white-flare-pokemon,SV: White Flare,2025-07-18,Main,Special Illustration Rare,80.0,1.25,7,560.0,15.555555555555555,34.14,139.69,336.00000000000006,6.0964285714285715
+me01-mega-evolution-pokemon,ME01: Mega Evolution,2025-09-26,Main,Illustration Rare,9.0,11.11,22,198.0,5.5,3.135,17.22,115.51000000000002,1.583333333333333
+me01-mega-evolution-pokemon,ME01: Mega Evolution,2025-09-26,Main,Special Illustration Rare,101.0,0.99,10,1010.0,28.055555555555557,52.295,147.94,653.94,5.177722772277228
+me02-phantasmal-flames-pokemon,ME02: Phantasmal Flames,2025-11-14,Main,Illustration Rare,9.0,11.11,13,117.0,3.25,3.09,12.21,54.60999999999999,2.641025641025641
+me02-phantasmal-flames-pokemon,ME02: Phantasmal Flames,2025-11-14,Main,Special Illustration Rare,80.0,1.25,5,400.0,11.11111111111111,15.25,510.48,563.6600000000001,3.8125
+me-ascended-heroes-pokemon,ME: Ascended Heroes,2026-01-30,Special,Illustration Rare,9.0,11.11,33,297.0,8.25,3.88,41.63,181.24999999999997,1.3063973063973064
+me-ascended-heroes-pokemon,ME: Ascended Heroes,2026-01-30,Special,Special Illustration Rare,70.0,1.43,22,1540.0,42.77777777777778,39.605000000000004,619.95,2561.08,2.571753246753247
+me03-perfect-order-pokemon,ME03: Perfect Order,2026-03-27,Main,Illustration Rare,9.0,11.11,11,99.0,2.75,1.72,13.5,33.589999999999996,1.7373737373737375
+me03-perfect-order-pokemon,ME03: Perfect Order,2026-03-27,Main,Special Illustration Rare,81.0,1.23,6,486.0,13.5,32.07,77.8,225.96,6.598765432098766
+me04-chaos-rising-pokemon,ME04: Chaos Rising,2026-05-22,Main,Illustration Rare,9.0,11.11,11,99.0,2.75,1.64,4.34,26.64,1.6565656565656566
+me04-chaos-rising-pokemon,ME04: Chaos Rising,2026-05-22,Main,Special Illustration Rare,83.0,1.2,6,498.0,13.833333333333334,18.915,117.98,219.99,3.798192771084337
+me05-pitch-black-pokemon,ME05: Pitch Black,2026-07-17,Main,Illustration Rare,9.0,11.11,11,99.0,2.75,1.49,4.05,19.91,1.505050505050505
+me05-pitch-black-pokemon,ME05: Pitch Black,2026-07-17,Main,Special Illustration Rare,80.0,1.25,6,480.0,13.333333333333334,30.73,136.3,295.19000000000005,6.402083333333334
