@@ -37,11 +37,11 @@ def main():
     resp = requests.get(CSV_URL, params={"t": api_key(), "category": "pokemon-cards"}, timeout=180)
     resp.raise_for_status()
     pc = pd.read_csv(io.StringIO(resp.text), dtype=str)
-    # Every product in the vintage-era sets, stored daily (no extra request; see era_snapshot.py)
+    # Every product in every English era, stored daily (no extra request; see era_snapshot.py)
     try:
         save_snapshot(pc.copy(), today)
     except Exception as e:                    # never let the snapshot block the main pull
-        print(f"Era price snapshot failed: {e}")
+        print(f"::error::Era price snapshot failed: {e}")
     pc["tcg-id"] = pd.to_numeric(pc["tcg-id"], errors="coerce").astype("Int64")
 
     uni = card_universe()

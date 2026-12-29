@@ -78,7 +78,7 @@ A **working, daily-refreshing chase-cards dashboard** (`artifacts/chase_cards.ht
 
 ## Eras and card selection
 
-- `data/era_config.json` is the single era list (keys ORIG, NEO, PLAT, HGSS, XY, SM, MISC, SWSH, SV, ME). Era names use sentence case. Not tracked: e-Card, EX, Diamond & Pearl (pre-Platinum), Black & White.
+- `data/era_config.json` is the single era list (keys ORIG, NEO, PLAT, HGSS, XY, SM, MISC, SWSH, SV, ME). Era names use sentence case. No dashboard tab or JustTCG history: e-Card, EX, Diamond & Pearl (pre-Platinum), Black & White (their daily PriceCharting prices are saved, see 2026-12-29).
 - ORIG / NEO / MISC: all rares (holo and non-holo, incl. Shining/secret) plus promos. PLAT / HGSS / XY / SM: holo rare and above plus promos. 1st Edition, Shadowless and Unlimited are separate line items.
 - Black Star promos are placed by card-number prefix: unprefixed #1–53 = WoTC (ORIG), zero-padded #001 = Nintendo (MISC), XY/SM/HGSS prefixes = those eras, BW/DP = MISC. SWSH/SV prefixes are dropped (tracked by the modern pipeline).
 - Frozen card lists for finished eras: SWSH top 600 (`../pokemon swsh sealed analytics/data/swsh_frozen_top600.csv`) and SV 559 IR/SIR (`data/sv_frozen_cards.csv`). Only ME grows; SV set auto-discovery is off.
@@ -87,7 +87,7 @@ A **working, daily-refreshing chase-cards dashboard** (`artifacts/chase_cards.ht
 ## Data pipeline (launchd: `~/Library/Scripts/pokemon_daily_refresh.sh`, hourly until the day succeeds)
 
 - JustTCG (1,000 req/day, resets 12 AM UTC = 6 PM CST): jobs 1–6 (modern prices), job 17 (backfill late-added card history), job 19 (`scripts/vintage/fetch_vintage.py`: quota-guarded vintage backfill that keeps 150 requests in reserve, checkpointed, then a weekly 30-day refresh). Fetchers also store the JustTCG activity proxy `priceChangesCount*` (`justtcg_activity.parquet`).
-- PriceCharting (key in Keychain `pricecharting_api_key`, 1 bulk CSV/day): jobs 12–14 in `psa/`. Graded prices for tracked cards, a vintage-era snapshot of every product (`psa/data/era_price_snapshots.parquet`), PSA population scraped from card pages (rolling 300/run, lock file), and `psa_summary.parquet`.
+- PriceCharting (key in Keychain `pricecharting_api_key`, 1 bulk CSV/day): jobs 12–14 in `psa/`. Graded prices for tracked cards, a snapshot of every product in every English main-era set (`psa/data/era_price_snapshots/YYYY-MM.parquet`), PSA population scraped from card pages (rolling 300/run, lock file), and `psa_summary.parquet`.
 - No-API builds: job 15 `build_era_index.py` → job 18 `build_card_signals.py` → job 9 `build_retention_data.py` → jobs 7/8 dashboard data and page.
 - PSA Public API (token in Keychain `psa_api_token`): currently 403 "approved customers only". Once approved it gives cert lookups and official population by spec ID. It has **no sales data**.
 
@@ -150,3 +150,9 @@ A **working, daily-refreshing chase-cards dashboard** (`artifacts/chase_cards.ht
 - **Job 6 bug (fixed):** the by-ID POST returns `tcgplayerId` as a string; mixing it with the stored int64 column made `to_parquet` fail on 11-28 and 11-29. Each shell retry re-spent 30 requests, which is what exhausted the quota overnight. Now cast to nullable Int64 before saving.
 - **Auto-publish:** cloud routine `trig_01Frd4S7p66hv4MfoU8nFEie`, renamed `pokemon-dashboard-daily-publish`, runs daily 13:13 UTC (7:13 AM CST). Cloud sessions DO have the Artifact tool (headless `claude -p` on the Mac does not, re-tested 2026-11-29). It clones slowbros, checks `ops/last_run.txt`, and publishes `publish/chase_cards.html` to https://claude.ai/artifact/FzF9eHQKKoE932P78318qK. It re-uploads `publish/art/*.webp` only when `publish/art_manifest.txt` differs from the published copy, then sends a push notification. If the Mac's last run is older than yesterday it skips the publish and says so.
 - The sync script (job 21) now also copies the built page, sprite sheets and art fingerprint into `slowbros/publish/`. Sheets are byte-deterministic, so unchanged ones add nothing to git.
+
+## 2026-12-29: every card saved daily, energy cards cut
+- **Full sets:** `psa/scripts/era_snapshot.py` now also saves e-Card, EX, Diamond & Pearl, Black & White, Sword & Shield, Scarlet & Violet and Mega Evolution (every rarity, plus SWSH / SV / ME promos) from the PriceCharting file job 12 already downloads. No extra requests. Consoles are in `data/era_config.json` `snapshot_consoles`; new ME sets come from `data/auto_discovered_sets.json`. The dashboard still shows the same tracked cards.
+- **One file per month:** `psa/data/era_price_snapshots/YYYY-MM.parquet` (`pd.read_parquet` on the folder reads them all). The first run splits the old single file and deletes it once the row counts match.
+- **Promos re-filed:** SV and ME promos have bare numbers on PriceCharting, so they had been saved under WoTC / Nintendo since 2026-11-26. They are now told apart by TCGplayer id, history included. Jumbo cards go to MISC `jumbo-cards-pokemon`.
+- **Energy cards cut** (user decision): `is_cut_energy` keeps them out of the snapshot, and `data/cut_energy_cards.csv` drops the tracked ones from the dashboard, indexes, graded prices and JustTCG refresh. Kept: gold secret-rare energies and the Crown Zenith textured full arts. Rows saved before the cut are still in the files.

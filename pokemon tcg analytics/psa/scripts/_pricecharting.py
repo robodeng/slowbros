@@ -16,6 +16,7 @@ BASE      = os.path.join(PSA_DIR, "..")                                       # 
 DATA_DIR  = os.path.join(PSA_DIR, "data")
 SWSH_HIST = os.path.join(BASE, "..", "pokemon swsh sealed analytics", "data", "swsh_chase_history.parquet")   # parquet is the live file; the CSV is pre-migration
 VINTAGE_HIST = os.path.join(BASE, "data", "vintage", "vintage_history.parquet")   # older eras (ORIG..SM, MISC)
+CUT_ENERGY = os.path.join(BASE, "data", "cut_energy_cards.csv")   # energy cards dropped 2026-12-29
 VINTAGE_MATCH_REPORT = os.path.join(BASE, "psa", "data", "vintage_match_report.csv")
 
 MAP_CSV     = os.path.join(DATA_DIR, "pc_card_map.csv")          # card_id -> PriceCharting product id
@@ -110,6 +111,7 @@ def card_universe():
         v["source"] = "vintage"
         parts.append(v)
     uni = pd.concat(parts, ignore_index=True).drop_duplicates("card_id")
+    uni = uni[~uni["card_id"].isin(pd.read_csv(CUT_ENERGY)["card_id"])]
     uni["tcgplayer_id"] = pd.to_numeric(uni["tcgplayer_id"], errors="coerce").astype("Int64")
     # "SM - Team Up" / "ME: 30th Celebration" -> "Pokemon Team Up" / "Pokemon 30th Celebration"
     uni["pc_set_guess"] = "Pokemon " + uni["set_name"].str.replace(r"^.*?(: | - )", "", regex=True)

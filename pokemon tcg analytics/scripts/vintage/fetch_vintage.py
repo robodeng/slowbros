@@ -45,6 +45,7 @@ load_dotenv(os.path.join(BASE, ".env"))
 API = "https://api.justtcg.com/v1"
 HEADERS = {"x-api-key": os.environ.get("JUSTTCG_API_KEY", "")}
 CONFIG = os.path.join(BASE, "data", "era_config.json")
+CUT_ENERGY = os.path.join(BASE, "data", "cut_energy_cards.csv")   # energy cards dropped 2026-12-29
 OUT_DIR = os.path.join(BASE, "data", "vintage")
 CHECKPOINT = os.path.join(OUT_DIR, "checkpoint.json")
 HISTORY = os.path.join(OUT_DIR, "vintage_history.parquet")
@@ -314,6 +315,7 @@ def main():
             print(f"[list {i}/{len(todo)}] {era} {s}: {n} line items | quota left {remaining}")
         write_rarities(st)
         items = pd.read_parquet(ITEMS) if os.path.exists(ITEMS) else pd.DataFrame(columns=ITEM_COLS)
+        items = items[~items["card_id"].isin(pd.read_csv(CUT_ENERGY)["card_id"])]
         # Phase 2
         left = (~items["card_id"].isin(st["history_done"].keys())).sum()
         if left:

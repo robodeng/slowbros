@@ -9,6 +9,7 @@
 *.parquet
 *.csv
 !data/sv_frozen_cards.csv
+!data/cut_energy_cards.csv
 !data/swsh_frozen_top600.csv
 *.bak
 *.bak_*

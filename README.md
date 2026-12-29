@@ -26,7 +26,7 @@ Folder names match the local project folders exactly (spaces included) so the sc
 
 | Cadence | What |
 |---|---|
-| Daily | PriceCharting graded prices + PSA pop batch; SV/ME cards (by card ID), sealed, SWSH top 600 (by card ID), Sun & Moon; all builds |
+| Daily | PriceCharting graded prices (every card in every English main-era set except energies, one file per month in `psa/data/era_price_snapshots/`) + PSA pop batch; SV/ME cards (by card ID), sealed, SWSH top 600 (by card ID), Sun & Moon; all builds |
 | Every 3 days | XY and older, Promos & specials (`data/era_config.json` `refresh_days`) |
 
 JustTCG's quota resets at 00:00 UTC. If it is spent, the builds still run on the PriceCharting data. A failed run shows red in the Actions tab and GitHub emails the repo owner.
