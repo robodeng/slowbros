@@ -66,22 +66,38 @@ jobs:
 
       # Saves even when a job failed, so the jobs that did succeed (and spent quota) are kept.
       - name: Save data branch
+        id: save
         if: always() && steps.restore.outcome == 'success'
         env:
           JUSTTCG_API_KEY: ${{ secrets.JUSTTCG_API_KEY }}
           PRICECHARTING_API_KEY: ${{ secrets.PRICECHARTING_API_KEY }}
         run: bash ops/ci_data.sh save
 
-      # Rollback copies (14 days) of the time-series data; images are re-downloadable and left out.
+      # Rollback copies (90 days, GitHub's maximum for public repos) of the time-series data; images are re-downloadable and left out.
       - name: Back up data
         if: always() && steps.restore.outcome == 'success'
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         with:
           name: data-${{ github.run_id }}-${{ github.run_attempt }}
-          retention-days: 14
+          retention-days: 90
           path: |
             ${{ runner.temp }}/data-branch
             !${{ runner.temp }}/data-branch/.git
             !${{ runner.temp }}/data-branch/**/card_art/**
             !${{ runner.temp }}/data-branch/**/art/**
             !${{ runner.temp }}/data-branch/publish/**
+
+      # Permanent copy: the month's first good save becomes a GitHub Release (same files as above).
+      # Runs daily and skips once the month has one, so a failed 1st of the month catches up the next day.
+      - name: Monthly backup release
+        if: always() && steps.save.outcome == 'success'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          TAG="data-backup-$(date -u +%Y-%m)"
+          if gh release view "$TAG" >/dev/null 2>&1; then echo "$TAG already exists."; exit 0; fi
+          tar -czf "$RUNNER_TEMP/$TAG.tar.gz" -C "$RUNNER_TEMP/data-branch" \
+            --exclude=.git --exclude=card_art --exclude=art --exclude=./publish .
+          gh release create "$TAG" "$RUNNER_TEMP/$TAG.tar.gz" --target "$GITHUB_SHA" --latest=false \
+            --title "Data backup $(date -u +%Y-%m)" \
+            --notes "Price history as of $(date -u +%F). Card art and the built page are left out."

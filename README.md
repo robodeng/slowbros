@@ -14,7 +14,7 @@ Folder names match the local project folders exactly (spaces included) so the sc
 | Branch | Holds |
 |---|---|
 | `main` | Code and config only. |
-| `data` | Everything the pipeline produces: parquet/CSV history, PSA data, card-art cache, built page (`publish/`), `ops/last_run.txt`, `ops/state/`. One commit, replaced daily (force-pushed), so daily data files don't bloat git history. 14 days of rollback copies are kept as workflow artifacts on each run. |
+| `data` | Everything the pipeline produces: parquet/CSV history, PSA data, card-art cache, built page (`publish/`), `ops/last_run.txt`, `ops/state/`. One commit, replaced daily (force-pushed), so daily data files don't bloat git history. Rollback copies: each run's workflow artifact (90 days), plus a permanent `data-backup-YYYY-MM` release each month. |
 
 ## Schedule (no Mac needed)
 
