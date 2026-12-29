@@ -16,7 +16,7 @@ import matplotlib.ticker as mticker
 import io
 
 ROOT      = os.path.join(os.path.dirname(__file__), "..")
-DATA_FILE = os.path.join(ROOT, "data", "sir_history_cache.parquet")
+DATA_FILE = os.path.join(ROOT, "..", "pokemon tcg analytics", "data", "sir_history_cache.parquet")
 OUT_HTML  = os.path.join(ROOT, "reports", "sir_report.html")
 TODAY     = datetime.today().replace(hour=0, minute=0, second=0, microsecond=0)
 

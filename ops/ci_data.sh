@@ -20,7 +20,10 @@ restore)
     git fetch -q --depth=1 origin data
     git worktree add -q --detach "$WT" FETCH_HEAD
     # --ignore-existing: code/config tracked on main (era_config.json, frozen lists) always wins.
-    rsync -a --ignore-existing --exclude '.git' "$WT/" "$BASE/"
+    # The two excluded report folders were deleted 2026-12; not restoring them drops them at the next save.
+    rsync -a --ignore-existing --exclude '.git' \
+      --exclude '/pokemon tcg analytics/data/gengar/' --exclude '/pokemon tcg analytics/data/mega_charizard_x/' \
+      "$WT/" "$BASE/"
     find "$WT" -type f -not -path '*/.git/*' | wc -l | tr -d ' ' > "${RUNNER_TEMP:-/tmp}/data_file_count"
     echo "Restored data branch ($(cat "${RUNNER_TEMP:-/tmp}/data_file_count") files)."
   else

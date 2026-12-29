@@ -21,7 +21,7 @@ import warnings
 warnings.filterwarnings("ignore")
 
 BASE = os.path.dirname(os.path.abspath(__file__))
-DATA_DIR = os.path.join(BASE, "../data")
+DATA_DIR = os.path.join(BASE, "../../pokemon tcg analytics/data")
 REPORTS_DIR = os.path.join(BASE, "../reports")
 
 # ─────────────────────────────────────────────────

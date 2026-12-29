@@ -5,6 +5,7 @@ Daily Pokémon TCG price-tracking pipeline behind the Chase Cards dashboard (10 
 - `pokemon tcg analytics/` — chase cards for every era, PriceCharting/PSA graded prices (`psa/`), vintage history (`scripts/vintage/`), era indexes, card signals, retention curves and the dashboard build scripts.
 - `pokemon sealed analytics/` — SV/ME sealed products.
 - `pokemon swsh sealed analytics/` — Sword & Shield chase cards (frozen top 600) and sealed products.
+- `one-off reports/` — finished reports and the scripts that made them. The nightly job never uses this folder.
 - `ops/` — the pipeline runner (`run_pipeline.sh`), data-branch sync (`ci_data.sh`), and the retired Mac launchd setup kept for reference.
 
 Folder names match the local project folders exactly (spaces included) so the scripts' relative sibling paths work in a clone.
