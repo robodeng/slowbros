@@ -36,6 +36,7 @@ SET_ID_PREFIXES = ("sv", "me")  # Scarlet & Violet / Mega Evolution eras —
 
 TODAY    = date.today().isoformat()
 SLEEP    = 0.2
+HISTORY_DURATION = "180d"   # past daily prices come with the same request, so missed days refill
 REFETCH_DAYS = 1   # always refetch sealed — products change price daily
 
 
@@ -137,18 +138,31 @@ SET_RELEASE = {
 TARGET_CATEGORIES = {"PC ETB", "ETB", "Booster Box"}
 
 
+class QuotaSpent(Exception):
+    """Daily or monthly JustTCG quota used up: waiting won't help."""
+
+
+def get_with_wait(params):
+    """GET /cards, waiting out the per-minute limit. Both limits answer 429, so tell them apart by body."""
+    for _ in range(6):
+        resp = requests.get(f"{BASE_URL}/cards", headers=HEADERS, params=params, timeout=30)
+        if resp.status_code != 429:
+            break
+        if "DAILY_LIMIT" in resp.text or "MONTHLY_LIMIT" in resp.text:
+            raise QuotaSpent("JustTCG request limit reached")
+        print("      per-minute limit, waiting 20s", flush=True)
+        time.sleep(20)
+    resp.raise_for_status()
+    return resp
+
+
 def fetch_sealed_products(set_id):
     rows = []
     offset = 0
     limit  = 100
     while True:
-        resp = requests.get(
-            f"{BASE_URL}/cards",
-            headers=HEADERS,
-            params={"set": set_id, "condition": "Sealed", "limit": limit, "offset": offset},
-            timeout=15,
-        )
-        resp.raise_for_status()
+        resp = get_with_wait({"set": set_id, "condition": "Sealed", "limit": limit, "offset": offset,
+                              "priceHistoryDuration": HISTORY_DURATION})
         data = resp.json().get("data", [])
         if not data:
             break
@@ -192,6 +206,18 @@ def product_to_row(prod, set_id, today_str):
         "max_price_7d":        v.get("maxPrice7d"),
         "stddev_price_30d":    v.get("stddevPopPrice30d"),
     }
+
+
+def missed_day_rows(prod, row, existing_keys):
+    """Rows for past days not saved yet: price only, since JustTCG's other stats describe today."""
+    base = {k: row[k] for k in ("product_id", "product_name", "set_id", "set_name", "category", "msrp", "tcgplayer_id")}
+    out = []
+    for h in (prod.get("variants") or [{}])[0].get("priceHistory") or []:
+        day = datetime.fromtimestamp(h["t"], tz=timezone.utc).strftime("%Y-%m-%d")
+        if h.get("p") and day < TODAY and (row["product_id"], day) not in existing_keys:
+            existing_keys.add((row["product_id"], day))
+            out.append({**dict.fromkeys(row), **base, "date": day, "price": round(h["p"], 2)})
+    return out
 
 
 def load_fetch_log():
@@ -246,8 +272,14 @@ def main():
         print(f"[{i:2d}/{len(TARGET_SETS)}] FETCH {set_id}  (last={last_fetch})", flush=True)
         try:
             products = fetch_sealed_products(set_id)
+        except QuotaSpent as e:
+            print(f"  ✗ {e}")
+            break
         except Exception as e:
             print(f"  ✗ Error: {e}")
+            continue
+        if not any(product_category(p["name"]) in TARGET_CATEGORIES for p in products):
+            print("  ✗ Error: no ETBs or booster boxes returned")
             continue
 
         fetched = 0
@@ -256,6 +288,7 @@ def main():
             if cat not in TARGET_CATEGORIES:
                 continue
             row = product_to_row(prod, set_id, TODAY)
+            new_rows += missed_day_rows(prod, row, existing_keys)
             key = (row["product_id"], TODAY)
             if key in existing_keys:
                 continue
@@ -320,6 +353,11 @@ def main():
 
     print(f"\nHistory: {HISTORY_CSV}")
     print(f"Snapshot: {SNAPSHOT_CSV}")
+
+    # Exit non-zero so the job shows as failed and the retry fetches only these sets.
+    missing = [s for s in TARGET_SETS if fetch_log.get(s) != TODAY]
+    if missing:
+        sys.exit(f"INCOMPLETE: no prices today for {len(missing)} of {len(TARGET_SETS)} sets: {', '.join(missing)}")
 
 
 if __name__ == "__main__":
