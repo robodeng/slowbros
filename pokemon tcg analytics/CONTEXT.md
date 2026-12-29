@@ -156,3 +156,10 @@ A **working, daily-refreshing chase-cards dashboard** (`artifacts/chase_cards.ht
 - **One file per month:** `psa/data/era_price_snapshots/YYYY-MM.parquet` (`pd.read_parquet` on the folder reads them all). The first run splits the old single file and deletes it once the row counts match.
 - **Promos re-filed:** SV and ME promos have bare numbers on PriceCharting, so they had been saved under WoTC / Nintendo since 2026-11-26. They are now told apart by TCGplayer id, history included. Jumbo cards go to MISC `jumbo-cards-pokemon`.
 - **Energy cards cut** (user decision): `is_cut_energy` keeps them out of the snapshot, and `data/cut_energy_cards.csv` drops the tracked ones from the dashboard, indexes, graded prices and JustTCG refresh. Kept: gold secret-rare energies and the Crown Zenith textured full arts. Rows saved before the cut are still in the files.
+
+## 2026-12-29: older prices for every card (one-off backfill, not in the nightly job)
+- **`scripts/backfill_tcgcsv.py`**: daily TCGplayer market price for every card in the 180 saved English sets (21,865 cards, energy cards cut the same way) from TCGCSV's free archive, 2024-02-08 onward. Output `data/tcgcsv_history/YYYY-MM.parquet` + `data/tcgcsv_cards.parquet`. No JustTCG requests. The site throttles hard: one archive every 30 s, never re-download.
+- **Same level as JustTCG Near Mint:** within 2% for 84-99% of $5+ cards by era, within 10% for 99% (Dec 16-29, 2026).
+- **`scripts/backfill_tcgdex.py`**: recorded TCGplayer sales by condition, Nov 2022 - Nov 2023 and May - Sep 2024 (TCGdex repo). 2022-2023 is Lightly Played level only, so use it for direction, not Near Mint prices. Output `data/tcgdex_sales.parquet`.
+- **Before Nov 2022:** only PriceCharting's monthly chart (from Jan 2021), readable with `psa/scripts/fetch_pc_history.py`. TCGplayer's terms forbid scraping its site.
+- Nothing on the dashboard reads these files yet.
