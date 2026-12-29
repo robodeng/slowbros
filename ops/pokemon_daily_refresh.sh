@@ -132,15 +132,14 @@ RAN=0
 
 if [ "$QUOTA_SPENT" -eq 0 ]; then
 # Cadence (2026-11-27, to fit JustTCG's 10k/month cap): SM, SWSH, SV, ME refresh daily; XY and
-# older plus Promos & specials every 3 days (job 19, era_config.json "refresh_days"); job 4
-# every 14 days. Job 1 refreshes cached SV/ME sets by card ID (~40 requests) every day.
+# older plus Promos & specials every 3 days (job 19, era_config.json "refresh_days").
+# Job 1 refreshes cached SV/ME sets by card ID (~40 requests) every day.
 run_job "1. SIR/IR card history (SV + ME)"  "$BASE/pokemon tcg analytics"         "scripts/fetch_sir_incremental.py"
 # Fills early history for cards added to tracking late (by-ID, 1y window). Makes no
 # requests once nothing has a gap. Added 2026-11-26 for White Flare / Black Bolt.
 run_job "17. Backfill late-added card history"   "$BASE/pokemon tcg analytics"      "scripts/backfill_card_history.py"
 run_job "2. Card TCGplayer ID metadata"     "$BASE/pokemon tcg analytics"         "scripts/fetch_card_metadata.py"
 run_job "3. Sealed history (SV + ME)"       "$BASE/pokemon sealed analytics"      "scripts/fetch_sealed_incremental.py"
-run_job "4. Set total value history"        "$BASE/pokemon tcg analytics"         "scripts/fetch_set_value_daily.py"
 run_job "5. SWSH sealed history"            "$BASE/pokemon swsh sealed analytics" "scripts/fetch_sealed_swsh.py"
 run_job "6. SWSH chase-card history"        "$BASE/pokemon swsh sealed analytics" "scripts/fetch_swsh_chase_cards.py"
 # Vintage/older eras (ORIG, NEO, PLAT, HGSS, XY, SM, MISC per data/era_config.json). Runs after
