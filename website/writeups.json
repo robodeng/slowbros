@@ -1,0 +1,55 @@
+{
+ "asOf": "2026-12-29",
+ "blurbs": {
+  "ORIG": "The Original series index is at its high at 158.4, up 1.9% over 30 days, with 52% of cards up over 30 days and 88% up over the past year. Base Set is the weakest set with a median drop of 2% over 30 days, while Base Set 2 and Gym Heroes lead with small gains. Fossil Aerodactyl (1st Edition) rose 42% in a week to $34.89, and WoTC Promo Ho-oh [Pokemon Center NY] is up 30% over 30 days to $161.57.",
+  "NEO": "The Neo series index is at its high at 174.9, up 8.1% over 30 days, and 64% of its cards rose over 30 days. Southern Islands is the strongest set with a median gain of 4.8%, while Neo Destiny and Neo Genesis are flat. Neo Genesis Lugia (Unlimited Holofoil) rose 13% in a week to $763.49 and is up 49% over 30 days, and Neo Destiny Shining Tyranitar (1st Edition Holofoil) Secret is up 78% over 30 days to about $4,099.",
+  "PLAT": "The Platinum series index is at its high at 244.5, up 3.5% over 30 days, with 59% of cards up over 30 days and 98% up over the past year. Arceus leads the sets with a median gain of 2.8%, while Rising Rivals is flat. Platinum Shaymin LV.X (Sky Forme) rose 23% in a week to $128.75 and is up 28% over 30 days.",
+  "HGSS": "The HeartGold & SoulSilver series index is at its high at 300.5, up 5.5% over 30 days, and 76% of cards rose over 30 days. HeartGold SoulSilver leads the sets with a median gain of 5.5%, and Triumphant is the softest at 2.2%. Unleashed Raikou & Suicune Legend (Top) rose 16.7% in a week to $349.74, and Undaunted Espeon (Prime) is up 30% over 30 days to $649.99.",
+  "XY": "The XY series index is at its high at 142.9, up 1.7% over 30 days, with 59% of cards up over 30 days. XY - Evolutions is the strongest set with a median gain of 4%, while Generations: Radiant Collection is down 2.4%. XY - Fates Collide Kingdra EX has doubled over 30 days to $7.30, and XY - Ancient Origins Lugia EX rose 19% in a week to $39.39.",
+  "SM": "The Sun & Moon index is at its high at 145.8, up 3% over 30 days, with 56% of cards up over 30 days. Hidden Fates leads the sets with a median gain of 6.7%, while SM - Crimson Invasion is the weakest, down 0.5%. SM - Celestial Storm Mr. Mime GX (Full Art) rose 25% in a week to $43.49, and SM - Lost Thunder Lugia GX (Full Art) is up 30% over 30 days to $166.77.",
+  "MISC": "The Promos & specials index is at its high at 241.1, up 6.8% over 30 days, with 68% of cards up over 30 days. POP Series 9 leads the sets with a median gain of 27.9%, followed by Dragon Vault at 9.3%. Diamond and Pearl Promos Infernape LV.X rose 54% in a week to $350 and is up 192% over 30 days, and Black and White Promos Zoroark rose 7.2% in a week to $112.38.",
+  "SWSH": "The Sword & Shield index is at 106.4, 12% below its July peak, and slipped 1.2% over 30 days. Still, 55% of cards rose over 30 days, compared with 39% over six months. SWSH03: Darkness Ablaze is the strongest set with a median gain of 6.5%, while SWSH05: Battle Styles is the weakest, down 0.5%. Silver Tempest Lugia VSTAR rose 19% in a week to $8.35, and Chilling Reign Galarian Slowking V (Alternate Full Art) is up 20% over 30 days to $128.99.",
+  "SV": "The Scarlet & Violet index is at 82.0, 33% below its June peak, and dipped 1.7% over 30 days. About 44% of cards rose over 30 days, well above the 6.5% that are up over six months. SV03: Obsidian Flames leads the sets with a median gain of 8%, while SV: White Flare is the weakest, down 4.6%. Stellar Crown Bulbasaur IR at $79.78 is near its cheapest all year and has already bounced off its low, up 2.1% in a week.",
+  "ME": "The Mega Evolution index is at 42.3, 58% below its October 2025 peak, and rose 2.5% over 30 days. Only 38% of cards rose over 30 days and 8% over the past year. ME02: Phantasmal Flames leads the sets with a median gain of 4.1%, while ME06: Delta Reign is the weakest, down 10.1%. Ascended Heroes Mega Gengar ex SIR 284/217 is up 22% over 30 days to $628.09 and is still near its cheapest all year."
+ },
+ "changes": {
+  "ORIG": [
+   "The index rose to 158.4 from 158.1 on Dec 26, while the 30-day gain eased to 1.9% from 2.5%.",
+   "New among cheaper cards on the rise: Jungle Scyther (1st Edition) at $42.07, up 37% in a week, and Jungle Clefable (Unlimited) at $9.61, up 36.5% in a week.",
+   "Base Set Venusaur joined the bigger cards turning up at $142.06, up 2.8% in a week."
+  ],
+  "NEO": [
+   "The 30-day gain grew to 8.1% from 5.1% on Dec 26, while the share of cards up over 30 days slipped to 64% from 67.2%."
+  ],
+  "PLAT": [
+   "The index rose to 244.5 from 243.3 on Dec 26, while the share of cards up over 30 days eased to 59.1% from 60.8%."
+  ],
+  "HGSS": [
+   "The share of cards up over 30 days rose to 75.5% from 72.1% on Dec 26, and the index rose to 300.5 from 299.2."
+  ],
+  "XY": [
+   "The index edged up to 142.9 from 142.7 on Dec 26, while the share of cards up over 30 days eased to 59.1% from 60.5%.",
+   "New among cheaper cards on the rise: XY - Ancient Origins Lugia EX at $39.39, up 19.4% in a week, and XY Promos Victini at $12.62, up 5.6% in a week."
+  ],
+  "SM": [
+   "The index edged up to 145.8 from 145.7, while the 30-day gain eased to 3% from 3.3%.",
+   "New among cheaper cards on the rise: SM - Celestial Storm Mr. Mime GX (Full Art) at $43.49, up 25% in a week, and SM Promos Raikou GX at $15.72, up 10.5% in a week."
+  ],
+  "MISC": [
+   "The index rose to 241.1 from 240.1 on Dec 26, while the 30-day gain eased to 6.8% from 7.1%."
+  ],
+  "SWSH": [
+   "The 30-day drop narrowed to 1.2% from 1.5%, while the index held at 106.4.",
+   "New among cheaper cards on the rise: Shining Fates Morpeko VMAX at $4.87, up 27.5% in a week, and Silver Tempest Lugia VSTAR at $8.35, up 19.1% in a week."
+  ],
+  "SV": [
+   "The 30-day drop eased to 1.7% from 1.9%, while the index held at 82.0.",
+   "New among cheaper cards on the rise: Scarlet & Violet 151 Caterpie IR 172/165 at $17.83, up 13.6% in a week, and Scarlet & Violet 151 Tangela IR 178/165 at $12.18, up 8.2% in a week."
+  ],
+  "ME": [
+   "The share of cards up over 30 days rose to 37.7% from 35.4%, and 58 cards have now bounced off their lows, up from 54.",
+   "New among cheaper cards on the rise: Ascended Heroes Fan Rotom IR 250/217 at $3.22, up 59.4% in a week, and Ascended Heroes Budew IR 221/217 at $5.21, up 13% in a week. Both are near their cheapest all year."
+  ]
+ },
+ "cheap_blurb": "Among older cards, Fossil Aerodactyl (1st Edition) rose 42% in a week to $34.89, and Jungle Scyther (1st Edition) rose 37% in a week to $42.07. In Sun & Moon, SM - Celestial Storm Mr. Mime GX (Full Art) gained 25% in a week to $43.49. Among newer cards, Ascended Heroes Fan Rotom IR 250/217 rose 59% in a week to $3.22, and Surging Sparks Vibrava IR 206/191 rose 39% in a week to $3.15."
+}

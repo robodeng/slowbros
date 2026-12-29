@@ -1,0 +1,533 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Long Tail</title>
+<meta name="claude:search" content="A Pokémon card market newsletter with a page per era. It shows price indexes for each era and for each set within it, lists of cheaper and pricier cards on the rise, grading picks and cards falling hardest, each with small price charts. It reads like a market letter or a card price tracker.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a trading-desk market letter for one collectibles shop, plain and numeric
+   IDEA: an MTGStocks-style mover sheet: card art beside its own price tape
+   PICTURE: card + line chart pairs; the hero is the Surging Sparks Pikachu tape with its support line
+   COLOUR and TYPE: Slow Bros coral field, ink, white paper; green up, red down; Space Grotesk + Inter
+   LAYOUT: coral masthead band, hero chart, card grid, then two grading tables */
+:root{color-scheme:light dark;--bg:light-dark(#fff,#141016);--paper:light-dark(#fff7f5,#1e1820);--ink:light-dark(#1b1420,#f6eef0);--mute:light-dark(#6d6370,#b3a8b4);--line:light-dark(#ecdcdc,#352b36);--coral:#ff6b5e;--coralD:light-dark(#b8332a,#ff8a7f);--up:light-dark(#0b7a3b,#3ccf7a);--dn:light-dark(#c62e2e,#ff6d6d);--chip:light-dark(#fde8e5,#3a2328)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Space Grotesk",Inter,sans-serif;line-height:1.08;text-wrap:balance;margin:0}
+.band{padding:clamp(24px,4vw,56px) max(5vw,16px)}.wrap{max-width:1240px;margin:0 auto}
+.num{font-variant-numeric:tabular-nums;white-space:nowrap}.up{color:var(--up)}.dn{color:var(--dn)}.mute{color:var(--mute)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+
+<style>
+.mast{background:var(--coral);color:#1b1420}
+.mast .top{display:flex;flex-wrap:wrap;gap:8px 20px;justify-content:space-between;align-items:baseline;font-weight:600;font-size:14px}
+.mast h1{font-size:clamp(30px,4.6vw,50px);margin:14px 0 10px;max-width:22ch}
+.mast p{max-width:68ch;margin:0;font-size:17px}
+.wl h2{font-size:clamp(24px,3vw,34px);margin:6px 0 10px;max-width:30ch}.wl .kpis{margin-top:16px}.wl .kpi{background:var(--chip);color:var(--ink)}
+.ixg{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr));gap:12px;margin:12px 0 26px}
+.ix{display:block;border:1px solid var(--line);border-radius:12px;padding:12px 14px 8px;background:var(--bg);color:var(--ink);text-decoration:none}
+.ix:hover{border-color:var(--ink)}.ix:focus-visible{outline:3px solid var(--coral);outline-offset:2px}
+.ix h3{font:600 16px/1.25 Inter,sans-serif}.ix .px{margin:2px 0 0}.ix .px b{font-size:24px}
+.ix .sub{font-size:13px;color:var(--mute)}.ixc{position:relative;height:70px;margin-top:6px}.ixc>svg{position:absolute;inset:0;width:100%;height:100%;touch-action:pan-y;cursor:crosshair}
+.grp{font:700 13px Inter,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--mute);margin:18px 0 0}
+.eh{border-top:2px solid var(--ink);padding-top:14px;margin-top:30px}.eh:first-of-type{margin-top:12px}
+.eh .hd{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:4px 16px}
+.eh h3{font-size:clamp(20px,2.4vw,24px)}.eh h3 a{color:inherit}.eh .lead{max-width:75ch;margin:6px 0 10px;font-size:15px}
+.tagl{font-size:13px;font-weight:700;letter-spacing:.03em;border-radius:999px;padding:1px 8px;background:var(--chip);color:var(--coralD)}
+.tagl.up{background:light-dark(#dff3e6,#173a24);color:var(--up)}.tagl.dn{background:light-dark(#fde3e3,#3a1c1c);color:var(--dn)}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin-top:22px}
+.kpi{background:#fff4f2;border-radius:10px;padding:10px 14px;color:#1b1420}
+.kpi b{display:block;font:700 26px/1.1 "Space Grotesk",sans-serif}.kpi span{font-size:13px}
+</style>
+<style>
+.nav{background:var(--coral);position:sticky;top:0;z-index:5;border-bottom:1px solid rgba(27,20,32,.15)}
+.nav .wrap{display:flex;gap:6px;overflow-x:auto;padding:8px max(5vw,16px);scrollbar-width:none}
+.nav a{flex:none;font:600 14px Inter,sans-serif;color:#1b1420;text-decoration:none;padding:10px 12px;border-radius:999px;min-height:40px;display:inline-flex;align-items:center}
+.nav .wrap{-webkit-mask-image:linear-gradient(90deg,#000 88%,transparent);mask-image:linear-gradient(90deg,#000 88%,transparent)}
+.nav a[aria-current=page]{background:#1b1420;color:#fff}
+.nav a:focus-visible{outline:3px solid #1b1420;outline-offset:2px}
+@media(min-width:1100px){.nav .wrap{max-width:1240px;margin:0 auto;padding-inline:0}}
+</style>
+<nav class="nav" aria-label="Newsletter pages"><div class="wrap" id="nav"></div></nav>
+<div id="v-week">
+<header class="band mast" id="macro"><div class="wrap">
+  <div class="top"><span>The Long Tail · Slow Bros weekly</span><span class="num" id="macroDate"></span></div>
+  <h1 id="macroH">How every era of the Pokémon card market moved this week</h1>
+  <p id="macroP"></p>
+  <div class="kpis" id="macroK"></div>
+</div></header>
+<div id="weekEras"></div>
+<section class="band sec wl"><div class="wrap">
+  <span class="mute" style="font-size:14px;font-weight:600">Modern chase-card watchlist · prices through Dec 20, 2026</span>
+  <h2>Seven of the eight modern chase cards we watch are up over the last 30 days, though all of them are still near their lows. Only Surging Sparks Pikachu ex SIR (238/191) is still falling.</h2>
+  <p style="max-width:70ch">Three cards rose this past week and are up for the month too: Ascended Heroes Team Rocket's Mewtwo ex SIR 281/217 (up 10% this week), Mega Gengar ex SIR 284/217 (up 4%) and Twilight Masquerade Greninja ex SIR 214/167 (up 2%). All eight are still 41% to 74% below their highs. Surging Sparks Pikachu ex SIR (238/191), the card we're watching most closely, closed Dec 20 at about $207, back at its lowest price of the year.</p>
+  <div class="kpis" id="kpis"></div>
+</div></section>
+
+<style>
+.hero{display:grid;grid-template-columns:minmax(0,190px) minmax(0,1fr);gap:clamp(16px,3vw,36px);align-items:start}
+.hero img{width:100%;border-radius:9px;box-shadow:0 8px 24px rgba(0,0,0,.25)}
+.hero h2{font-size:clamp(26px,3.2vw,36px);margin-bottom:6px}
+.fig{position:relative;min-height:300px}.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+.tl{font-size:12px;fill:var(--mute)}.gl{stroke:var(--line)}
+.notes{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px 22px;margin-top:14px;font-size:15px}
+.notes div{border-top:2px solid var(--ink);padding-top:6px}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:999px;overflow:hidden;margin:8px 0}
+.seg button{font:600 14px Inter,sans-serif;border:0;background:none;color:var(--ink);padding:10px 16px;min-height:44px;cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.seg button:focus-visible{outline:3px solid var(--coral);outline-offset:-3px}
+@media(max-width:600px){.hero{grid-template-columns:1fr}.hero img{max-width:170px}}
+</style>
+<section class="band" style="background:var(--paper)"><div class="wrap hero">
+  <img src="img/pika238.webp" alt="Pikachu ex 238/191 Surging Sparks card">
+  <div>
+    <span class="mute" style="font-size:14px;font-weight:600">Our main card to watch · Surging Sparks SIR</span>
+    <h2>Surging Sparks Pikachu ex SIR (238/191) is at its low for the year, and we can't tell yet if it's done falling</h2>
+    <div class="seg" role="group" aria-label="Chart window" id="seg"><button data-w="30">30D</button><button data-w="90" aria-pressed="true">90D</button><button data-w="365">1Y</button></div>
+    <div class="fig" id="heroFig"><svg></svg></div>
+    <div class="notes">
+      <div>It closed at about $207 on Dec 20, down 0.9% for the week and 5.1% over 30 days. That's the bottom of its range for the past year. In June it got to about $384.</div>
+      <div>The slide is slowing. On Dec 2 it was down 12.9% for the month, and now it's down 5.1%. It still hasn't bounced off its low.</div>
+      <div>We'll call it a turnaround once the 30-day change goes positive and the price stays above about $225, where it was in mid-November.</div>
+    </div>
+  </div>
+</div></section>
+
+<style>
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,360px),1fr));gap:16px;margin-top:18px}
+.card{display:grid;grid-template-columns:96px minmax(0,1fr);gap:12px;border:1px solid var(--line);border-radius:12px;padding:12px;background:var(--bg)}
+.card img{width:96px;border-radius:6px}
+.card h3{font-size:17px}.card .set{font-size:13px;color:var(--mute)}
+.px{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px;margin:4px 0}
+.px b{font:700 22px "Space Grotesk",sans-serif}
+.chip{font-size:13px;font-weight:600;background:var(--chip);border-radius:999px;padding:1px 8px}
+.mini{position:relative;height:96px;grid-column:1/-1}.mini>svg{position:absolute;inset:0;width:100%;height:100%}
+.read{grid-column:1/-1;font-size:14px;margin:0}
+.sec h2{font-size:clamp(24px,3vw,34px)}.sec>p{max-width:70ch}
+</style>
+<section class="band sec"><div class="wrap">
+  <h2>Our eight watchlist cards, all still far below their highs</h2>
+  <p class="mute">The buttons above set how far back each chart goes. The dashed line is the lowest price of the past 90 days, a level traders call support. A green line rose over that stretch and a red one fell.</p>
+  <div class="grid" id="grid"></div>
+</div></section>
+
+<style>
+table{width:100%;border-collapse:collapse;font-size:15px}
+th{font-size:13px;font-weight:600;color:var(--mute);text-align:right;padding:8px;border-bottom:2px solid var(--ink);white-space:nowrap}
+td{padding:8px;border-bottom:1px solid var(--line);text-align:right;vertical-align:middle}
+th:first-child,td:first-child{text-align:left}
+.nm{display:flex;gap:10px;align-items:center}.nm img{width:38px;border-radius:3px}.nm small{display:block;color:var(--mute);font-size:13px}
+.tag{font-size:13px;font-weight:600;border-radius:999px;padding:2px 9px;white-space:nowrap}
+.t-go{background:light-dark(#dff3e6,#173a24);color:var(--up)}.t-wait{background:var(--chip);color:var(--coralD)}.t-no{background:light-dark(#eee,#2a2a2a);color:var(--mute)}
+.scroll{overflow-x:auto}
+.sxt td,.sxt th{text-align:right}.sxt td:first-child,.sxt th:first-child{text-align:left}.sxt .sx{display:block;width:120px;height:32px;margin-top:4px}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mute)}.stack td:empty{display:none}}
+</style>
+<section class="band sec" style="background:var(--paper)"><div class="wrap">
+  <h2>Grading modern cards: a big PSA 10 premium only pays if the card gets 10s often</h2>
+  <p>PSA 10 ÷ raw is how many times the raw price a PSA 10 sells for. Gem rate is the share of all PSA-graded copies that got a 10. Expected profit is our data's expected profit from grading one copy: each grade's price weighted by how often PSA gives it, minus the raw price and fees. Black Bolt Seismitoad IR (105/086) has a high multiple and a low gem rate, so grading it is a lottery ticket. The Ascended Heroes SIRs (Pikachu ex 276/217, Mega Gengar ex 284/217, Team Rocket's Mewtwo ex 281/217 and Lillie's Clefairy ex 280/217) only about double at a 10, but more than 60% of graded copies get one, which makes them the steadier bet.</p>
+  <div class="scroll"><table class="stack" id="modern"><thead><tr><th>Card</th><th>Raw</th><th>PSA 10</th><th>PSA 10 vs raw</th><th>% graded 10</th><th>Expected profit</th><th>Month</th><th>Our take</th></tr></thead><tbody></tbody></table></div>
+</div></section>
+
+<section class="band sec"><div class="wrap">
+  <h2>Vintage (WotC era): value them as a PSA 7 to 9, and count a 10 as a bonus</h2>
+  <p>Only 0.3% to 14% of graded WotC-era copies get a 10, so these numbers leave PSA 10 out. EV (7 to 9) averages the PSA 7, 8 and 9 prices, weighted by how PSA's population splits across those grades. It's roughly what a clean-looking raw copy should be worth if it grades somewhere in that range. Net takes off the raw price and an assumed grading fee: $25 if the graded value is under $500, $75 up to $1,500, and $150 above that. Breakeven is the lowest grade that covers the raw price plus the fee.</p>
+  <div class="scroll"><table class="stack" id="vint"><thead><tr><th>Card</th><th>Raw NM</th><th>PSA 8</th><th>PSA 9</th><th>% graded 7 / 8 / 9</th><th>Likely graded value</th><th>Profit after fee</th><th>Grade needed to break even</th></tr></thead><tbody></tbody></table></div>
+  <h3 style="margin:28px 0 6px;font-size:22px">Mid-era and modern alt arts, which can still get a 10</h3>
+  <p class="mute" style="margin-top:0">These come from our Dec 1 Chase Report, a one-off deep dive on chase cards, which figures expected profit as the PSA 10 price times the gem rate, minus the raw price and fees.</p>
+  <div class="scroll"><table class="stack" id="mid"><thead><tr><th>Card</th><th>Raw</th><th>PSA 10</th><th>PSA 10 vs raw</th><th>% graded 10</th><th>Expected profit</th></tr></thead><tbody></tbody></table></div>
+</div></section>
+</div>
+<style>
+.ehead{background:var(--coral);color:#1b1420}
+.ehead h1{font-size:clamp(30px,4.6vw,48px);margin:6px 0 10px}
+.ehead p{max-width:70ch;margin:0;font-size:17px}
+.chg{max-width:70ch;margin:12px 0 0;padding-left:20px;font-size:16px}.chg li{margin:3px 0}
+.ehead .top{display:flex;flex-wrap:wrap;gap:6px 20px;justify-content:space-between;font-weight:600;font-size:14px}
+.chips{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-top:20px}
+.chips div{background:#fff4f2;border-radius:10px;padding:10px 14px;color:#1b1420}
+.chips b{display:block;font:700 24px/1.1 "Space Grotesk",sans-serif}.chips span{font-size:13px}
+.list h2{font-size:clamp(22px,2.6vw,28px);margin-bottom:6px}
+.list>.wrap>p{max-width:70ch;margin:0 0 14px}
+.rows{display:grid;gap:10px}
+.row{display:grid;grid-template-columns:minmax(0,1fr) 120px;gap:6px 16px;background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.row h3{font:600 16px/1.3 Inter,sans-serif;margin:0}
+.row .meta{font-size:14px;display:flex;flex-wrap:wrap;gap:4px 12px;margin-top:4px}
+.row .why{grid-column:1/-1;font-size:14px;color:var(--mute);margin:0}
+.row svg{width:120px;height:44px;align-self:center}
+.empty{color:var(--mute);font-style:italic}
+.ctl{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px}
+.ctl button{font:600 14px Inter,sans-serif;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:999px;padding:8px 14px;min-height:44px;cursor:pointer}
+.ctl button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.row.art{grid-template-columns:60px minmax(0,1fr) 120px}
+.thumb{width:60px;height:84px;border-radius:4px;background-repeat:no-repeat;background-color:var(--line);align-self:start}
+@media(max-width:600px){.row{grid-template-columns:1fr}.row svg{width:100%}.row.art{grid-template-columns:60px minmax(0,1fr)}.row.art svg{grid-column:1/-1}}
+</style>
+<div id="v-other" hidden></div>
+
+<style>.foot{font-size:14px;color:var(--mute)}.foot li{margin:4px 0}</style>
+<footer class="band foot" style="background:var(--paper)"><div class="wrap">
+  <b style="color:var(--ink)">How to read this, and what it can't tell you</b>
+  <ul>
+    <li>Raw prices are near-mint market prices from the Slow Bros chase card pipeline, updated daily through Dec 20, 2026. PSA populations are as of Nov 26. The charts are rebuilt from the dashboard's compressed daily prices, so small steps in the lines are rounding.</li>
+    <li>PSA populations only count copies people chose to send in, and people send their best ones. A typical raw copy will grade lower than these splits suggest. That's especially true for vintage, where "NM" listings are often 6s and 7s.</li>
+    <li>Vintage raw NM prices come from few sales and often run high. Check eBay sold prices for the actual copy before doing any grading math.</li>
+    <li>This is market data, not financial advice.</li>
+  </ul>
+</div></footer>
+
+<style>
+.fig>svg,.mini>svg,.row svg{touch-action:pan-y;cursor:crosshair}
+.lt-tip{position:fixed;z-index:20;pointer-events:none;background:var(--ink);color:var(--bg);font:500 13px/1.3 Inter,sans-serif;padding:5px 9px;border-radius:7px;white-space:nowrap;box-shadow:0 4px 14px rgba(0,0,0,.25);transform:translate(-50%,calc(-100% - 12px))}
+.lt-tip b{font:700 15px "Space Grotesk",sans-serif;font-variant-numeric:tabular-nums;display:block}
+.lt-tip[hidden]{display:none}
+</style>
+<script>
+{
+const tip=document.createElement('div');tip.className='lt-tip';tip.hidden=true;tip.setAttribute('role','status');
+document.addEventListener('DOMContentLoaded',()=>document.body.appendChild(tip));
+const money=v=>'$'+(v>=1000?Math.round(v).toLocaleString('en-US'):(+v).toFixed(v<100?2:0));
+let cur=null;
+function hide(){tip.hidden=true;if(cur){const g=cur.querySelector('g.lt-hov');if(g)g.remove();cur=null;}}
+window.ltTip=(svg,d)=>{svg._tip=d;if(cur===svg||!document.body.contains(cur))hide();};
+window.ltMoney=money;
+function show(svg,e){
+  const d=svg._tip;if(!d||!d.xs.length)return hide();
+  const m=svg.getScreenCTM();if(!m)return;
+  const pt=svg.createSVGPoint();pt.x=e.clientX;pt.y=e.clientY;const p=pt.matrixTransform(m.inverse());
+  let k=0,best=Infinity;d.xs.forEach((x,i)=>{const dx=Math.abs(x-p.x);if(dx<best){best=dx;k=i;}});
+  if(cur&&cur!==svg)hide();cur=svg;
+  let g=svg.querySelector('g.lt-hov');if(!g){g=document.createElementNS('http://www.w3.org/2000/svg','g');g.setAttribute('class','lt-hov');g.setAttribute('pointer-events','none');svg.appendChild(g);}
+  const x=d.xs[k],y=d.ys[k];
+  g.innerHTML=`<line x1="${x}" x2="${x}" y1="${d.t}" y2="${d.b}" stroke="var(--mute)" stroke-dasharray="3 3"/><circle cx="${x}" cy="${y}" r="${d.big?5.5:4}" fill="${d.col}" stroke="var(--bg)" stroke-width="2"/>`;
+  tip.innerHTML=`<b>${(d.fmt||money)(d.vals[k])}</b>${d.lab(k)}`;tip.hidden=false;
+  const s=pt;s.x=x;s.y=y;const q=s.matrixTransform(m);
+  const w=tip.offsetWidth/2+6, vw=document.documentElement.clientWidth;
+  tip.style.left=Math.min(Math.max(q.x,w),vw-w)+'px';
+  tip.style.top=Math.max(q.y,tip.offsetHeight+16)+'px';
+}
+const chartOf=e=>{const s=e.target&&e.target.closest?e.target.closest('svg'):null;return s&&s._tip?s:null;};
+document.addEventListener('pointermove',e=>{const s=chartOf(e);if(s)show(s,e);else if(e.pointerType==='mouse'&&cur)hide();},{passive:true});
+document.addEventListener('pointerdown',e=>{const s=chartOf(e);if(s)show(s,e);else hide();},{passive:true});
+document.addEventListener('pointerleave',hide);
+window.addEventListener('scroll',()=>{if(cur)hide();},{passive:true});
+window.addEventListener('hashchange',hide);
+}
+</script>
+<script>
+{
+const $=s=>document.querySelector(s), esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const usd=v=>v==null?'—':'$'+(v>=1000?Math.round(v).toLocaleString('en-US'):v.toFixed(v<100?2:0));
+const usdi=v=>'$'+Math.abs(Math.round(v)).toLocaleString('en-US');
+const pct=v=>v==null?'—':(v>0?'+':'')+v.toFixed(1)+'%', cls=v=>v==null?'':v>=0?'up':'dn';
+let D=null, WIN=90; const charts=[];
+const READ={
+ pika238:'Back at its lowest price of the year, about $207 on Dec 20. We would wait for the 30-day change to turn positive before buying more.',
+ gren214:'Up 9% over 30 days and 2% this week, coming back from a late November low near $217. Still 41% below its July high.',
+ mgreninja:'Up 14% over 30 days off a mid November low near $104, though it slipped 1.6% this week. Still 74% below its high, and it trades a lot.',
+ clefairy:'Up 42% over 30 days off a mid November low near $57, the biggest monthly gain on the list. About flat this week at $87.',
+ trmewtwo281:'Up 10% this week and 18% over 30 days, the best week on the list. Still 65% below its spring spike.',
+ mdarkrai:'Up 8% over 30 days after a 65% slide, and about flat this week. It may be leveling off.',
+ mgengar:'Turning around: up 11% over 30 days and 4% this week, to about $600. Grading it still looks good on paper.',
+ pika276:'Holding around $530, about flat for the week and the month after a 62% fall. Watch for it to get back above $560.'};
+function line(svg,ser,d0,win,big){
+  const W=svg.clientWidth,H=svg.clientHeight; if(!W||!H) return;
+  const n=ser.length, s=ser.slice(Math.max(0,n-win)), off=n-s.length;
+  const lo=Math.min(...s), hi=Math.max(...s), pad=(hi-lo)*.12||1, a=lo-pad, b=hi+pad;
+  const L=big?52:4, R=big?16:4, T=big?14:6, B=big?26:4, pw=W-L-R, ph=H-T-B;
+  const X=i=>L+i/(s.length-1)*pw, Y=v=>T+(1-(v-a)/(b-a))*ph;
+  const sup=Math.min(...ser.slice(Math.max(0,n-90)));
+  const p=s.map((v,i)=>(i?'L':'M')+X(i).toFixed(1)+','+Y(v).toFixed(1)).join('');
+  const ch=(s[s.length-1]/s[0]-1)*100, col=ch>=0?'var(--up)':'var(--dn)';
+  let g='';
+  if(big){[a+pad,(a+b)/2,b-pad].forEach(v=>{g+=`<line class="gl" x1="${L}" x2="${W-R}" y1="${Y(v)}" y2="${Y(v)}"/><text class="tl" x="${L-8}" y="${Y(v)+4}" text-anchor="end">$${Math.round(v)}</text>`});
+    const dd=new Date(d0+'T00:00:00'); const lab=i=>{const t=new Date(dd);t.setDate(t.getDate()+off+i);return t.toLocaleDateString('en-US',{month:'short',day:'numeric'})};
+    [0,Math.floor((s.length-1)/2),s.length-1].forEach((i,k)=>{g+=`<text class="tl" x="${X(i)}" y="${H-6}" text-anchor="${['start','middle','end'][k]}">${lab(i)}</text>`});}
+  g+=`<path d="${p}L${X(s.length-1)},${T+ph}L${L},${T+ph}Z" fill="${col}" opacity=".08"/>`;
+  if(sup>=a&&sup<=b) g+=`<line x1="${L}" x2="${W-R}" y1="${Y(sup)}" y2="${Y(sup)}" stroke="var(--mute)" stroke-dasharray="4 4"/>`+(big?`<text class="tl" x="${L+6}" y="${Y(sup)-6}">90-day low $${Math.round(sup)}</text>`:'');
+  g+=`<path d="${p}" fill="none" stroke="${col}" stroke-width="${big?2.5:2}" stroke-linejoin="round"/>`;
+  g+=`<circle cx="${X(s.length-1)}" cy="${Y(s[s.length-1])}" r="${big?5:3.5}" fill="${col}" stroke="var(--bg)" stroke-width="2"/>`;
+  if(big){const ih=s.indexOf(hi); g+=`<text class="tl" x="${Math.min(Math.max(X(ih),L+30),W-R-30)}" y="${Y(hi)-8}" text-anchor="middle">high $${Math.round(hi)}</text>`;}
+  const dd0=new Date(d0+'T00:00:00');
+  svg.innerHTML=g; ltTip(svg,{xs:s.map((v,i)=>X(i)),ys:s.map(v=>Y(v)),vals:s,t:T,b:T+ph,col,big,lab:i=>{const t=new Date(dd0);t.setDate(t.getDate()+off+i);return t.toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'})}}); return ch;
+}
+function draw(){charts.forEach(c=>{const ch=line(c.svg,c.ser,c.d0,WIN,c.big); if(c.chg&&ch!=null){c.chg.textContent=`${WIN===365?'1Y':WIN+'D'} ${pct(ch)}`;c.chg.className='chip '+cls(ch);}})}
+const ro=new ResizeObserver(draw);
+function render(){
+  const C=D.cards, byId=Object.fromEntries(C.map(c=>[c.id,c]));
+  const ups=C.filter(c=>c.v7>0).length;
+  $('#kpis').innerHTML=[[`${ups} of ${C.length}`,'watchlist cards up this week'],['7 of 8','up over 30 days; only Surging Sparks Pikachu ex SIR 238/191 is down'],['$207','Surging Sparks Pikachu ex SIR 238/191, at its lowest in a year'],['+$448','best expected grading profit: Ascended Heroes Pikachu ex SIR 276/217']].map(k=>`<div class="kpi"><b class="num">${esc(k[0])}</b><span>${esc(k[1])}</span></div>`).join('');
+  const hero={svg:$('#heroFig svg'),ser:byId.pika238.series,d0:byId.pika238.d0,big:1}; charts.push(hero); ro.observe(hero.svg);
+  const order=['mgreninja','clefairy','gren214','trmewtwo281','mdarkrai','pika276','mgengar','pika238'];
+  $('#grid').innerHTML=order.map(id=>{const c=byId[id];return `<article class="card"><img src="img/${esc(c.id)}.webp" alt="${esc(c.name)} card" loading="lazy">
+   <div><h3>${esc(c.name)}</h3><div class="set">${esc(c.set)}</div>
+   <div class="px"><b class="num">${usd(c.price)}</b><span class="num ${cls(c.v7)}">7d ${pct(c.v7)}</span><span class="num ${cls(c.v30)}">30d ${pct(c.v30)}</span></div>
+   <div class="px"><span class="chip num" data-chg="${esc(c.id)}"></span>${c.below_high!=null?`<span class="mute num" style="font-size:13px">${Math.abs(c.below_high)}% below its high</span>`:''}<span class="mute num" style="font-size:13px">${c.sales.toLocaleString('en-US')} sales</span></div></div>
+   <div class="mini"><svg data-id="${esc(c.id)}"></svg></div><p class="read">${esc(READ[id]||'')}</p></article>`}).join('');
+  order.forEach(id=>{const c=byId[id],svg=document.querySelector(`svg[data-id="${id}"]`);charts.push({svg,ser:c.series,d0:c.d0,chg:document.querySelector(`[data-chg="${id}"]`)});ro.observe(svg)});
+  const call=m=>{if(m.gem_ev>=250) return ['t-go','Grade clean copies']; if(m.gem==null) return ['t-wait','Too new to judge']; if(m.mult>=5&&m.gem<20) return ['t-wait','Long shot: perfect copies only']; if(m.gem_ev>=100) return ['t-go','Grade if centered']; return ['t-no','Hold raw'];};
+  $('#modern tbody').innerHTML=D.modern.map(m=>{const [k,t]=call(m);return `<tr><td><div class="nm"><img src="img/${esc(m.id)}.webp" alt="" loading="lazy"><span>${esc(m.name)}<small>${esc(m.set)}</small></span></div></td>
+   <td class="num">${usd(m.raw)}</td><td class="num">${usd(m.psa10)}</td><td class="num"><b>${m.mult.toFixed(1)}×</b></td><td class="num">${m.gem==null?'—':m.gem+'%'}</td>
+   <td class="num ${cls(m.gem_ev)}">${m.gem_ev==null?'—':(m.gem_ev>0?'+':'−')+usdi(m.gem_ev)}</td><td class="num ${cls(m.v30)}">${pct(m.v30)}</td><td><span class="tag ${k}">${t}</span></td></tr>`}).join('');
+  const vcall=v=>v.net>=400?['t-go','Strong']:v.net>=200?['t-go','Good']:v.net>=75?['t-wait','Thin']:['t-no','Skip'];
+  $('#vint tbody').innerHTML=D.vintage.map(v=>{const [k,t]=vcall(v);return `<tr><td><div class="nm"><img src="img/${esc(v.id)}.webp" alt="" loading="lazy"><span>${esc(v.name)}<small>${esc(v.set)} · PSA 10 rate ${v.gem}%</small></span></div></td>
+   <td class="num">${usd(v.raw)}</td><td class="num">${usd(v.psa8)} <span class="mute">${(v.psa8/v.raw).toFixed(1)}×</span></td><td class="num">${usd(v.psa9)} <span class="mute">${v.m9.toFixed(1)}×</span></td>
+   <td class="num">${v.s7} / ${v.s8} / ${v.s9}%</td><td class="num"><b>${usd(v.ev)}</b></td><td class="num ${cls(v.net)}">${v.net>0?'+':'−'}${usdi(v.net)} <span class="tag ${k}">${t}</span></td><td class="num">PSA ${v.be??'—'}</td></tr>`}).join('');
+  const MID=[['umbreon161','Umbreon ex 161/131','Prismatic Evolutions',1040,4110,31,729],['mid4:0','Magikarp & Wailord GX (alt art)','Team Up',954,3425,52,1106],['mid4:1','Gardevoir & Sylveon GX (alt art)','Unbroken Bonds',672,3085,45,1018],['mid4:2','Rayquaza GX (secret)','Celestial Storm',382,2975,36,831],['mid4:3','Giratina V (alt art)','Lost Origin',730,2950,41,763]];
+  $('#mid tbody').innerHTML=MID.map(r=>`<tr><td><div class="nm">${r[0]?(/^mid4:/.test(r[0])?`<div class="thumb" role="img" aria-label="${esc(r[1])} card" data-zb="img/mid4.webp" data-zc="4" data-zk="${r[0].slice(5)}" data-zr="1.4" style="flex:none;width:38px;height:53px;border-radius:3px;background-image:url('img/mid4.webp');background-size:152px auto;background-position:-${38*r[0].slice(5)}px 0"></div>`:`<img src="img/${r[0]}.webp" alt="" loading="lazy">`):''}<span>${esc(r[1])}<small>${esc(r[2])}</small></span></div></td><td class="num">${usd(r[3])}</td><td class="num">${usd(r[4])}</td><td class="num"><b>${(r[4]/r[3]).toFixed(1)}×</b></td><td class="num">${r[5]}%</td><td class="num up">+${usd(r[6])}</td></tr>`).join('');
+  draw();
+}
+document.querySelectorAll('#seg button').forEach(b=>b.addEventListener('click',()=>{WIN=+b.dataset.w;document.querySelectorAll('#seg button').forEach(x=>x.setAttribute('aria-pressed',x===b));draw();}));
+fetch('data.json').then(r=>r.json()).then(j=>{D=j;render();}).catch(()=>{$('#grid').textContent='Could not load the price data.';});
+}
+</script>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+<script>
+{
+const $=s=>document.querySelector(s), esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const usd=v=>v==null?'—':'$'+(v>=1000?Math.round(v).toLocaleString('en-US'):v.toFixed(v<100?2:0));
+const pct=v=>v==null?'—':(v>0?'+':v<0?'−':'')+Math.abs(+v).toFixed(1)+'%', cls=v=>v==null?'':v>=0?'up':'dn';
+const fmtDate=d=>new Date(d+'T00:00:00').toLocaleDateString('en-US',{month:'short',day:'numeric'});
+const fmtDay=d=>new Date(d+'T00:00:00').toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'});
+const SLUG={ORIG:'original',NEO:'neo',PLAT:'platinum',HGSS:'heartgold-soulsilver',XY:'xy',SM:'sun-moon',MISC:'promos',SWSH:'sword-shield',SV:'scarlet-violet',ME:'mega-evolution'};
+const SHORT={ORIG:'Original',NEO:'Neo',PLAT:'Platinum',HGSS:'HGSS',XY:'XY',SM:'Sun & Moon',MISC:'Promos',SWSH:'Sword & Shield',SV:'Scarlet & Violet',ME:'Mega Evolution'};
+// Written from the Dec 2 refresh (older eras Nov 30). Card names: set, card, rarity, number.
+const BLURB={
+ORIG:"The Original series index is at its highest point in our tracking, up 5.9% this month, and about 6 in 10 cards are up over the past 30 days. The cheaper cards moving most are older Rares and holos that are already at their highs for the year, like Base Set Pidgeotto (up 39.6% this week to $14.71). You'd be buying into strength here, so there's less room to run than with a card coming off a low.",
+NEO:"Neo is 3% under the high it set on Nov 26 and up 2.6% for the month, with about two thirds of cards up over 30 days. Southern Islands and Neo Revelation are the strongest sets this month, though only by a couple of percent. Cheaper cards are quiet: only two are on the rise, led by Neo Discovery Unown [A] (Unlimited) at $10.93, up 9.5% this week.",
+PLAT:"Platinum is at a new high and up 8% this month, with 72% of cards up over 30 days. Most of that comes from bigger cards like Platinum Dialga G LV.X, up 42.9% this month to $392. Nothing under $50 is on the rise this week.",
+HGSS:"HeartGold & SoulSilver has the strongest run of any era. Its index is at a new high and up 9.1% this month, and nearly every card is up over the past year. Call of Legends leads, with Call of Legends Deoxys (Shiny) up 70% this month to $850. No cheaper HGSS card is on the rise this week.",
+XY:"XY is at a new high and up 3.2% this month, with 62% of cards up over 30 days. Cheaper cards are where the action is: XY Promos Yveltal EX jumped 48.7% this week to $18.96, and Evolutions M Pidgeot EX is up 18.4% to $5.34. Evolutions as a set is one of the weaker ones this month.",
+SM:"Sun & Moon is flat, up 1% this month and just under the high it hit on Nov 20. Just over half of its cards are up over 30 days. Hidden Fates is the weakest set this month (the typical card is down 6.6%), and Shining Legends is the strongest (up 5.2%). Among cheaper cards, SM Promos Ho-Oh GX ($26.14) and Team Up Lugia ($33.39) rose 19% and 18% this week.",
+MISC:"Promos and specials are at a new high, up 4.4% this month. A few huge jumps stand out, like Rumble Lucario, up 971% this month to $376, which is worth checking against sold listings before you trust it. The cheaper cards moving are mostly Black and White Promos, such as Reshiram at $6.63, up 9.6% this week.",
+SWSH:"Sword & Shield is drifting lower. The era index is 12% below its July 19 peak and down 5.1% this month, and only about a third of cards are up over any window from one to six months. Even the strongest sets (Rebel Clash and Sword & Shield Base) are flat, while Celebrations, Brilliant Stars and Lost Origin are down the most. No Sword & Shield card over $100 is up this month. The bright spot is cheaper full arts: Silver Tempest Lugia V (Full Art) is up 19.3% this week to $19.44, and Vivid Voltage Steelix V (Full Art) rose 21.8% to $5.03.",
+SV:"Scarlet & Violet is still falling. The index is 31.9% below its June 30 peak and down 9.3% this month. Only 1 in 5 cards is up over the past 30 days, and fewer than 1 in 25 over six months, so most of what's moving now is a short bounce. Prismatic Evolutions, Black Bolt and Shrouded Fable are the weakest sets. Cheaper IRs are bouncing hardest: Scarlet & Violet 151 Mr. Mime IR 179/165 is up 26.9% this week to $13.87, and Black Bolt Emolga IR 112/086 is up 25.4% to $12.94.",
+ME:"Mega Evolution is the weakest era. Its index is 58.4% below its October 2025 peak and down 15.6% this month, and only 29 of 206 cards have a confirmed bottom. Cheap IRs are bouncing hard anyway: Chaos Rising Froakie IR 088/086 is up 45% this week to $5.35, and Phantasmal Flames Wigglytuff IR 105/094 is up 42.8% to $5.44. Both are still near their lows for the year, so this could be the start of a turn or a short-lived bounce."};
+const CHEAP_BLURB="Cards from $3 to $50 that rose at least 5% this week, with the rise picking up speed, doing better than their era over the past month, and selling at least 150 times in our data, so they're not hard to buy or sell. The biggest bounces are Mega Evolution and Scarlet & Violet IRs that are still well below their highs. In the older eras, the cheap cards moving are mostly already at their highs for the year. On a $4 card, fees and shipping can eat a 20% gain, so the smallest ones make more sense for collecting or bundling than for flipping one at a time.";
+const RAR={'Special Illustration Rare':'SIR','Illustration Rare':'IR','Hyper Rare':'HR','Secret Rare':'Secret','Amazing Rare':'Amazing','Shiny Holo Rare':'Shiny','Rainbow Rare':'Rainbow'};
+function title(c){const set=c.s.replace(/^[A-Z]{2,5}\d*[a-z]?(:|\s+-)\s*/,'').replace(/^SV:\s*/,'').replace(/^ME:\s*/,'').replace(/WoTC/g,'WotC');
+  const m=c.n.match(/^(.*?)\s+-\s+(\S+)$/), ab=RAR[c.r]||'';
+  return m?`${set} ${m[1]}${ab?' '+ab:''} ${m[2]}`:`${set} ${c.n}${ab&&!c.n.includes(ab)?' '+ab:''}`;}
+function why(c,k){const w=[], fall=k==='fall', list=k==='list';
+  if(fall&&c.d30!=null) w.push(`Down ${Math.abs(c.d30).toFixed(1)}% this month`);
+  if(c.d7!=null&&!(list&&c.d7>0)) w.push(Math.abs(c.d7)<0.5?'Flat this week':`${c.d7>0?'Up':'Down'} ${Math.abs(c.d7).toFixed(1)}% this week${!fall&&c.ac>0&&c.d7>0?' and speeding up':''}`);
+  if(c.rs>0&&!list&&!fall) w.push('Doing better than most of its era this month');
+  const back=fall&&c.sp&&c.sp.length>2?Math.max(...c.sp.slice(-4)):null; if(back&&back>c.p*1.03) w.push(`Worth a look once it gets back above ${usd(back)}`);
+  if(c.rg!=null&&c.rg<=25) w.push('Near its low for the year'); else if(c.rg!=null&&c.rg>=90) w.push('At or near its high for the year');
+  if(!fall&&c.bt&&(c.rg==null||c.rg<90)&&(c.d30??0)>=0&&(c.d7??0)>0) w.push('Already hit a low and bounced');
+  if(c.sv>=1000) w.push('Trades a lot'); else if(c.sv!=null&&c.sv<150) w.push('Trades thinly, so it can be slow to sell');
+  return w.length?w.join('. ')+'.':(list?'Rising steadily and beating its era this month.':'');}
+function spark(svg,v,end,last){const W=svg.clientWidth||120,H=44,n=v.length; if(n<2){svg._tip=null;return;} const lo=Math.min(...v),hi=Math.max(...v),r=hi-lo||1;
+  const p=v.map((x,i)=>(i?'L':'M')+(i/(n-1)*W).toFixed(1)+','+(4+(1-(x-lo)/r)*(H-8)).toFixed(1)).join('');
+  svg.setAttribute('viewBox',`0 0 ${W} ${H}`);svg.innerHTML=`<path d="${p}" fill="none" stroke="var(--ink)" stroke-width="2" opacity=".7"/><circle cx="${W}" cy="${(4+(1-(v[n-1]-lo)/r)*(H-8)).toFixed(1)}" r="3" fill="var(--coral)"/>`;
+  const fd=t=>t.toLocaleDateString('en-US',{month:'short',day:'numeric'}), e0=end?new Date(end+'T00:00:00'):null;
+  ltTip(svg,{xs:v.map((x,i)=>i/(n-1)*W),ys:v.map(x=>4+(1-(x-lo)/r)*(H-8)),vals:last!=null?v.map((x,i)=>i===n-1?last:x):v,t:2,b:H-2,col:'var(--coral)',lab:i=>{const w=n-1-i;if(!e0)return w?w+(w>1?' weeks':' week')+' ago':'Latest';if(!w)return 'Latest · '+fd(e0);const t=new Date(e0);t.setDate(t.getDate()-7*w);return 'Around '+fd(t);}});}
+let E=null, VIEW='', CAP=50, CHEAPERA='all', IRONLY=false;
+const fresh=(c,asOf)=>c.ld&&(new Date(asOf)-new Date(c.ld))/864e5<=5;
+const ok=(c,asOf)=>!c.bad&&(c.cv??0)>=85&&fresh(c,asOf);
+const cheap=(cs,asOf,cap)=>cs.filter(c=>c.p>=3&&c.p<=cap&&ok(c,asOf)&&c.d7>=5&&c.ac>0&&c.rs>0&&(c.sv??0)>=150&&(c.pc==null||c.pc>=10)).sort((a,b)=>b.d7-a.d7);
+const bigger=(cs,asOf)=>cs.filter(c=>c.p>50&&ok(c,asOf)&&c.d7>=1.5&&(c.d30??0)>-5&&c.ac>0&&c.rs>0&&c.rg!=null&&c.rg<=55&&(c.ma??0)<=12&&(c.sv??0)>=100&&(c.pc==null||c.pc>=8)&&c.st!=='launch')
+  .map(c=>[c,(c.bt?1:0)+((c.rs3??0)>0?1:0)+(c.rg<=35?1:0)]).sort((a,b)=>b[1]-a[1]||b[0].rs-a[0].rs).map(x=>x[0]);
+const grading=(cs,asOf)=>cs.filter(c=>ok(c,asOf)&&(c.d30??0)>-10&&c.gm!=null&&c.gm>=30&&c.ev>0&&(c.gpop??0)>=20&&(c.sv??0)>=100).sort((a,b)=>b.ev-a.ev);
+const falling=(cs,asOf)=>cs.filter(c=>c.p>=20&&ok(c,asOf)&&c.d30!=null&&c.d30<=-5&&(c.sv??0)>=100).sort((a,b)=>a.d30-b.d30);
+const mv=(cs,asOf)=>{const L=cs.filter(c=>ok(c,asOf)&&c.d30!=null&&c.d30>-95&&c.d30<300&&(c.sv??0)>=50).map(c=>({c,dd:c.p-c.p/(1+c.d30/100)}));
+  return {up:L.filter(x=>x.dd>0).sort((a,b)=>b.dd-a.dd).slice(0,2),dn:L.filter(x=>x.dd<0).sort((a,b)=>a.dd-b.dd).slice(0,2)};};
+const dol=v=>(v>0?'+':'−')+'$'+Math.round(Math.abs(v)).toLocaleString('en-US');
+function movers(e){const m=mv(e.cards,e.asOf),t=x=>`${title(x.c)} (${pct(x.c.d30)}, ${dol(x.dd)} a copy)`,s=[];
+  if(m.up.length) s.push('Biggest gains: '+m.up.map(t).join(' and ')+'.'); if(m.dn.length) s.push('Biggest drops: '+m.dn.map(t).join(' and ')+'.'); return s.join(' ');}
+function topBuys(){const seen=new Set(), srt=(a,b)=>(b.rs??0)-(a.rs??0)||(b.sv??0)-(a.sv??0), uniq=c=>{const k=c.n+'|'+c.s+'|'+c.r;if(seen.has(k))return false;seen.add(k);return true;};
+  const B=E.eras.flatMap(e=>bigger(e.cards,e.asOf).filter(c=>(c.d30??0)>0).map(c=>({...c,_e:e}))).sort(srt).filter(uniq);
+  const C=E.eras.flatMap(e=>cheap(e.cards,e.asOf,50).filter(c=>(c.rg??0)<90&&(c.d30??0)>0).map(c=>({...c,_e:e}))).sort(srt).filter(uniq);
+  const t=[...B.slice(0,2),...C.slice(0,1)]; for(const c of [...B.slice(2),...C.slice(1)]){if(t.length>=3)break;t.push(c);} return t;}
+let TH=null;
+const fnv=t=>{let x=0x811c9dc5;for(let i=0;i<t.length;i++){x^=t.charCodeAt(i);x=Math.imul(x,0x01000193);}return (x>>>0).toString(16);};
+function thumb(c){if(!TH) return ''; const e=TH.ids[fnv(c.n+'|'+c.s+'|'+c.r)]; if(!e||!e.length) return '';
+  const b=e.reduce((a,x)=>Math.abs(x[2]-c.p)<Math.abs(a[2]-c.p)?x:a), W=60, H=Math.round(W*TH.cell[1]/TH.cell[0]), k=b[1];
+  return `<div class="thumb" role="img" aria-label="${esc(title(c))} card"${TH.big?` data-zb="big/${esc(TH.sheets[b[0]].replace(/^t/,'b'))}" data-zc="${TH.cols}" data-zk="${k}" data-zr="${TH.cell[1]/TH.cell[0]}"`:''} style="background-image:url('thumbs/${esc(TH.sheets[b[0]])}');background-size:${TH.cols*W}px auto;background-position:-${(k%TH.cols)*W}px -${Math.floor(k/TH.cols)*H}px"></div>`;}
+function rows(list,n,extra,art,k){if(!list.length) return '<p class="empty">No cards fit this list right now.</p>';
+  return `<div class="rows">${list.slice(0,n).map((c,i)=>{const t=art?thumb(c):'';return `<div class="row${t?' art':''}">${t}<div><h3>${esc(title(c))}</h3><div class="meta"><span class="num"><b>${usd(c.p)}</b></span><span class="num ${cls(c.d7)}">Week ${pct(c.d7)}</span><span class="num ${cls(c.d30)}">Month ${pct(c.d30)}</span>${extra?extra(c):''}</div></div><svg data-sp="${esc(VIEW)}:${i}:${n}" aria-label="Weekly price, last 13 weeks"></svg><p class="why">${esc(why(c,c._k||k))}</p></div>`;}).join('')}</div>`;}
+function section(h,p,list,n,extra,bg,ctl,art,k){return `<section class="band list" style="background:var(${bg?'--paper':'--bg'})"><div class="wrap"><h2>${esc(h)}</h2>${p?`<p class="mute">${esc(p)}</p>`:''}${ctl||''}${rows(list,n,extra,art,k)}</div></section>`;}
+let SPARKS=[];
+function drawSx(){document.querySelectorAll('#v-other svg[data-sx]').forEach(svg=>{
+  const r=SX&&SX.eras[svg.dataset.k]&&SX.eras[svg.dataset.k][+svg.dataset.sx]; if(!r||!r.v||r.v.length<2) return;
+  const W=svg.clientWidth||120,H=32,v=r.v,n=v.length,lo=Math.min(...v),hi=Math.max(...v),rg=hi-lo||1,X=i=>i/(n-1)*(W-6)+1,Y=y=>3+(1-(y-lo)/rg)*(H-6);
+  const col=(r.c30??0)>=0?'var(--up)':'var(--dn)';
+  svg.setAttribute('viewBox',`0 0 ${W} ${H}`);
+  svg.innerHTML=`<path d="${v.map((y,i)=>(i?'L':'M')+X(i).toFixed(1)+','+Y(y).toFixed(1)).join('')}" fill="none" stroke="${col}" stroke-width="1.6" stroke-linejoin="round"/><circle cx="${X(n-1).toFixed(1)}" cy="${Y(v[n-1]).toFixed(1)}" r="2.5" fill="${col}"/>`;
+  const d0=new Date(r.d0+'T00:00:00');
+  ltTip(svg,{xs:v.map((_,i)=>X(i)),ys:v.map(Y),vals:v,t:2,b:H-2,col,fmt:y=>'Index '+(+y).toFixed(1),lab:i=>{const d=new Date(d0);d.setDate(d.getDate()+7*i);return fmtD(d);}});
+});}
+function setTable(e){const L=SX&&SX.eras[e.key]; if(!L||!L.length) return '';
+  const td=v=>`<td class="num ${cls(v)}">${pct(v)}</td>`;
+  return `<section class="band list"><div class="wrap"><h2>How each ${esc(SHORT[e.key]||e.name)} set's index is moving</h2>
+   <p class="mute">Each set has its own price index, built the same way as the era index: it starts at 100 on the set's first tracked day and is weighted by price, so the priciest cards count most. Sorted by the last 30 days. The small chart is the weekly index over the past year. Sets with only a few cards can swing a lot. Prices through ${fmtDay(SX.asOf)}.</p>
+   <div class="scroll"><table class="stack sxt"><thead><tr><th>Set</th><th>Index</th><th>From peak</th><th>7 days</th><th>30 days</th><th>90 days</th><th>Cards up, 30 days</th><th>Cards</th></tr></thead><tbody>${L.map((r,i)=>`<tr><td><b>${esc(r.s.replace(/^[A-Z]{2,5}\d*[a-z]?:\s*/,''))}</b><svg class="sx" data-k="${esc(e.key)}" data-sx="${i}" aria-label="${esc(r.s)} index over the past year"></svg></td><td class="num">${(+r.ix).toFixed(1)}</td><td class="num">${r.fp===0?'At its high':pct(r.fp)}</td>${td(r.c7)}${td(r.c30)}${td(r.c90)}<td class="num">${r.up==null?'—':Math.round(r.up)+'%'}</td><td class="num">${r.n}</td></tr>`).join('')}</tbody></table></div></div></section>`;}
+function draw(){drawIx();drawSx();document.querySelectorAll((VIEW==='this-week'?'#weekEras':'#v-other')+' svg[data-sp]').forEach((s,i)=>{const d=SPARKS[i];if(d&&d.v) spark(s,d.v,d.end,d.p);});}
+const ro=new ResizeObserver(draw);
+let IX=null, SX=null;
+const fmtD=t=>t.toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'});
+function ixOf(e){const x=e.ix||(IX&&IX[e.key]);return x&&x.v&&x.v.length>1?x:null;}
+function drawIx(){document.querySelectorAll('#weekEras svg[data-ix]').forEach(svg=>{
+  const e=E&&E.eras.find(x=>x.key===svg.dataset.ix), x=e&&ixOf(e); if(!x) return;
+  const W=svg.clientWidth||260,H=70,v=x.v,n=v.length,t=x.t||v.map((_,i)=>i),T=t[n-1]||1;
+  const lo=Math.min(...v,100),hi=Math.max(...v,100),r=hi-lo||1,X=i=>t[i]/T*(W-6)+1,Y=y=>4+(1-(y-lo)/r)*(H-8);
+  const col=(e.chg30??0)>=0?'var(--up)':'var(--dn)', p=v.map((y,i)=>(i?'L':'M')+X(i).toFixed(1)+','+Y(y).toFixed(1)).join('');
+  svg.setAttribute('viewBox',`0 0 ${W} ${H}`);
+  svg.innerHTML=`<line x1="0" x2="${W}" y1="${Y(100).toFixed(1)}" y2="${Y(100).toFixed(1)}" stroke="var(--mute)" stroke-dasharray="3 3" opacity=".7"/><path d="${p}" fill="none" stroke="${col}" stroke-width="2" stroke-linejoin="round"/><circle cx="${X(n-1).toFixed(1)}" cy="${Y(v[n-1]).toFixed(1)}" r="3.5" fill="${col}" stroke="var(--bg)" stroke-width="2"/>`;
+  const d0=new Date(x.d0+'T00:00:00');
+  ltTip(svg,{xs:v.map((_,i)=>X(i)),ys:v.map(Y),vals:v,t:2,b:H-2,col,fmt:y=>'Index '+(+y).toFixed(1),lab:i=>{const d=new Date(d0);d.setDate(d.getDate()+t[i]);return fmtD(d);}});
+});}
+function weekStory(){
+  const V=E.eras.filter(e=>e.group!=='modern'), M=E.eras.filter(e=>e.group==='modern');
+  const nm=e=>e.name.replace(/ series$/,''), high=e=>e.peak!=null&&e.peak>=-1, by=(a,f)=>[...a].sort((x,y)=>f(y)-f(x));
+  const vHigh=V.filter(high), vUp=V.filter(e=>(e.chg30??0)>0), mUp=M.filter(e=>(e.chg30??0)>0);
+  const vp=vHigh.length===V.length?'Every older era is at or near its high':vHigh.length>=V.length/2?`${vHigh.length} of ${V.length} older eras are at or near their highs`:vUp.length>V.length/2?'Older eras are mostly rising':vUp.length===0?'Older eras are slipping':'Older eras are mixed';
+  const mp=!M.length?'':mUp.length===0?`${M.length===1?'modern':'every modern era'} is still falling`:mUp.length===M.length?'modern is picking back up':`modern is mixed, with ${mUp.map(nm).join(' and ')} turning up`;
+  const h=mp?`${vp}, while ${mp}`:vp;
+  const vb=by(V,e=>e.chg30??-1e9)[0], vOff=V.filter(e=>!high(e));
+  const mb=by(M,e=>e.chg30??-1e9), mw=mb[mb.length-1];
+  const s=[];
+  if(vb) s.push(`${nm(vb)} leads the older eras, up ${(+vb.chg30).toFixed(1)}% this month.`);
+  if(vOff.length===1) s.push(`${nm(vOff[0])} is the only one off its high, ${Math.abs(vOff[0].peak).toFixed(1)}% below it.`); else if(vOff.length===2) s.push(`${nm(vOff[0])} and ${nm(vOff[1])} are the ones off their highs, ${Math.abs(vOff[0].peak).toFixed(1)}% and ${Math.abs(vOff[1].peak).toFixed(1)}% below.`);
+  if(mw) s.push(`In modern, ${nm(mw)} is ${mw.chg30>=0?'up':'down'} ${Math.abs(mw.chg30).toFixed(1)}% this month and ${Math.abs(mw.peak??0).toFixed(1)}% below its peak${mb.length>1?`, while ${nm(mb[0])} is ${mb[0].chg30>=0?`up ${(+mb[0].chg30).toFixed(1)}%`:`down the least, at ${Math.abs(mb[0].chg30).toFixed(1)}%`}`:''}.`);
+  const cp=E.eras.reduce((a,e)=>a+cheap(e.cards,e.asOf,50).length,0), cm=M.reduce((a,e)=>a+cheap(e.cards,e.asOf,50).length,0);
+  if(cp) s.push(`${cp} cards under $50 are on the rise this week${cm?`, ${cm} of them from modern sets`:''}.`);
+  const best=by(E.eras,e=>e.chg30??-1e9), worst=best[best.length-1];
+  const k=[[`${vHigh.length} of ${V.length}`,'older eras at or near a high'],[pct(best[0].chg30),`${nm(best[0])}, best era this month`],[pct(worst.chg30),`${nm(worst)}, weakest era this month`],[String(cp),'cards under $50 on the rise this week']];
+  return {h,p:s.join(' '),k};
+}
+function renderWeek(){
+  if(!E) return; const st=weekStory(), ws=E.weekSummary||{};
+  const olds=[...new Set(E.eras.map(e=>e.asOf).filter(d=>d&&d<E.asOf))].sort();
+  $('#macroDate').textContent='Prices through '+fmtDay(E.asOf)+(olds.length?` (older eras through ${fmtDate(olds[0])})`:'');
+  $('#macroH').textContent=ws.headline||st.h;
+  $('#macroP').textContent=ws.text||st.p;
+  $('#macroK').innerHTML=st.k.map(k=>`<div class="kpi"><b class="num">${esc(k[0])}</b><span>${esc(k[1])}</span></div>`).join('');
+  const tile=e=>{const x=ixOf(e);return `<a class="ix" href="#era-${SLUG[e.key]}"><h3>${esc(e.name)}</h3>
+    <div class="px"><b class="num">${e.idx!=null?(+e.idx).toFixed(0):'—'}</b><span class="mute" style="font-size:13px">index</span><span class="num ${cls(e.chg30)}">Month ${pct(e.chg30)}</span></div>
+    <div class="sub">${e.peak==null?'':e.peak>=-0.05?'At its high':e.peak>=-1?`Within 1% of its ${e.peakDate?fmtDay(e.peakDate)+' ':''}high`:`${Math.abs(e.peak).toFixed(1)}% below its ${e.peakDate?fmtDay(e.peakDate)+' ':''}high`}${e.up&&e.up['30']!=null?` · ${Math.round(e.up['30'])}% of cards up this month`:''}</div>
+    ${x?`<div class="ixc"><svg data-ix="${esc(e.key)}" aria-label="${esc(e.name)} index over the past year"></svg></div>`:''}</a>`;};
+  const V=E.eras.filter(e=>e.group!=='modern'), M=E.eras.filter(e=>e.group==='modern');
+  const lastIx=E.eras.map(ixOf).filter(Boolean).map(x=>{const d=new Date(x.d0+'T00:00:00');d.setDate(d.getDate()+(x.t?x.t[x.t.length-1]:x.v.length-1));return d;}).sort((a,b)=>b-a)[0];
+  const picks=[]; let html='';
+  E.eras.forEach(e=>{const a=e.asOf, cs=e.cards, used=new Set(), L=[];
+    const add=(c,lab,cl)=>{if(c&&!used.has(c)){used.add(c);L.push({...c,_l:lab,_c:cl});}};
+    const add2=(c,lab,cl,k)=>{if(c&&!used.has(c)){used.add(c);L.push({...c,_l:lab,_c:cl,_k:k});}};
+    add2(bigger(cs,a)[0],'$50+ card on the rise','up','list'); add2(cheap(cs,a,50)[0],'Under $50 on the rise','up','list'); add2(falling(cs,a)[0],'Falling hardest','dn','fall');
+    picks.push(...L);
+    const lead=[((E.blurbs||{})[e.key]||BLURB[e.key]||'').split(/(?<=[.!?])\s+/)[0]||'',movers(e)].filter(Boolean).join(' ');
+    html+=`<div class="eh"><div class="hd"><h3><a href="#era-${SLUG[e.key]}">${esc(e.name)}</a></h3><span class="num ${cls(e.chg30)}" style="font-weight:600">Index this month ${pct(e.chg30)}</span></div>${lead?`<p class="lead">${esc(lead)}</p>`:''}${L.length?rowsAt(L,picks.length-L.length):'<p class="empty">No cards in this era fit these lists right now.</p>'}</div>`;});
+  const top=topBuys();
+  SPARKS=[...top,...picks].map(c=>({v:c.sp,end:c.ld||E.asOf,p:c.p}));
+  const topHtml=top.length?rows(top,3,c=>`<span class="tagl up">${esc(SHORT[c._e.key]||c._e.name)}</span>${c.sp&&c.sp.length?`<span class="num mute">13-week low ${usd(Math.min(...c.sp))}</span>`:''}`,1).replace(/data-sp="[^"]*"/g,(()=>{let i=0;return ()=>`data-sp="t:${i++}"`;})()):'';
+  $('#weekEras').innerHTML=`${topHtml?`<section class="band list" style="background:var(--paper)"><div class="wrap"><h2>Our top ${top.length} picks this week</h2>
+    <p class="mute">Cards from any era that are up this week and this month and doing better than their era. The price shown is the latest sale level, so try to pay at or under it. The 13-week low is a rough floor: if a card drops below it, the uptick has failed. The small chart is the weekly price over about 3 months, and the dot is the latest.</p>${topHtml}</div></section>`:''}<section class="band list"><div class="wrap"><h2>How each era's index is moving</h2>
+    <p class="mute">The big number on each tile is the era's price index. It starts at 100 when we began tracking that era (the dashed line), so 156 means prices are up about 56% since then. Lines are a 7-day average over the past year${lastIx?`, through ${fmtD(lastIx)}`:''}. Tap a tile for the full era report.</p>
+    <p class="grp">Older eras</p><div class="ixg">${V.map(tile).join('')}</div>
+    <p class="grp">Modern</p><div class="ixg">${M.map(tile).join('')}</div></div></section>
+    <section class="band list" style="background:var(--paper)"><div class="wrap"><h2>Highlights from each era</h2>
+    <p class="mute">For each era: the cards with the biggest dollar moves this month, then the card over $50 rising most convincingly, the card from $3 to $50 rising fastest, and the card over $20 falling hardest this month.</p>${html}</div></section>`;
+  requestAnimationFrame(()=>{draw();document.querySelectorAll('#weekEras svg[data-sp],#weekEras svg[data-ix]').forEach(s=>ro.observe(s));});
+}
+function rowsAt(L,start){const r=rows(L,L.length,c=>`<span class="tagl ${c._c}">${esc(c._l)}</span>`,1);let i=0;return r.replace(/data-sp="[^"]*"/g,()=>`data-sp="w:${start+i++}"`);}
+document.addEventListener('click',e=>{if(e.target.closest&&e.target.closest('.ixc'))e.preventDefault();});
+function capCtl(){return `<div class="ctl" role="group" aria-label="Price limit">${[10,25,50,100].map(v=>`<button type="button" data-cap="${v}" aria-pressed="${CAP===v}">Under $${v}</button>`).join('')}</div>`;}
+function renderEra(e){
+  const s=e.up||{}, cs=e.cards, a=e.asOf;
+  const ch=cheap(cs,a,CAP), bg=bigger(cs,a), gr=grading(cs,a), fl=falling(cs,a);
+  SPARKS=[...ch.slice(0,8),...bg.slice(0,6),...gr.slice(0,6),...fl.slice(0,5)].map(c=>({v:c.sp,end:c.ld||a,p:c.p}));
+  const evx=c=>`<span class="num">PSA 10 ${usd(c.g10)}</span><span class="num">${Math.round(c.gm)}% get a 10</span><span class="num up">grading profit ${dol(c.ev)}</span>`;
+  $('#v-other').innerHTML=`<header class="band ehead"><div class="wrap"><div class="top"><span>The Long Tail · era report</span><span class="num">Prices through ${fmtDay(a)}</span></div>
+   <h1>${esc(e.name)}</h1><p>${esc((E.blurbs||{})[e.key]||BLURB[e.key]||'')}</p>${movers(e)?`<p style="font-weight:600">${esc(movers(e))}</p>`:''}${((E.changes||{})[e.key]||[]).length?`<ul class="chg">${E.changes[e.key].map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:''}
+   <div class="chips"><div><b class="num">${e.idx!=null?(+e.idx).toFixed(0):'—'}</b><span>era index (100 = when tracking began)</span></div>
+   <div><b class="num">${e.peak==null?'—':e.peak===0?'At its high':pct(e.peak)}</b><span>${e.peak===0?'index peak':'from its peak'+(e.peakDate?' ('+fmtDay(e.peakDate)+')':'')}</span></div>
+   <div><b class="num">${pct(e.chg30)}</b><span>index change, last 30 days</span></div>
+   <div><b class="num">${s['30']!=null?Math.round(s['30'])+'%':'—'}</b><span>of cards up over 30 days</span></div>
+   <div><b class="num">${cs.length.toLocaleString('en-US')}</b><span>cards tracked</span></div></div></div></header>
+   ${setTable(e)}
+   ${section('Cheaper cards picking up','Up at least 5% this week and speeding up, doing better than their era this month, and selling often. The small chart is the weekly price over about 3 months. Use the buttons to change the price limit.',ch,8,null,1,capCtl(),1,'list')}
+   ${section('Bigger cards turning up','Over $50, up this week with the climb picking up speed, beating their era, still in the lower half of their yearly range, not down much this month, and not stretched above their 90-day average.',bg,6,null,0,'',1,'list')}
+   ${gr.length?section('Worth grading','Expected profit from grading one copy is positive, at least 30% of graded copies get a PSA 10, and the card trades often. This assumes a clean copy and leaves out selling fees.',gr,6,evx,1,'',1):''}
+   ${section('Falling hardest this month','Cards over $20 that sell regularly, with the biggest drops this month. Worth waiting on: each note gives a price that would show the slide has stopped.',fl,5,null,gr.length?0:1,'',1,'fall')}`;
+  bindCap(); requestAnimationFrame(()=>{draw();document.querySelectorAll('#v-other svg[data-sp],#v-other svg[data-sx]').forEach(s=>ro.observe(s));});
+}
+function renderCheap(){
+  const all=E.eras.flatMap(e=>cheap(e.cards,e.asOf,CAP).map(c=>({...c,era:e.name,ek:e.key})))
+    .filter(c=>(CHEAPERA==='all'||c.ek===CHEAPERA)&&(!IRONLY||/Illustration Rare/.test(c.r))).sort((a,b)=>b.d7-a.d7);
+  SPARKS=all.slice(0,24).map(c=>({v:c.sp,end:c.ld||E.asOf,p:c.p}));
+  const eraBtns=`<div class="ctl" role="group" aria-label="Era">${[['all','All eras'],...E.eras.map(e=>[e.key,SHORT[e.key]||e.name])].map(([k,l])=>`<button type="button" data-era="${k}" aria-pressed="${CHEAPERA===k}">${esc(l)}</button>`).join('')}</div>
+   <div class="ctl" role="group" aria-label="Rarity"><button type="button" data-ir="0" aria-pressed="${!IRONLY}">Any rarity</button><button type="button" data-ir="1" aria-pressed="${IRONLY}">IRs and SIRs only</button></div>`;
+  $('#v-other').innerHTML=`<header class="band ehead"><div class="wrap"><div class="top"><span>The Long Tail · cheaper cards</span><span class="num">Prices through ${fmtDay(E.asOf)}</span></div>
+   <h1>Cheaper cards with a real uptick this week</h1><p>${esc(E.cheapBlurb||CHEAP_BLURB)}</p>
+   <div class="chips"><div><b class="num">${all.length}</b><span>cards fit this price limit</span></div></div></div></header>
+   <section class="band list"><div class="wrap">${capCtl()}${eraBtns}${rows(all,24,c=>`<span class="mute">${esc(SHORT[c.ek]||c.era)}</span>`,1,'list')}</div></section>`;
+  bindCap();
+  document.querySelectorAll('[data-era]').forEach(b=>b.onclick=()=>{CHEAPERA=b.dataset.era;renderCheap();});
+  document.querySelectorAll('[data-ir]').forEach(b=>b.onclick=()=>{IRONLY=b.dataset.ir==='1';renderCheap();});
+  requestAnimationFrame(()=>{draw();document.querySelectorAll('#v-other svg[data-sp]').forEach(s=>ro.observe(s));});
+}
+function bindCap(){document.querySelectorAll('[data-cap]').forEach(b=>b.onclick=()=>{CAP=+b.dataset.cap;route(true);});}
+function nav(){const items=[['this-week','This week'],['cheaper-cards','Cheaper cards'],...(E?E.eras.map(e=>['era-'+SLUG[e.key],SHORT[e.key]||e.name]):[])];
+  $('#nav').innerHTML=items.map(([h,l])=>`<a href="#${h}"${VIEW===h?' aria-current="page"':''}>${esc(l)}</a>`).join('');
+  const cur=$('#nav [aria-current]'); if(cur) cur.scrollIntoView({block:'nearest',inline:'nearest'});}
+function route(keepScroll){
+  const h=(location.hash||'').slice(1); VIEW=h||'this-week';
+  const week=$('#v-week'), other=$('#v-other');
+  if(VIEW==='this-week'||!E){week.hidden=false;other.hidden=true;other.innerHTML='';VIEW='this-week';renderWeek();}
+  else if(VIEW==='cheaper-cards'){$('#weekEras').innerHTML='';week.hidden=true;other.hidden=false;renderCheap();}
+  else{const e=E.eras.find(x=>'era-'+SLUG[x.key]===VIEW); if(!e){location.hash='';return;} $('#weekEras').innerHTML='';week.hidden=true;other.hidden=false;renderEra(e);}
+  nav(); if(!keepScroll) window.scrollTo(0,0);
+  window.dispatchEvent(new Event('resize'));
+}
+window.addEventListener('hashchange',()=>route(false));
+nav();
+Promise.all([fetch('eras.json').then(r=>r.json()),fetch('thumbs.json').then(r=>r.ok?r.json():null).catch(()=>null),fetch('indices.json').then(r=>r.ok?r.json():null).catch(()=>null),fetch('sets.json').then(r=>r.ok?r.json():null).catch(()=>null)]).then(([j,t,x,sx])=>{E=j;TH=t;IX=x;SX=sx;route(true);}).catch(()=>{});
+}
+</script>
+<style>
+img[src^="img/"],.thumb{cursor:zoom-in}
+.ztip{position:fixed;z-index:20;pointer-events:none;background:var(--bg);border-radius:12px;padding:6px;box-shadow:0 10px 30px rgba(0,0,0,.35);display:none}
+.zpic{display:block;width:240px;height:336px;border-radius:9px;background-repeat:no-repeat;background-color:var(--line)}
+img.zpic{height:auto;object-fit:contain;background:none}
+.zmod{position:fixed;inset:0;z-index:30;background:rgba(20,14,22,.94);display:none;align-items:center;justify-content:center;flex-direction:column;gap:14px;padding:20px}
+.zmod.on{display:flex}.zmod .zpic{box-shadow:0 16px 50px rgba(0,0,0,.5);border-radius:12px}
+.zmod p{color:#fff;margin:0;font:600 15px Inter,sans-serif;text-align:center;max-width:320px}
+.zmod button{font:600 15px Inter,sans-serif;background:#fff;color:#1b1420;border:0;border-radius:999px;padding:10px 22px;min-height:44px;cursor:pointer}
+</style>
+<div class="ztip" id="ztip" aria-hidden="true"></div>
+<div class="zmod" id="zmod" role="dialog" aria-modal="true" aria-label="Card image"><div class="zslot"></div><p></p><button type="button">Close</button></div>
+<script>
+{
+const tip=document.getElementById('ztip'), mod=document.getElementById('zmod'), slot=mod.querySelector('.zslot'), cap=mod.querySelector('p');
+const fine=matchMedia('(hover:hover) and (pointer:fine)');
+const target=t=>{if(!t||!t.closest)return null;if(t.closest('#zmod,#ztip'))return null;
+  if(t.tagName==='IMG'&&/^img\//.test(t.getAttribute('src')||''))return t;return t.closest('.thumb');};
+// Build a 240px-wide copy of a thumbnail or card image.
+function big(el,w){
+  w=w||240;
+  if(el.tagName==='IMG'){const i=document.createElement('img');i.className='zpic';i.src=el.src;i.alt='';i.style.width=w+'px';return i;}
+  const ds=el.dataset;
+  if(ds.zb){const d=document.createElement('div'),c=+ds.zc||5,k=+ds.zk||0,h=Math.round(w*(+ds.zr||1.4));
+    d.className='zpic';d.style.width=w+'px';d.style.height=h+'px';
+    d.style.backgroundImage=`url('${ds.zb}'),${el.style.backgroundImage}`;d.style.backgroundSize=`${c*w}px auto`;
+    d.style.backgroundPosition=`-${(k%c)*w}px -${Math.floor(k/c)*h}px`;return d;}
+  const d=document.createElement('div'), st=el.style, k=w/(el.offsetWidth||60);d.style.width=w+'px';d.style.height=Math.round(w*1.4)+'px';
+  const nums=v=>v.split(' ').map(x=>x.endsWith('px')?(parseFloat(x)*k)+'px':x).join(' ');
+  d.className='zpic';d.style.backgroundImage=st.backgroundImage;d.style.backgroundSize=nums(st.backgroundSize);d.style.backgroundPosition=nums(st.backgroundPosition);return d;}
+function name(el){const l=el.getAttribute('aria-label')||el.alt||'';if(l)return l.replace(/ card$/,'');
+  const r=el.closest('tr,.row,article,.hero');const h=r&&r.querySelector('h3,.nm span,h2');return h?(h.firstChild?h.firstChild.textContent:h.textContent).trim():'';}
+function place(e){const W=252,H=348,x=e.clientX+18+W>innerWidth?e.clientX-18-W:e.clientX+18,y=Math.min(Math.max(8,e.clientY-H/2),innerHeight-H-8);tip.style.left=x+'px';tip.style.top=y+'px';}
+let on=null;
+document.addEventListener('pointerover',e=>{if(!fine.matches)return;const el=target(e.target);if(!el||el===on)return;on=el;tip.replaceChildren(big(el));tip.style.display='block';place(e);});
+document.addEventListener('pointermove',e=>{if(on)place(e);},{passive:true});
+document.addEventListener('pointerout',e=>{if(on&&!on.contains(e.relatedTarget)){on=null;tip.style.display='none';}});
+let last=null;
+document.addEventListener('click',e=>{const el=target(e.target);if(!el)return;last=el;on=null;tip.style.display='none';
+  slot.replaceChildren(big(el,Math.floor(Math.min(360,innerWidth*0.86,(innerHeight-140)/1.4))));cap.textContent=name(el);mod.classList.add('on');mod.querySelector('button').focus();});
+function close(){mod.classList.remove('on');slot.replaceChildren();}
+mod.addEventListener('click',e=>{if(!e.target.closest('.zpic'))close();});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&mod.classList.contains('on'))close();});
+}
+</script>
+</body></html>
