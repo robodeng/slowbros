@@ -7,7 +7,7 @@ Phases (state in data/vintage/checkpoint.json):
   1. list    GET /cards?set=..  every set in a vintage era; keep cards whose rarity is
              not excluded for that era; one line item per tracked NM printing.
              Reverse Holofoil is tracked only when it is the card's only printing.
-  2. history POST /cards (20 per request) with priceHistoryDuration=1y per line item
+  2. history POST /cards (20 per request; the 30d refresh sends 100) with priceHistoryDuration=1y per line item
              (set listings only return ~7 days; full history needs the by-ID batch call).
   3. refresh  POST again with 30d so daily series stay complete. Each era's cadence is its
              "refresh_days" in era_config.json (2026-11-27: SM daily; XY and older plus
@@ -53,7 +53,10 @@ ITEMS = os.path.join(OUT_DIR, "items.parquet")
 
 RESERVE = int(os.environ.get("VINTAGE_RESERVE", 150))
 REFRESH_DAYS = int(os.environ.get("VINTAGE_REFRESH_DAYS", 3))   # default when an era sets none
-BATCH = 20
+BATCH = 20             # 1y history: large responses
+# Starter/Pro plans allow 100 cards per POST. If JustTCG rejects or cuts short a batch that big,
+# the loop falls back to BATCH and asks for the same cards again.
+REFRESH_BATCH = 100
 ACTIVITY_FIELDS = ["priceChangesCount7d", "priceChangesCount30d", "priceChangesCount90d",
                    "covPrice30d", "priceRelativeTo90dRange", "trendSlope30d"]
 TODAY = datetime.now(timezone.utc).strftime("%Y-%m-%d")
@@ -200,10 +203,21 @@ def fetch_history(items_df, duration, done_key, st):
         by_base.setdefault((r.base_card_id, r.printing), r._asdict())
     keys = list(by_base)
     fetched = 0
-    for i in range(0, len(keys), BATCH):
-        chunk = keys[i:i + BATCH]
+    i, size = 0, REFRESH_BATCH if duration == "30d" else BATCH
+    while i < len(keys):
+        chunk = keys[i:i + size]
         body = [{"cardId": b, "condition": "NM", "printing": p, "priceHistoryDuration": duration} for b, p in chunk]
-        d = call("POST", f"{API}/cards", json=body, params={"priceHistoryDuration": duration})
+        try:
+            d = call("POST", f"{API}/cards", json=body, params={"priceHistoryDuration": duration})
+        except RuntimeError as e:
+            if size == BATCH or not str(e).startswith(("HTTP 400", "HTTP 413", "HTTP 422")):
+                raise
+            d = {}
+        if size > BATCH and len({c["id"] for c in d.get("data", [])}) < len({b for b, _ in chunk}) / 2:
+            print(f"batches of {size} not accepted, using {BATCH}")
+            size = BATCH
+            continue
+        i += len(chunk)
         hist, act, got = [], [], set()
         for c in d.get("data", []):
             for v in nm_variants(c):

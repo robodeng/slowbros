@@ -1,10 +1,9 @@
 """
-Daily data integrity and coverage QA for all three Pokemon TCG databases.
+Daily data integrity and coverage QA for the Pokemon TCG card and sealed databases.
 
 Checks per database:
   SIR/IR history   — gap detection, stale sets, missing cards vs API
   Sealed history   — gap detection, stale products, price anomalies
-  Set value daily  — gap detection, stale sets, zero-value dates
 
 Output:
   data/qa_report_YYYY-MM-DD.json  — machine-readable, ingested by HTML report
@@ -33,7 +32,6 @@ BASE              = os.path.dirname(os.path.abspath(__file__))
 SIR_HISTORY       = os.path.join(BASE, "../data/sir_history_cache.parquet")
 SIR_SNAPSHOT      = os.path.join(BASE, "../data/sir_snapshot_cache.parquet")
 SEALED_HISTORY    = os.path.join(BASE, "../../pokemon sealed analytics/data/sealed_history_cache.csv")
-SET_VALUE_HISTORY = os.path.join(BASE, "../data/set_value_history.parquet")
 QA_DIR            = os.path.join(BASE, "../data/qa")
 
 TARGET_RARITIES = {"Special Illustration Rare", "Illustration Rare"}
@@ -283,70 +281,6 @@ def check_sealed_history() -> dict:
     return result
 
 
-# ── Check 3: Set value history ────────────────────────────────────────────────
-
-def check_set_value_history() -> dict:
-    result = {"db": "set_value_history", "sets": {}, "summary": {}}
-
-    if not os.path.exists(SET_VALUE_HISTORY):
-        result["summary"] = {"status": "WARN", "message": "File not yet created — run fetch_set_value_daily.py"}
-        return result
-
-    df = pd.read_parquet(SET_VALUE_HISTORY)
-    total_gaps_warn = 0
-    total_stale = 0
-    zero_dates = 0
-    set_results = {}
-
-    for set_id, grp in df.groupby("set_id"):
-        dates = sorted(grp["date"].astype(str).unique())
-        if not dates:
-            continue
-
-        gaps = find_gaps(dates)
-        big_gaps = [(a, b, d) for a, b, d in gaps if d >= GAP_WARN_DAYS]
-        stale_days = days_since(dates[-1])
-        zeros = int((grp["filtered_value_usd"] == 0).sum())
-
-        sev = severity(big_gaps, stale_days)
-        if zeros > 0 and sev == "OK":
-            sev = "WARN"
-
-        set_results[set_id] = {
-            "status":           sev,
-            "set_name":         grp["set_name"].iloc[0],
-            "dates":            len(dates),
-            "stale_days":       stale_days,
-            "gaps_warn":        len(big_gaps),
-            "worst_gap":        max((g[2] for g in gaps), default=0),
-            "zero_value_dates": zeros,
-            "latest_total":     round(float(grp.sort_values("date")["filtered_value_usd"].iloc[-1]), 2),
-        }
-
-        if big_gaps:
-            total_gaps_warn += 1
-        if stale_days >= STALE_WARN_DAYS:
-            total_stale += 1
-        zero_dates += zeros
-
-    overall = "OK"
-    if any(v["stale_days"] >= STALE_CRIT_DAYS for v in set_results.values()):
-        overall = "CRITICAL"
-    elif total_gaps_warn > 0 or total_stale > 0 or zero_dates > 0:
-        overall = "WARN"
-
-    result["sets"] = set_results
-    result["summary"] = {
-        "status":            overall,
-        "total_sets":        len(set_results),
-        "sets_with_gaps":    total_gaps_warn,
-        "sets_stale":        total_stale,
-        "zero_value_dates":  zero_dates,
-        "total_rows":        len(df),
-    }
-    return result
-
-
 # ── Report builder ────────────────────────────────────────────────────────────
 
 def print_section(title: str, summary: dict):
@@ -367,7 +301,7 @@ def main():
     results = {}
     exit_code = 0
 
-    print("\n[1/3] Checking SIR/IR history (API card count check included)…")
+    print("\n[1/2] Checking SIR/IR history (API card count check included)…")
     sir = check_sir_history()
     results["sir_history"] = sir
     print_section("SIR/IR History", sir["summary"])
@@ -383,7 +317,7 @@ def main():
             for g in s.get("gap_detail", []):
                 print(f"           gap: {g['from']} → {g['to']} ({g['days']}d)")
 
-    print("\n[2/3] Checking sealed product history…")
+    print("\n[2/2] Checking sealed product history…")
     sealed = check_sealed_history()
     results["sealed_history"] = sealed
     print_section("Sealed History", sealed["summary"])
@@ -391,15 +325,6 @@ def main():
     for pid, p in sealed.get("products", {}).items():
         if p["status"] != "OK":
             print(f"    [{p['status']}] {p['name']}  stale={p['stale_days']}d  gaps={p['gaps_warn']}  spikes={p['price_spikes']}")
-
-    print("\n[3/3] Checking set value history…")
-    sv = check_set_value_history()
-    results["set_value_history"] = sv
-    print_section("Set Value History", sv["summary"])
-
-    for sid, s in sv.get("sets", {}).items():
-        if s["status"] != "OK":
-            print(f"    [{s['status']}] {s['set_name']}  stale={s['stale_days']}d  gaps={s['gaps_warn']}  zeros={s['zero_value_dates']}")
 
     # Overall
     statuses = [r["summary"]["status"] for r in results.values()]

@@ -503,12 +503,23 @@ def build_snapshot_row(card, release_ts, fetched_date):
 # Sets skipped above (fully cached, newest row < STALE_DAYS old) used to get new prices
 # only when they went stale, i.e. once a week, at ~300 requests per full set sweep (a set
 # listing pages through every card, 20 at a time, to find the SIR/IRs). Asking for the
-# tracked cards by ID instead costs 1 request per 20 cards (~40/day for all SV + ME), so
+# tracked cards by ID instead costs 1 request per 100 cards (~8/day for all SV + ME), so
 # every SV/ME card now gets a new price every day. Added 2026-11-27.
-REFRESH_BATCH = 20
+# Starter/Pro plans allow 100 cards per POST. If JustTCG rejects or cuts short a batch that big,
+# the loop falls back to FALLBACK_BATCH and asks for the same cards again.
+REFRESH_BATCH = 100
+FALLBACK_BATCH = 20
 # 30d, not 7d: same request count, and any missed days (quota, outage) up to 30 back refill
 # themselves on the next run; rows already stored are skipped/deduped on (card_id, date).
 REFRESH_WINDOW = "30d"
+
+
+def batch_too_big(r, body):
+    """True if JustTCG rejected the batch or returned under half of the cards asked for."""
+    if r.status_code != 200:
+        return r.status_code in (400, 413, 422)
+    got = {c.get("id") for c in r.json().get("data", [])}
+    return len(got) < len({b["cardId"] for b in body}) / 2
 
 
 def refresh_by_id(set_ids, today, existing_keys):
@@ -521,13 +532,19 @@ def refresh_by_id(set_ids, today, existing_keys):
     print(f"\nBy-ID refresh: {len(todo)} cards in {len(set_ids)} cached sets "
           f"({-(-len(todo) // REFRESH_BATCH)} requests)")
     rows, snaps, quota = [], {}, None
-    for i in range(0, len(todo), REFRESH_BATCH):
+    i, size = 0, REFRESH_BATCH
+    while i < len(todo):
         body = [{"cardId": c, "condition": "NM", "printing": p, "priceHistoryDuration": REFRESH_WINDOW}
-                for c, p in todo[i:i + REFRESH_BATCH]]
+                for c, p in todo[i:i + size]]
         r = requests.post(f"{BASE_URL}/cards", headers=HEADERS, json=body,
                           params={"priceHistoryDuration": REFRESH_WINDOW}, timeout=60)
+        if size > FALLBACK_BATCH and batch_too_big(r, body):
+            print(f"  batches of {size} not accepted (HTTP {r.status_code}), using {FALLBACK_BATCH}")
+            size = FALLBACK_BATCH
+            continue
+        i += len(body)
         if r.status_code != 200:
-            print(f"  batch {i // REFRESH_BATCH + 1}: HTTP {r.status_code} {r.text[:150]}")
+            print(f"  cards up to {i}: HTTP {r.status_code} {r.text[:150]}")
             if r.status_code == 429 or "LIMIT" in r.text:
                 break
             continue

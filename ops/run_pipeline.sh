@@ -84,7 +84,6 @@ if [ "$QUOTA_SPENT" -eq 0 ]; then
   run_job "17. Backfill late-added card history"      "$T" "scripts/backfill_card_history.py"
   run_job "2. Card TCGplayer ID metadata"             "$T" "scripts/fetch_card_metadata.py"
   run_job "3. Sealed history (SV + ME)"               "$S" "scripts/fetch_sealed_incremental.py"
-  run_job "4. Set total value history"                "$T" "scripts/fetch_set_value_daily.py"
   run_job "5. SWSH sealed history"                    "$W" "scripts/fetch_sealed_swsh.py"
   run_job "6. SWSH chase-card history"                "$W" "scripts/fetch_swsh_chase_cards.py"
   run_job "19. Vintage era history (quota-guarded)"   "$T" "scripts/vintage/fetch_vintage.py"

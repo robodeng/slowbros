@@ -140,15 +140,26 @@ def _probe_has_priced_cards(set_id):
     return any(nm_variant(c) and (nm_variant(c).get("price") or 0) > 0 for c in data)
 
 
-REFRESH_BATCH = 20
+# Starter/Pro plans allow 100 cards per POST. If JustTCG rejects or cuts short a batch that big,
+# the loop falls back to FALLBACK_BATCH and asks for the same cards again.
+REFRESH_BATCH = 100
+FALLBACK_BATCH = 20
 # 30d, not 7d: same request count, and any missed days (quota, outage) up to 30 back refill
 # themselves on the next run; rows already stored are skipped/deduped on (card_id, date).
 REFRESH_WINDOW = "30d"
 
 
+def batch_too_big(r, body):
+    """True if JustTCG rejected the batch or returned under half of the cards asked for."""
+    if r.status_code != 200:
+        return r.status_code in (400, 413, 422)
+    got = {c.get("id") for c in r.json().get("data", [])}
+    return len(got) < len({b["cardId"] for b in body}) / 2
+
+
 def fetch_frozen_by_id(frozen_ids):
-    """Daily refresh of the frozen list by card ID: 20 cards per POST with 7 days of history
-    (~30 requests) instead of every card in all 17 sets with a year of history (~45 heavier
+    """Daily refresh of the frozen list by card ID: 100 cards per POST with 30 days of
+    history (~6 requests) instead of every card in all 17 sets with a year of history (~45 heavier
     requests). Same (price, card, set_id, variant) tuples as the set pull. Printing comes from
     each card's latest stored row."""
     h = pd.read_parquet(HISTORY_PARQUET, columns=["card_id", "set_id", "printing", "date"])
@@ -158,9 +169,10 @@ def fetch_frozen_by_id(frozen_ids):
     ids = sorted(frozen_ids)
     print(f"By-ID refresh: {len(ids)} frozen cards ({-(-len(ids) // REFRESH_BATCH)} requests)")
     out, quota = [], None
-    for i in range(0, len(ids), REFRESH_BATCH):
+    i, size = 0, REFRESH_BATCH
+    while i < len(ids):
         body = [{"cardId": c, "condition": "NM", "printing": printing.get(c, "Holofoil"),
-                 "priceHistoryDuration": REFRESH_WINDOW} for c in ids[i:i + REFRESH_BATCH]]
+                 "priceHistoryDuration": REFRESH_WINDOW} for c in ids[i:i + size]]
         while True:
             r = requests.post(f"{BASE_URL}/cards", headers=HEADERS, json=body,
                               params={"priceHistoryDuration": REFRESH_WINDOW}, timeout=60)
@@ -171,7 +183,12 @@ def fetch_frozen_by_id(frozen_ids):
             break
         if r.status_code == 429:
             sys.exit("JustTCG request limit reached — stopping; resumes after the reset")
+        if size > FALLBACK_BATCH and batch_too_big(r, body):
+            print(f"      batches of {size} not accepted (HTTP {r.status_code}), using {FALLBACK_BATCH}")
+            size = FALLBACK_BATCH
+            continue
         r.raise_for_status()
+        i += len(body)
         data = r.json()
         quota = data.get("_metadata", {}).get("apiDailyRequestsRemaining", quota)
         for c in data.get("data", []):
