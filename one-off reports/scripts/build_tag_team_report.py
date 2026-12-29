@@ -9,7 +9,7 @@ import csv, json, os
 from datetime import datetime
 
 ROOT = os.path.join(os.path.dirname(__file__), "..")
-SNAP_CSV = os.path.join(ROOT, "data", "tag_team_gx_snapshot.csv")
+SNAP_CSV = os.path.join(ROOT, "..", "pokemon tcg analytics", "data", "tag_team_gx_snapshot.csv")
 OUT_HTML = os.path.join(ROOT, "reports", "tag_team_gx_report.html")
 TODAY = datetime.today().strftime("%B %d, %Y")
 

@@ -7,7 +7,7 @@ import numpy as np
 import pandas as pd
 
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")
-B = pd.read_csv(os.path.join(ROOT, "data", "pull_rates", "set_pull_rate_board.csv"))
+B = pd.read_csv(os.path.join(ROOT, "..", "pokemon tcg analytics", "data", "pull_rates", "set_pull_rate_board.csv"))
 OUT = os.path.join(ROOT, "reports", "pull_rate_board.html")
 
 

@@ -9,7 +9,7 @@ import matplotlib.dates as mdates
 import matplotlib.ticker as mticker
 import numpy as np
 
-DATA_FILE = os.path.join(os.path.dirname(__file__), "../data/top100_sir_365d.csv")
+DATA_FILE = os.path.join(os.path.dirname(__file__), "../../pokemon tcg analytics/data/top100_sir_365d.csv")
 OUT_RANKING = os.path.join(os.path.dirname(__file__), "../reports/sir_ranking.txt")
 OUT_CHART = os.path.join(os.path.dirname(__file__), "../reports/sir_top10_trends.png")
 

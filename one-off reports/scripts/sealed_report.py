@@ -18,7 +18,7 @@ import warnings
 warnings.filterwarnings("ignore")
 
 BASE        = os.path.dirname(os.path.abspath(__file__))
-DATA_DIR    = os.path.join(BASE, "../data")
+DATA_DIR    = os.path.join(BASE, "../../pokemon sealed analytics/data")
 REPORTS_DIR = os.path.join(BASE, "../reports")
 
 HISTORY_CSV     = os.path.join(DATA_DIR, "sealed_history_cache.csv")
