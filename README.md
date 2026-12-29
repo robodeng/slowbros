@@ -28,7 +28,6 @@ Folder names match the local project folders exactly (spaces included) so the sc
 |---|---|
 | Daily | PriceCharting graded prices + PSA pop batch; SV/ME cards (by card ID), sealed, SWSH top 600 (by card ID), Sun & Moon; all builds |
 | Every 3 days | XY and older, Promos & specials (`data/era_config.json` `refresh_days`) |
-| Every 14 days | Set total value history (job 4) |
 
 JustTCG's quota resets at 00:00 UTC. If it is spent, the builds still run on the PriceCharting data. A failed run shows red in the Actions tab and GitHub emails the repo owner.
 
