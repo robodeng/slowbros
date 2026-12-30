@@ -72,16 +72,19 @@ jobs:
           PRICECHARTING_API_KEY: ${{ secrets.PRICECHARTING_API_KEY }}
         run: bash ops/ci_data.sh save
 
-      # Rollback copies (14 days) of the time-series data; images are re-downloadable and left out.
+      # Rollback copies of the time-series data, 5 days and not on the retry pass, to fit a private repo's
+      # 500 MB. Images are re-downloadable and the one-off price backfill never changes: both left out.
       - name: Back up data
-        if: always() && steps.restore.outcome == 'success'
+        if: always() && steps.restore.outcome == 'success' && github.event.schedule != '20 11 * * *'
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         with:
           name: data-${{ github.run_id }}-${{ github.run_attempt }}
-          retention-days: 14
+          retention-days: 5
           path: |
             ${{ runner.temp }}/data-branch
             !${{ runner.temp }}/data-branch/.git
             !${{ runner.temp }}/data-branch/**/card_art/**
             !${{ runner.temp }}/data-branch/**/art/**
             !${{ runner.temp }}/data-branch/publish/**
+            !${{ runner.temp }}/data-branch/**/tcgcsv_history/**
+            !${{ runner.temp }}/data-branch/**/tcgdex_sales.parquet
