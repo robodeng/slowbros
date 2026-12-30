@@ -6,7 +6,7 @@
 #
 # The data branch holds ONE commit that is amended and force-pushed each day, so the parquet/CSV
 # files that change daily don't pile up as git history (prices keep their own history inside the
-# files). Daily rollback copies are kept as 14-day workflow artifacts instead (see the workflow).
+# files). Daily rollback copies are kept as 5-day workflow artifacts instead (see the workflow).
 # Unchanged files (card art, sprite sheets) are not re-uploaded: the old commit is the base.
 set -euo pipefail
 
