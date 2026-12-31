@@ -4,8 +4,9 @@
 
 static/ is the page; writeups.json is the written copy. The build stops if its "asOf" isn't the prices' date.
 """
-import json, math, shutil, statistics, sys
+import statistics
 from datetime import date, timedelta
+import json, math, shutil, sys
 from pathlib import Path
 
 HERE = Path(__file__).parent
