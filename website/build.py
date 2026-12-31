@@ -5,7 +5,10 @@
 static/ is the page; writeups.json is the written copy, dated by its "asOf".
 """
 import json, math, shutil, sys
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
+
+from PIL import Image
 
 HERE = Path(__file__).parent
 
@@ -54,18 +57,35 @@ def fnv(t):
     return f"{x:x}"
 
 
+def cut(art, sheets, slots, out):
+    """One small picture per card, so a page downloads only the cards it shows, not whole 0.4 MB sheets."""
+    w, h = art["cell"]
+    out.mkdir(parents=True, exist_ok=True)
+
+    def one(s):
+        with Image.open(sheets / art["sheets"][s]) as im:
+            sheet = im.convert("RGB")
+        for k in slots[s]:
+            x, y = k % art["cols"] * w, k // art["cols"] * h
+            sheet.crop((x, y, x + w, y + h)).save(out / f"{s}-{k}.webp", quality=80)
+    with ThreadPoolExecutor() as ex:
+        list(ex.map(one, slots))
+
+
 def main(data, out):
     html = (data / "publish/chase_cards.html").read_text(encoding="utf8")
     eras, meta, idx = grab(html, "ERAS"), grab(html, "ERA_META"), grab(html, "ERA_INDEX")
     art = json.loads((data / "pokemon tcg analytics/artifacts/art_index.json").read_text())
-    res, ids = [], {}
+    res, ids, files, slots = [], {}, {}, {}
     for m in meta:
         priced = [c for c in eras.get(m["name"], []) if c.get("current_price")]
         for c in priced:
             tile = art["ids"].get(str(c.get("tcgplayer_id")))
             if tile:
                 key = fnv(f"{c['card_name']}|{c['set_name']}|{c.get('rarity') or ''}")
-                ids.setdefault(key, []).append([*tile, c["current_price"]])
+                n = files.setdefault(f"{tile[0]}-{tile[1]}.webp", len(files))
+                slots.setdefault(tile[0], set()).add(tile[1])
+                ids.setdefault(key, []).append([n, 0, c["current_price"]])
         st = (idx.get(m["name"]) or {}).get("stats") or {}
         res.append({"name": m["name"], "key": m["key"], "group": m["group"], "asOf": m["as_of"],
                     "idx": st.get("now"), "peak": st.get("from_peak"), "peakDate": st.get("peak_date"),
@@ -74,11 +94,11 @@ def main(data, out):
         sys.exit("no cards or no card art found in the data; not building")
     w = json.loads((HERE / "writeups.json").read_text())
     shutil.copytree(HERE / "static", out, dirs_exist_ok=True)
-    shutil.copytree(data / "pokemon tcg analytics/artifacts/art", out / "thumbs", dirs_exist_ok=True)
+    cut(art, data / "pokemon tcg analytics/artifacts/art", slots, out / "thumbs")
     dump = lambda o, f: (out / f).write_text(json.dumps(o, separators=(",", ":"), allow_nan=False))
     dump({"asOf": max(m["as_of"] for m in meta), "eras": res, "blurbs": w["blurbs"], "changes": w["changes"],
           "cheapBlurb": w["cheap_blurb"], "writtenFor": w["asOf"]}, "eras.json")
-    dump({"cell": art["cell"], "cols": art["cols"], "sheets": art["sheets"], "ids": ids}, "thumbs.json")
+    dump({"cell": art["cell"], "cols": 1, "sheets": list(files), "ids": ids}, "thumbs.json")
     print("built", sum(len(e["cards"]) for e in res), "cards,", len(ids), "with art")
 
 
