@@ -1,0 +1,46 @@
+{
+ "cards": [
+  {"id": "pika238", "name": "Pikachu ex 238/191", "set": "Surging Sparks · SIR", "card": "Pikachu ex - 238/191", "from": "SV08: Surging Sparks"},
+  {"id": "gren214", "name": "Greninja ex 214/167", "set": "Twilight Masquerade · SIR", "card": "Greninja ex - 214/167", "from": "SV06: Twilight Masquerade"},
+  {"id": "mgreninja", "name": "Mega Greninja ex 116/086", "set": "Chaos Rising · SIR", "card": "Mega Greninja ex - 116/086", "from": "ME04: Chaos Rising"},
+  {"id": "clefairy", "name": "Lillie's Clefairy ex 280/217", "set": "Ascended Heroes · SIR", "card": "Lillie's Clefairy ex - 280/217", "from": "ME: Ascended Heroes"},
+  {"id": "trmewtwo281", "name": "Team Rocket's Mewtwo ex 281/217", "set": "Ascended Heroes · SIR", "card": "Team Rocket's Mewtwo ex - 281/217", "from": "ME: Ascended Heroes"},
+  {"id": "mdarkrai", "name": "Mega Darkrai ex 116/084", "set": "Pitch Black · SIR", "card": "Mega Darkrai ex - 116/084", "from": "ME05: Pitch Black"},
+  {"id": "mgengar", "name": "Mega Gengar ex 284/217", "set": "Ascended Heroes · SIR", "card": "Mega Gengar ex - 284/217", "from": "ME: Ascended Heroes"},
+  {"id": "pika276", "name": "Pikachu ex 276/217", "set": "Ascended Heroes · SIR", "card": "Pikachu ex - 276/217", "from": "ME: Ascended Heroes"}
+ ],
+ "modern": [
+  {"id": "pika276", "name": "Pikachu ex 276/217", "set": "Ascended Heroes", "card": "Pikachu ex - 276/217", "from": "ME: Ascended Heroes"},
+  {"id": "mgengar", "name": "Mega Gengar ex 284/217", "set": "Ascended Heroes", "card": "Mega Gengar ex - 284/217", "from": "ME: Ascended Heroes"},
+  {"id": "mcharx", "name": "Mega Charizard X ex 125/094", "set": "Phantasmal Flames", "card": "Mega Charizard X ex - 125/094", "from": "ME02: Phantasmal Flames"},
+  {"id": "seismitoad", "name": "Seismitoad IR 105/086", "set": "Black Bolt", "card": "Seismitoad - 105/086", "from": "SV: Black Bolt"},
+  {"id": "trmewtwo281", "name": "Team Rocket's Mewtwo ex 281/217", "set": "Ascended Heroes", "card": "Team Rocket's Mewtwo ex - 281/217", "from": "ME: Ascended Heroes"},
+  {"id": "pika238", "name": "Pikachu ex 238/191", "set": "Surging Sparks", "card": "Pikachu ex - 238/191", "from": "SV08: Surging Sparks"},
+  {"id": "espeon", "name": "Espeon ex 155/131", "set": "Prismatic Evolutions", "card": "Espeon ex - 155/131", "from": "SV: Prismatic Evolutions"},
+  {"id": "gren214", "name": "Greninja ex 214/167", "set": "Twilight Masquerade", "card": "Greninja ex - 214/167", "from": "SV06: Twilight Masquerade"},
+  {"id": "vaporeon", "name": "Vaporeon ex 149/131", "set": "Prismatic Evolutions", "card": "Vaporeon ex - 149/131", "from": "SV: Prismatic Evolutions"},
+  {"id": "clefairy", "name": "Lillie's Clefairy ex 280/217", "set": "Ascended Heroes", "card": "Lillie's Clefairy ex - 280/217", "from": "ME: Ascended Heroes"},
+  {"id": "mdarkrai", "name": "Mega Darkrai ex 116/084", "set": "Pitch Black", "card": "Mega Darkrai ex - 116/084", "from": "ME05: Pitch Black"},
+  {"id": "raikou", "name": "Raikou ex", "set": "Delta Reign", "card": "Raikou ex", "from": "ME06: Delta Reign"},
+  {"id": "mew152", "name": "Mew ex 152/128", "set": "30th Celebration", "card": "Mew ex - 152/128", "from": "ME: 30th Celebration"}
+ ],
+ "vintage": [
+  {"id": "snorlax_jungle", "name": "Snorlax (1st Edition)", "set": "Jungle", "card": "Snorlax (1st Edition Holofoil)", "from": "Jungle"},
+  {"id": "dragonite_fossil", "name": "Dragonite (1st Edition)", "set": "Fossil", "card": "Dragonite (1st Edition Holofoil)", "from": "Fossil"},
+  {"id": "dark_dragonite", "name": "Dark Dragonite (1st Edition)", "set": "Team Rocket", "card": "Dark Dragonite (1st Edition Holofoil)", "from": "Team Rocket"},
+  {"id": "misty_gyarados", "name": "Misty's Gyarados (1st Edition)", "set": "Gym Challenge", "card": "Misty's Gyarados (1st Edition Holofoil)", "from": "Gym Challenge"},
+  {"id": "arcanine", "name": "Blaine's Arcanine (1st Edition)", "set": "Gym Challenge", "card": "Blaine's Arcanine (1st Edition Holofoil)", "from": "Gym Challenge"},
+  {"id": "sab_alakazam", "name": "Sabrina's Alakazam (1st Edition)", "set": "Gym Challenge", "card": "Sabrina's Alakazam (1st Edition Holofoil)", "from": "Gym Challenge"},
+  {"id": "gio_gyarados", "name": "Giovanni's Gyarados (1st Edition)", "set": "Gym Challenge", "card": "Giovanni's Gyarados (1st Edition Holofoil)", "from": "Gym Challenge"},
+  {"id": "flareon", "name": "Flareon (1st Edition)", "set": "Jungle", "card": "Flareon (1st Edition Holofoil)", "from": "Jungle"},
+  {"id": "snorlax_promo", "name": "Snorlax", "set": "WotC Promo", "card": "Snorlax", "from": "WoTC Promo"},
+  {"id": "dark_blastoise", "name": "Dark Blastoise (1st Edition)", "set": "Team Rocket", "card": "Dark Blastoise (1st Edition Holofoil)", "from": "Team Rocket"},
+  {"id": "charizard_base", "name": "Charizard (unlimited)", "set": "Base Set", "card": "Charizard", "from": "Base Set"},
+  {"id": "gio_persian", "name": "Giovanni's Persian (1st Edition)", "set": "Gym Challenge", "card": "Giovanni's Persian (1st Edition Holofoil)", "from": "Gym Challenge"},
+  {"id": "dark_raichu", "name": "Dark Raichu (1st Edition)", "set": "Team Rocket", "card": "Dark Raichu (1st Edition Holofoil)", "from": "Team Rocket"},
+  {"id": "dark_charizard", "name": "Dark Charizard (unlimited)", "set": "Team Rocket", "card": "Dark Charizard (Unlimited Holofoil)", "from": "Team Rocket"},
+  {"id": "dragonair", "name": "Erika's Dragonair (1st Edition)", "set": "Gym Heroes", "card": "Erika's Dragonair (1st Edition Holofoil)", "from": "Gym Heroes"},
+  {"id": "charizard_b2", "name": "Charizard", "set": "Base Set 2", "card": "Charizard", "from": "Base Set 2"},
+  {"id": "bday_pika", "name": "Birthday Pikachu", "set": "WotC Promo", "card": "Birthday Pikachu", "from": "WoTC Promo"}
+ ]
+}

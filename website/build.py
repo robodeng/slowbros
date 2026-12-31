@@ -110,6 +110,47 @@ def era_line(x):
     return {"d0": str(t0), "t": [t for t, _ in pts], "v": [v for _, v in pts]}
 
 
+def watch_card(w, c):
+    ps = daily(c, False)
+    days = sorted(ps)[-366:]
+    gem = c.get("gem")
+    return {**w, "price": c["current_price"], "v7": c["velocity_7d_pct"], "v30": c["velocity_30d_pct"],
+            "below_high": c["below_high"], "sales": c.get("sales_vol") or 0, "psa10": c.get("psa10"),
+            "gem": None if gem is None else round(gem * 100), "gem_ev": c.get("gem_ev"),
+            "d0": str(days[0]), "series": [fin(ps[d], 2) for d in days]}
+
+
+def grade_row(w, c):
+    """A raw copy valued as a PSA 7 to 9, weighted by how PSA's population splits across those grades."""
+    raw, gp, pop = c["current_price"], c["gp"], c["gpop"]
+    price, n = gp[6:9], pop[6:9]
+    ev = sum(p * k for p, k in zip(price, n)) / sum(n)
+    fee = lambda v: 25 if v < 500 else 75 if v <= 1500 else 150
+    even = [g for g, p in enumerate(gp, 1) if g >= 7 and p and p >= raw + fee(p)]
+    return {**w, "raw": raw, "psa8": price[1], "psa9": price[2], "s7": round(n[0] / sum(n) * 100),
+            "s8": round(n[1] / sum(n) * 100), "s9": round(n[2] / sum(n) * 100), "ev": round(ev),
+            "net": round(ev - raw - fee(ev)), "be": even[0] if even else None, "gem": fin(c["gem"] * 100)}
+
+
+def watchlist(eras):
+    """Today's numbers for the hand-picked cards in watchlist.json. A card the data can't price is left out."""
+    by = {(c["card_name"], c["set_name"]): c for cs in eras.values() for c in cs if c.get("current_price")}
+    res = {}
+    for part, cards in json.loads((HERE / "watchlist.json").read_text(encoding="utf8")).items():
+        res[part] = []
+        for w in cards:
+            c = by.get((w["card"], w["from"]))
+            if not c or (part == "vintage" and not (all((c.get("gp") or [None] * 9)[6:9]) and c.get("gem") is not None)) \
+                    or (part == "modern" and not c.get("psa10")):
+                print("watchlist: no usable data today for", w["card"], "in", w["from"])
+                continue
+            show = {k: w[k] for k in ("id", "name", "set")}
+            res[part].append(grade_row(show, c) if part == "vintage" else watch_card(show, c))
+    for m in res["modern"]:
+        m.pop("series")
+    return res
+
+
 def fnv(t):
     """Same hash as fnv() in static/index.html (32-bit FNV-1a over UTF-16 units)."""
     x, b = 0x811C9DC5, t.encode("utf-16-le")
@@ -145,6 +186,8 @@ def main(data, out):
     as_of = max(m["as_of"] for m in meta)
     dump({"asOf": as_of, "eras": {m["key"]: set_table(eras[m["name"]], m["as_of"], m["group"] != "modern") for m in meta}}, "sets.json")
     dump({m["key"]: era_line(idx[m["name"]]) for m in meta}, "indices.json")
+    dates = {m["group"]: m["as_of"] for m in meta if m["key"] in ("ORIG", "ME")}
+    dump({"asOf": dates["modern"], "vintageAsOf": dates["vintage"], **watchlist(eras)}, "data.json")
     page = (out / "index.html").read_text(encoding="utf8")
     (out / "index.html").write_text(page.replace("{{AS_OF}}", f"{date.fromisoformat(as_of):%b %-d, %Y}"), encoding="utf8")
     dump({"asOf": as_of, "eras": res, "blurbs": w["blurbs"], "changes": w["changes"],

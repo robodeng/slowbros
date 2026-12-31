@@ -69,9 +69,9 @@ h1,h2,h3{font-family:"Space Grotesk",Inter,sans-serif;line-height:1.08;text-wrap
 </div></header>
 <div id="weekEras"></div>
 <section class="band sec wl"><div class="wrap">
-  <span class="mute" style="font-size:14px;font-weight:600">Modern chase-card watchlist · prices through Dec 20, 2026</span>
-  <h2>Seven of the eight modern chase cards we watch are up over the last 30 days, though all of them are still near their lows. Only Surging Sparks Pikachu ex SIR (238/191) is still falling.</h2>
-  <p style="max-width:70ch">Three cards rose this past week and are up for the month too: Ascended Heroes Team Rocket's Mewtwo ex SIR 281/217 (up 10% this week), Mega Gengar ex SIR 284/217 (up 4%) and Twilight Masquerade Greninja ex SIR 214/167 (up 2%). All eight are still 41% to 74% below their highs. Surging Sparks Pikachu ex SIR (238/191), the card we're watching most closely, closed Dec 20 at about $207, back at its lowest price of the year.</p>
+  <span class="mute" style="font-size:14px;font-weight:600">Modern chase-card watchlist<span id="wlDate"></span></span>
+  <h2 id="wlH"></h2>
+  <p style="max-width:70ch" id="wlP"></p>
   <div class="kpis" id="kpis"></div>
 </div></section>
 
@@ -93,14 +93,10 @@ h1,h2,h3{font-family:"Space Grotesk",Inter,sans-serif;line-height:1.08;text-wrap
   <img src="img/pika238.webp" alt="Pikachu ex 238/191 Surging Sparks card">
   <div>
     <span class="mute" style="font-size:14px;font-weight:600">Our main card to watch · Surging Sparks SIR</span>
-    <h2>Surging Sparks Pikachu ex SIR (238/191) is at its low for the year, and we can't tell yet if it's done falling</h2>
+    <h2 id="heroH"></h2>
     <div class="seg" role="group" aria-label="Chart window" id="seg"><button data-w="30">30D</button><button data-w="90" aria-pressed="true">90D</button><button data-w="365">1Y</button></div>
     <div class="fig" id="heroFig"><svg></svg></div>
-    <div class="notes">
-      <div>It closed at about $207 on Dec 20, down 0.9% for the week and 5.1% over 30 days. That's the bottom of its range for the past year. In June it got to about $384.</div>
-      <div>The slide is slowing. On Dec 2 it was down 12.9% for the month, and now it's down 5.1%. It still hasn't bounced off its low.</div>
-      <div>We'll call it a turnaround once the 30-day change goes positive and the price stays above about $225, where it was in mid-November.</div>
-    </div>
+    <div class="notes" id="heroN"></div>
   </div>
 </div></section>
 
@@ -117,7 +113,7 @@ h1,h2,h3{font-family:"Space Grotesk",Inter,sans-serif;line-height:1.08;text-wrap
 .sec h2{font-size:clamp(24px,3vw,34px)}.sec>p{max-width:70ch}
 </style>
 <section class="band sec"><div class="wrap">
-  <h2>Our eight watchlist cards, all still far below their highs</h2>
+  <h2>Our watchlist cards, one by one</h2>
   <p class="mute">The buttons above set how far back each chart goes. The dashed line is the lowest price of the past 90 days, a level traders call support. A green line rose over that stretch and a red one fell.</p>
   <div class="grid" id="grid"></div>
 </div></section>
@@ -136,13 +132,13 @@ th:first-child,td:first-child{text-align:left}
 </style>
 <section class="band sec" style="background:var(--paper)"><div class="wrap">
   <h2>Grading modern cards: a big PSA 10 premium only pays if the card gets 10s often</h2>
-  <p>PSA 10 ÷ raw is how many times the raw price a PSA 10 sells for. Gem rate is the share of all PSA-graded copies that got a 10. Expected profit is our data's expected profit from grading one copy: each grade's price weighted by how often PSA gives it, minus the raw price and fees. Black Bolt Seismitoad IR (105/086) has a high multiple and a low gem rate, so grading it is a lottery ticket. The Ascended Heroes SIRs (Pikachu ex 276/217, Mega Gengar ex 284/217, Team Rocket's Mewtwo ex 281/217 and Lillie's Clefairy ex 280/217) only about double at a 10, but more than 60% of graded copies get one, which makes them the steadier bet.</p>
+  <p>PSA 10 ÷ raw is how many times the raw price a PSA 10 sells for. Gem rate is the share of all PSA-graded copies that got a 10. Expected profit is our data's expected profit from grading one copy: each grade's price weighted by how often PSA gives it, minus the raw price and fees. <span id="modP"></span></p>
   <div class="scroll"><table class="stack" id="modern"><thead><tr><th>Card</th><th>Raw</th><th>PSA 10</th><th>PSA 10 vs raw</th><th>% graded 10</th><th>Expected profit</th><th>Month</th><th>Our take</th></tr></thead><tbody></tbody></table></div>
 </div></section>
 
 <section class="band sec"><div class="wrap">
   <h2>Vintage (WotC era): value them as a PSA 7 to 9, and count a 10 as a bonus</h2>
-  <p>Only 0.3% to 14% of graded WotC-era copies get a 10, so these numbers leave PSA 10 out. EV (7 to 9) averages the PSA 7, 8 and 9 prices, weighted by how PSA's population splits across those grades. It's roughly what a clean-looking raw copy should be worth if it grades somewhere in that range. Net takes off the raw price and an assumed grading fee: $25 if the graded value is under $500, $75 up to $1,500, and $150 above that. Breakeven is the lowest grade that covers the raw price plus the fee.</p>
+  <p><span id="vintP"></span> of graded WotC-era copies get a 10, so these numbers leave PSA 10 out. EV (7 to 9) averages the PSA 7, 8 and 9 prices, weighted by how PSA's population splits across those grades. It's roughly what a clean-looking raw copy should be worth if it grades somewhere in that range. Net takes off the raw price and an assumed grading fee: $25 if the graded value is under $500, $75 up to $1,500, and $150 above that. Breakeven is the lowest grade that covers the raw price plus the fee.</p>
   <div class="scroll"><table class="stack" id="vint"><thead><tr><th>Card</th><th>Raw NM</th><th>PSA 8</th><th>PSA 9</th><th>% graded 7 / 8 / 9</th><th>Likely graded value</th><th>Profit after fee</th><th>Grade needed to break even</th></tr></thead><tbody></tbody></table></div>
   <h3 style="margin:28px 0 6px;font-size:22px">Mid-era and modern alt arts, which can still get a 10</h3>
   <p class="mute" style="margin-top:0">These come from our Dec 1 Chase Report, a one-off deep dive on chase cards, which figures expected profit as the PSA 10 price times the gem rate, minus the raw price and fees.</p>
@@ -232,15 +228,15 @@ const usd=v=>v==null?'—':'$'+(v>=1000?Math.round(v).toLocaleString('en-US'):v.
 const usdi=v=>'$'+Math.abs(Math.round(v)).toLocaleString('en-US');
 const pct=v=>v==null?'—':(v>0?'+':'')+v.toFixed(1)+'%', cls=v=>v==null?'':v>=0?'up':'dn';
 let D=null, WIN=90; const charts=[];
-const READ={
- pika238:'Back at its lowest price of the year, about $207 on Dec 20. We would wait for the 30-day change to turn positive before buying more.',
- gren214:'Up 9% over 30 days and 2% this week, coming back from a late November low near $217. Still 41% below its July high.',
- mgreninja:'Up 14% over 30 days off a mid November low near $104, though it slipped 1.6% this week. Still 74% below its high, and it trades a lot.',
- clefairy:'Up 42% over 30 days off a mid November low near $57, the biggest monthly gain on the list. About flat this week at $87.',
- trmewtwo281:'Up 10% this week and 18% over 30 days, the best week on the list. Still 65% below its spring spike.',
- mdarkrai:'Up 8% over 30 days after a 65% slide, and about flat this week. It may be leveling off.',
- mgengar:'Turning around: up 11% over 30 days and 4% this week, to about $600. Grading it still looks good on paper.',
- pika276:'Holding around $530, about flat for the week and the month after a 62% fall. Watch for it to get back above $560.'};
+const moved=v=>Math.abs(v)<.05?'flat':`${v>0?'up':'down'} ${Math.abs(v).toFixed(1)}%`;
+const cap=t=>t[0].toUpperCase()+t.slice(1), list=a=>a.length<2?a.join(''):a.slice(0,-1).join(', ')+' and '+a[a.length-1];
+const full=c=>`${c.set.split(' · ')[0]} ${c.name.replace(/ (\S+)$/,' SIR $1')}`;
+const day=(c,i)=>{const t=new Date(c.d0+'T00:00:00');t.setDate(t.getDate()+i);return t;};
+const mon=(c,i)=>day(c,i).toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'});
+// Where a card sits against the lowest price in its chart (a year, or since release)
+function low(c){const lo=Math.min(...c.series),i=c.series.lastIndexOf(lo);return {lo,i,up:(c.price/lo-1)*100,span:c.series.length>=360?'of the past year':'since it came out'};}
+function read(c){const l=low(c);
+  return `${cap(moved(c.v30))} over 30 days and ${moved(c.v7)} this week. `+(l.up<1?`At its lowest price ${l.span}.`:l.up<5?`Within 5% of its lowest price ${l.span}.`:`Up ${l.up.toFixed(0)}% from its low of ${usd(l.lo)} on ${mon(c,l.i)}.`);}
 function line(svg,ser,d0,win,big){
   const W=svg.clientWidth,H=svg.clientHeight; if(!W||!H) return;
   const n=ser.length, s=ser.slice(Math.max(0,n-win)), off=n-s.length;
@@ -266,23 +262,39 @@ function draw(){charts.forEach(c=>{const ch=line(c.svg,c.ser,c.d0,WIN,c.big); if
 const ro=new ResizeObserver(draw);
 function render(){
   const C=D.cards, byId=Object.fromEntries(C.map(c=>[c.id,c]));
-  const ups=C.filter(c=>c.v7>0).length;
-  $('#kpis').innerHTML=[[`${ups} of ${C.length}`,'watchlist cards up this week'],['7 of 8','up over 30 days; only Surging Sparks Pikachu ex SIR 238/191 is down'],['$207','Surging Sparks Pikachu ex SIR 238/191, at its lowest in a year'],['+$448','best expected grading profit: Ascended Heroes Pikachu ex SIR 276/217']].map(k=>`<div class="kpi"><b class="num">${esc(k[0])}</b><span>${esc(k[1])}</span></div>`).join('');
+  const ups=C.filter(c=>c.v7>0), up30=C.filter(c=>c.v30>0), dn30=C.filter(c=>c.v30<=0), gap=C.map(c=>Math.abs(c.below_high)), near=Math.min(...gap), far=Math.max(...gap);
+  const P=byId.pika238, pl=low(P), pn=`Surging Sparks Pikachu ex SIR 238/191`, best=[...D.modern].filter(m=>m.gem_ev!=null).sort((a,b)=>b.gem_ev-a.gem_ev)[0];
+  $('#wlDate').textContent=` · prices through ${mon({d0:D.asOf},0)}`;
+  $('#wlH').textContent=`${up30.length} of the ${C.length} modern chase cards we watch are up over the last 30 days`+(near>=20?`, though every one is still at least ${Math.floor(near)}% below its high.`:'.');
+  const top=[...ups].filter(c=>c.v30>0).sort((a,b)=>b.v7-a.v7).slice(0,3), worst=[...C].sort((a,b)=>a.v7-b.v7)[0];
+  $('#wlP').textContent=[top.length?`Up both this week and this month: ${list(top.map(c=>`${full(c)} (${moved(c.v7)} this week)`))}.`:'No card on the list is up both this week and this month.',
+    worst.v7<0?`The biggest drop this week is ${full(worst)}, ${moved(worst.v7)}.`:'', `The cards sit ${near.toFixed(0)}% to ${far.toFixed(0)}% below their highs.`].filter(Boolean).join(' ');
+  $('#kpis').innerHTML=[[`${ups.length} of ${C.length}`,'watchlist cards up this week'],[`${up30.length} of ${C.length}`,'up over 30 days'+(dn30.length===1?`; only ${full(dn30[0])} is not`:'')],[usd(P.price),`${pn}, ${pl.up<1?'at its lowest in a year':`${pl.up.toFixed(0)}% above its low for the year`}`],...(best?[[(best.gem_ev>0?'+':'−')+usdi(best.gem_ev),`best expected grading profit: ${best.set} ${best.name}`]]:[])].map(k=>`<div class="kpi"><b class="num">${esc(k[0])}</b><span>${esc(k[1])}</span></div>`).join('');
+  $('#heroH').textContent=`Surging Sparks Pikachu ex SIR (238/191) `+(pl.up<1?`is at its low for the year, and we can't tell yet if it's done falling`:`is ${moved(P.v30)} over 30 days and ${pl.up.toFixed(0)}% above its low for the year`);
+  const S=P.series,n=S.length,hi=Math.max(...S),was=n>45?(S[n-15]/S[n-45]-1)*100:null;
+  $('#heroN').innerHTML=[`It closed at about ${usd(P.price)} on ${mon(P,n-1)}, ${moved(P.v7)} for the week and ${moved(P.v30)} over 30 days. Its high for the past year was about ${usd(hi)} on ${mon(P,S.lastIndexOf(hi))}.`,
+    was==null?'':`Two weeks earlier it was ${moved(was)} over 30 days. Now it is ${moved(P.v30)}.`,
+    P.v30>0&&P.price>=225?'Both of our turnaround signs are there today: the 30-day change is positive and the price is above about $225.':`We'll call it a turnaround once the 30-day change is positive and the price stays above about $225, where it was in mid-November 2026.`].filter(Boolean).map(t=>`<div>${esc(t)}</div>`).join('');
+  const toad=D.modern.find(m=>m.id==='seismitoad'), ah=D.modern.filter(m=>m.set==='Ascended Heroes'&&m.gem!=null&&m.gem>=50).sort((a,b)=>b.gem_ev-a.gem_ev), mx=ah.map(m=>m.psa10/m.price);
+  $('#modP').textContent=[toad&&toad.gem!=null&&toad.gem<25?`Black Bolt Seismitoad IR (105/086) sells for ${(toad.psa10/toad.price).toFixed(1)} times raw as a 10, but only ${toad.gem}% of graded copies get one, so grading it is a lottery ticket.`:'',
+    ah.length>1?`The Ascended Heroes SIRs (${list(ah.map(m=>m.name))}) sell for ${Math.min(...mx).toFixed(1)} to ${Math.max(...mx).toFixed(1)} times raw at a 10, and at least ${Math.min(...ah.map(m=>m.gem))}% of graded copies get one, which makes them the steadier bet.`:''].filter(Boolean).join(' ');
+  const vg=D.vintage.map(v=>v.gem);
+  $('#vintP').textContent=`Prices through ${mon({d0:D.vintageAsOf},0)}. Only ${Math.min(...vg)}% to ${Math.max(...vg)}%`;
   const hero={svg:$('#heroFig svg'),ser:byId.pika238.series,d0:byId.pika238.d0,big:1}; charts.push(hero); ro.observe(hero.svg);
-  const order=['mgreninja','clefairy','gren214','trmewtwo281','mdarkrai','pika276','mgengar','pika238'];
+  const order=['mgreninja','clefairy','gren214','trmewtwo281','mdarkrai','pika276','mgengar','pika238'].filter(id=>byId[id]);
   $('#grid').innerHTML=order.map(id=>{const c=byId[id];return `<article class="card"><img src="img/${esc(c.id)}.webp" alt="${esc(c.name)} card" loading="lazy">
    <div><h3>${esc(c.name)}</h3><div class="set">${esc(c.set)}</div>
    <div class="px"><b class="num">${usd(c.price)}</b><span class="num ${cls(c.v7)}">7d ${pct(c.v7)}</span><span class="num ${cls(c.v30)}">30d ${pct(c.v30)}</span></div>
    <div class="px"><span class="chip num" data-chg="${esc(c.id)}"></span>${c.below_high!=null?`<span class="mute num" style="font-size:13px">${Math.abs(c.below_high)}% below its high</span>`:''}<span class="mute num" style="font-size:13px">${c.sales.toLocaleString('en-US')} sales</span></div></div>
-   <div class="mini"><svg data-id="${esc(c.id)}"></svg></div><p class="read">${esc(READ[id]||'')}</p></article>`}).join('');
+   <div class="mini"><svg data-id="${esc(c.id)}"></svg></div><p class="read">${esc(read(c))}</p></article>`}).join('');
   order.forEach(id=>{const c=byId[id],svg=document.querySelector(`svg[data-id="${id}"]`);charts.push({svg,ser:c.series,d0:c.d0,chg:document.querySelector(`[data-chg="${id}"]`)});ro.observe(svg)});
-  const call=m=>{if(m.gem_ev>=250) return ['t-go','Grade clean copies']; if(m.gem==null) return ['t-wait','Too new to judge']; if(m.mult>=5&&m.gem<20) return ['t-wait','Long shot: perfect copies only']; if(m.gem_ev>=100) return ['t-go','Grade if centered']; return ['t-no','Hold raw'];};
+  const call=m=>{if(m.gem_ev>=250) return ['t-go','Grade clean copies']; if(m.gem==null) return ['t-wait','Too new to judge']; if(m.psa10/m.price>=5&&m.gem<20) return ['t-wait','Long shot: perfect copies only']; if(m.gem_ev>=100) return ['t-go','Grade if centered']; return ['t-no','Hold raw'];};
   $('#modern tbody').innerHTML=D.modern.map(m=>{const [k,t]=call(m);return `<tr><td><div class="nm"><img src="img/${esc(m.id)}.webp" alt="" loading="lazy"><span>${esc(m.name)}<small>${esc(m.set)}</small></span></div></td>
-   <td class="num">${usd(m.raw)}</td><td class="num">${usd(m.psa10)}</td><td class="num"><b>${m.mult.toFixed(1)}×</b></td><td class="num">${m.gem==null?'—':m.gem+'%'}</td>
+   <td class="num">${usd(m.price)}</td><td class="num">${usd(m.psa10)}</td><td class="num"><b>${(m.psa10/m.price).toFixed(1)}×</b></td><td class="num">${m.gem==null?'—':m.gem+'%'}</td>
    <td class="num ${cls(m.gem_ev)}">${m.gem_ev==null?'—':(m.gem_ev>0?'+':'−')+usdi(m.gem_ev)}</td><td class="num ${cls(m.v30)}">${pct(m.v30)}</td><td><span class="tag ${k}">${t}</span></td></tr>`}).join('');
   const vcall=v=>v.net>=400?['t-go','Strong']:v.net>=200?['t-go','Good']:v.net>=75?['t-wait','Thin']:['t-no','Skip'];
   $('#vint tbody').innerHTML=D.vintage.map(v=>{const [k,t]=vcall(v);return `<tr><td><div class="nm"><img src="img/${esc(v.id)}.webp" alt="" loading="lazy"><span>${esc(v.name)}<small>${esc(v.set)} · PSA 10 rate ${v.gem}%</small></span></div></td>
-   <td class="num">${usd(v.raw)}</td><td class="num">${usd(v.psa8)} <span class="mute">${(v.psa8/v.raw).toFixed(1)}×</span></td><td class="num">${usd(v.psa9)} <span class="mute">${v.m9.toFixed(1)}×</span></td>
+   <td class="num">${usd(v.raw)}</td><td class="num">${usd(v.psa8)} <span class="mute">${(v.psa8/v.raw).toFixed(1)}×</span></td><td class="num">${usd(v.psa9)} <span class="mute">${(v.psa9/v.raw).toFixed(1)}×</span></td>
    <td class="num">${v.s7} / ${v.s8} / ${v.s9}%</td><td class="num"><b>${usd(v.ev)}</b></td><td class="num ${cls(v.net)}">${v.net>0?'+':'−'}${usdi(v.net)} <span class="tag ${k}">${t}</span></td><td class="num">PSA ${v.be??'—'}</td></tr>`}).join('');
   const MID=[['umbreon161','Umbreon ex 161/131','Prismatic Evolutions',1040,4110,31,729],['mid4:0','Magikarp & Wailord GX (alt art)','Team Up',954,3425,52,1106],['mid4:1','Gardevoir & Sylveon GX (alt art)','Unbroken Bonds',672,3085,45,1018],['mid4:2','Rayquaza GX (secret)','Celestial Storm',382,2975,36,831],['mid4:3','Giratina V (alt art)','Lost Origin',730,2950,41,763]];
   $('#mid tbody').innerHTML=MID.map(r=>`<tr><td><div class="nm">${r[0]?(/^mid4:/.test(r[0])?`<div class="thumb" role="img" aria-label="${esc(r[1])} card" data-zb="img/mid4.webp" data-zc="4" data-zk="${r[0].slice(5)}" data-zr="1.4" style="flex:none;width:38px;height:53px;border-radius:3px;background-image:url('img/mid4.webp');background-size:152px auto;background-position:-${38*r[0].slice(5)}px 0"></div>`:`<img src="img/${r[0]}.webp" alt="" loading="lazy">`):''}<span>${esc(r[1])}<small>${esc(r[2])}</small></span></div></td><td class="num">${usd(r[3])}</td><td class="num">${usd(r[4])}</td><td class="num"><b>${(r[4]/r[3]).toFixed(1)}×</b></td><td class="num">${r[5]}%</td><td class="num up">+${usd(r[6])}</td></tr>`).join('');
