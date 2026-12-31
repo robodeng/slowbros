@@ -42,5 +42,12 @@
   {"id": "dragonair", "name": "Erika's Dragonair (1st Edition)", "set": "Gym Heroes", "card": "Erika's Dragonair (1st Edition Holofoil)", "from": "Gym Heroes"},
   {"id": "charizard_b2", "name": "Charizard", "set": "Base Set 2", "card": "Charizard", "from": "Base Set 2"},
   {"id": "bday_pika", "name": "Birthday Pikachu", "set": "WotC Promo", "card": "Birthday Pikachu", "from": "WoTC Promo"}
+ ],
+ "mid": [
+  {"id": "umbreon161", "name": "Umbreon ex 161/131", "set": "Prismatic Evolutions", "card": "Umbreon ex - 161/131", "from": "SV: Prismatic Evolutions"},
+  {"id": "mid4:0", "name": "Magikarp & Wailord GX (alt art)", "set": "Team Up", "card": "Magikarp & Wailord GX (Alternate Full Art)", "from": "SM - Team Up"},
+  {"id": "mid4:1", "name": "Gardevoir & Sylveon GX (alt art)", "set": "Unbroken Bonds", "card": "Gardevoir & Sylveon GX (Alternate Full Art)", "from": "SM - Unbroken Bonds"},
+  {"id": "mid4:2", "name": "Rayquaza GX (secret)", "set": "Celestial Storm", "card": "Rayquaza GX (Secret)", "from": "SM - Celestial Storm"},
+  {"id": "mid4:3", "name": "Giratina V (alt art)", "set": "Lost Origin", "card": "Giratina V (Alternate Full Art)", "from": "SWSH11: Lost Origin"}
  ]
 }

@@ -141,12 +141,12 @@ def watchlist(eras):
         for w in cards:
             c = by.get((w["card"], w["from"]))
             if not c or (part == "vintage" and not (all((c.get("gp") or [None] * 9)[6:9]) and c.get("gem") is not None)) \
-                    or (part == "modern" and not c.get("psa10")):
+                    or (part in ("modern", "mid") and not c.get("psa10")):
                 print("watchlist: no usable data today for", w["card"], "in", w["from"])
                 continue
             show = {k: w[k] for k in ("id", "name", "set")}
             res[part].append(grade_row(show, c) if part == "vintage" else watch_card(show, c))
-    for m in res["modern"]:
+    for m in res["modern"] + res["mid"]:
         m.pop("series")
     return res
 
@@ -186,8 +186,8 @@ def main(data, out):
     as_of = max(m["as_of"] for m in meta)
     dump({"asOf": as_of, "eras": {m["key"]: set_table(eras[m["name"]], m["as_of"], m["group"] != "modern") for m in meta}}, "sets.json")
     dump({m["key"]: era_line(idx[m["name"]]) for m in meta}, "indices.json")
-    dates = {m["group"]: m["as_of"] for m in meta if m["key"] in ("ORIG", "ME")}
-    dump({"asOf": dates["modern"], "vintageAsOf": dates["vintage"], **watchlist(eras)}, "data.json")
+    dates = {m["key"]: m["as_of"] for m in meta}
+    dump({"asOf": dates["ME"], "vintageAsOf": dates["ORIG"], "smAsOf": dates["SM"], **watchlist(eras)}, "data.json")
     page = (out / "index.html").read_text(encoding="utf8")
     (out / "index.html").write_text(page.replace("{{AS_OF}}", f"{date.fromisoformat(as_of):%b %-d, %Y}"), encoding="utf8")
     dump({"asOf": as_of, "eras": res, "blurbs": w["blurbs"], "changes": w["changes"],
