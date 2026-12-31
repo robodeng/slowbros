@@ -74,12 +74,17 @@ async function check(target, shots) {
         // Scroll through so lazy pictures load as they do for a reader.
         await page.evaluate(async () => { for (let y = 0; y < document.body.scrollHeight; y += 700) { scrollTo(0, y); await new Promise(r => setTimeout(r, 40)); } scrollTo(0, 0); });
         await page.waitForLoadState('networkidle');
+        // Pictures that arrive late look broken, so cap what a page may download for them.
+        const kb = Math.round(await page.evaluate(() => performance.getEntriesByType('resource').filter(e => /\/(thumbs|img)\//.test(e.name)
+          && [...document.querySelectorAll('.thumb,img')].some(t => t.getClientRects().length && (t.src === e.name || t.style.backgroundImage.includes(e.name.split('/').slice(-2).join('/')))))
+          .reduce((a, e) => a + e.encodedBodySize, 0)) / 1000);
+        if (kb > 1500) fail(`pictures are slow to load: ${(kb / 1000).toFixed(1)} MB on this page`);
         const r = await page.evaluate(inspect);
         r.bad.forEach(fail);
         if (!r.images && r.rows) fail('no pictures on the page');
         if (!r.charts) fail('no charts on the page');
         if (screen === 'desktop') report.notes.push(...r.note.map(n => `${name}: ${n}`));
-        report.pages.push({ name, screen, images: r.images, charts: r.charts, dates: r.dates });
+        report.pages.push({ name, screen, images: r.images, imageKB: kb, charts: r.charts, dates: r.dates });
         if (shots) await page.screenshot({ path: path.join(shots, `${screen}-${hash.slice(1)}.png`), fullPage: true });
         const pic = page.locator('.thumb:visible, img[src^="img/"]:visible').first();
         if (await pic.count()) {
