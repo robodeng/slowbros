@@ -180,7 +180,7 @@ th:first-child,td:first-child{text-align:left}
 <footer class="band foot" style="background:var(--paper)"><div class="wrap">
   <b style="color:var(--ink)">How to read this, and what it can't tell you</b>
   <ul>
-    <li>Raw prices are near-mint market prices from the Slow Bros chase card pipeline, updated daily through Dec 20, 2026. PSA populations are as of Nov 26. The charts are rebuilt from the dashboard's compressed daily prices, so small steps in the lines are rounding.</li>
+    <li>Raw prices are near-mint market prices from the Slow Bros chase card pipeline, updated daily through {{AS_OF}}. Most PSA populations are as of Nov 26. The charts are rebuilt from the dashboard's compressed daily prices, so small steps in the lines are rounding.</li>
     <li>PSA populations only count copies people chose to send in, and people send their best ones. A typical raw copy will grade lower than these splits suggest. That's especially true for vintage, where "NM" listings are often 6s and 7s.</li>
     <li>Vintage raw NM prices come from few sales and often run high. Check eBay sold prices for the actual copy before doing any grading math.</li>
     <li>This is market data, not financial advice.</li>
@@ -371,7 +371,7 @@ function drawSx(){document.querySelectorAll('#v-other svg[data-sx]').forEach(svg
 function setTable(e){const L=SX&&SX.eras[e.key]; if(!L||!L.length) return '';
   const td=v=>`<td class="num ${cls(v)}">${pct(v)}</td>`;
   return `<section class="band list"><div class="wrap"><h2>How each ${esc(SHORT[e.key]||e.name)} set's index is moving</h2>
-   <p class="mute">Each set has its own price index, built the same way as the era index: it starts at 100 on the set's first tracked day and is weighted by price, so the priciest cards count most. Sorted by the last 30 days. The small chart is the weekly index over the past year. Sets with only a few cards can swing a lot. Prices through ${fmtDay(SX.asOf)}.</p>
+   <p class="mute">Each set has its own price index, built the same way as the era index: it starts at 100 on the first day of price history we show, about a year back or when the set came out, and is weighted by price, so the priciest cards count most. Sorted by the last 30 days. The small chart is the weekly index over the past year. Sets with only a few cards can swing a lot. Prices through ${fmtDay(e.asOf)}.</p>
    <div class="scroll"><table class="stack sxt"><thead><tr><th>Set</th><th>Index</th><th>From peak</th><th>7 days</th><th>30 days</th><th>90 days</th><th>Cards up, 30 days</th><th>Cards</th></tr></thead><tbody>${L.map((r,i)=>`<tr><td><b>${esc(r.s.replace(/^[A-Z]{2,5}\d*[a-z]?:\s*/,''))}</b><svg class="sx" data-k="${esc(e.key)}" data-sx="${i}" aria-label="${esc(r.s)} index over the past year"></svg></td><td class="num">${(+r.ix).toFixed(1)}</td><td class="num">${r.fp===0?'At its high':pct(r.fp)}</td>${td(r.c7)}${td(r.c30)}${td(r.c90)}<td class="num">${r.up==null?'—':Math.round(r.up)+'%'}</td><td class="num">${r.n}</td></tr>`).join('')}</tbody></table></div></div></section>`;}
 function draw(){drawIx();drawSx();document.querySelectorAll((VIEW==='this-week'?'#weekEras':'#v-other')+' svg[data-sp]').forEach((s,i)=>{const d=SPARKS[i];if(d&&d.v) spark(s,d.v,d.end,d.p);});}
 const ro=new ResizeObserver(draw);

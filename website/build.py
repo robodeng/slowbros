@@ -2,9 +2,10 @@
 
   python3 website/build.py <data branch checkout> <out dir>
 
-static/ is the page; writeups.json is the written copy, dated by its "asOf".
+static/ is the page; writeups.json is the written copy. The build stops if its "asOf" isn't the prices' date.
 """
-import json, math, shutil, sys
+import json, math, shutil, statistics, sys
+from datetime import date, timedelta
 from pathlib import Path
 
 HERE = Path(__file__).parent
@@ -46,6 +47,68 @@ def card(c):
             "bad": 1 if bad else 0, "sp": spark(c)}
 
 
+def daily(c, vintage):
+    """{date: price} from first to last tracked day, gaps carried forward. Vintage prices are steadied like
+    build_era_index.clean_vintage: capped at 3x their 90-day median, then a 5-day median."""
+    d, sc, k, v, got = date.fromisoformat(c["d0"]), 10 ** c["qe"], 0, 0, {}
+    for skip, n in c.get("dr") or []:
+        d += timedelta(skip)
+        for _ in range(n):
+            v += c["pq"][k]
+            k += 1
+            got[d] = v * sc
+            d += timedelta(1)
+    if not got:
+        return {}
+    first = min(got)
+    days, ps = [first + timedelta(i) for i in range((max(got) - first).days + 1)], []
+    for x in days:
+        ps.append(got.get(x, ps[-1] if ps else None))
+    if vintage:
+        ps = [min(p, 3 * statistics.median(ps[max(0, i - 90):i])) if i >= 20 else p for i, p in enumerate(ps)]
+        ps = [statistics.median(ps[max(0, i - 4):i + 1]) for i in range(len(ps))]
+    return dict(zip(days, ps))
+
+
+def set_row(name, cards, end):
+    """One row of a set table: a price-weighted index, 100 on the first day, that moves only on price changes."""
+    cards = [c for c in cards if c]
+    d, lv = min(min(c) for c in cards), 100.0
+    ix = {d: lv}
+    while d < end:
+        nxt = d + timedelta(1)
+        both = [c for c in cards if d in c and nxt in c]
+        if both:
+            lv *= sum(c[nxt] for c in both) / sum(c[d] for c in both)
+        ix[nxt], d = lv, nxt
+    chg = lambda s, n: fin((s[end] / s[end - timedelta(n)] - 1) * 100) if end in s and end - timedelta(n) in s else None
+    peak, moves = max(ix, key=ix.get), [chg(c, 30) for c in cards]
+    moves = [m for m in moves if m is not None]
+    weeks = [end - timedelta(7 * i) for i in range(52, -1, -1) if end - timedelta(7 * i) in ix]
+    return {"s": name, "n": len(cards), "start": str(min(ix)), "ix": fin(ix[end]), "fp": fin((ix[end] / ix[peak] - 1) * 100),
+            "pkd": str(peak), "c7": chg(ix, 7), "c30": chg(ix, 30), "c90": chg(ix, 90),
+            "up": fin(sum(m > 0 for m in moves) / len(moves) * 100) if moves else None,
+            "d0": str(weeks[0]), "v": [fin(ix[w]) for w in weeks]}
+
+
+def set_table(cards, end, vintage):
+    """Every set with 2+ cards that the era index also uses (idx_excl marks the ones it leaves out)."""
+    sets, end = {}, date.fromisoformat(end)
+    for c in cards:
+        s = {} if c.get("idx_excl") else {d: p for d, p in daily(c, vintage).items() if d <= end}
+        if s:
+            sets.setdefault(c["set_name"], []).append(s)
+    rows = [set_row(k, v, end) for k, v in sets.items() if len(v) > 1]
+    return sorted(rows, key=lambda r: -1e9 if r["c30"] is None else r["c30"], reverse=True)
+
+
+def era_line(x):
+    """The past year of an era's 7-day average index."""
+    t0 = date.fromisoformat(x["dates"][-1]) - timedelta(365)
+    pts = [((date.fromisoformat(d) - t0).days, v) for d, v in zip(x["dates"], x["ma7"]) if v is not None and d >= str(t0)]
+    return {"d0": str(t0), "t": [t for t, _ in pts], "v": [v for _, v in pts]}
+
+
 def fnv(t):
     """Same hash as fnv() in static/index.html (32-bit FNV-1a over UTF-16 units)."""
     x, b = 0x811C9DC5, t.encode("utf-16-le")
@@ -73,10 +136,17 @@ def main(data, out):
     if not res or not all(e["cards"] for e in res) or not ids:
         sys.exit("no cards or no card art found in the data; not building")
     w = json.loads((HERE / "writeups.json").read_text())
+    if w["asOf"] != max(m["as_of"] for m in meta):
+        sys.exit(f"writeups.json is for {w['asOf']} but the prices are newer or older; not building")
     shutil.copytree(HERE / "static", out, dirs_exist_ok=True)
     shutil.copytree(data / "pokemon tcg analytics/artifacts/art", out / "thumbs", dirs_exist_ok=True)
     dump = lambda o, f: (out / f).write_text(json.dumps(o, separators=(",", ":"), allow_nan=False))
-    dump({"asOf": max(m["as_of"] for m in meta), "eras": res, "blurbs": w["blurbs"], "changes": w["changes"],
+    as_of = max(m["as_of"] for m in meta)
+    dump({"asOf": as_of, "eras": {m["key"]: set_table(eras[m["name"]], m["as_of"], m["group"] != "modern") for m in meta}}, "sets.json")
+    dump({m["key"]: era_line(idx[m["name"]]) for m in meta}, "indices.json")
+    page = (out / "index.html").read_text(encoding="utf8")
+    (out / "index.html").write_text(page.replace("{{AS_OF}}", f"{date.fromisoformat(as_of):%b %-d, %Y}"), encoding="utf8")
+    dump({"asOf": as_of, "eras": res, "blurbs": w["blurbs"], "changes": w["changes"],
           "cheapBlurb": w["cheap_blurb"], "writtenFor": w["asOf"]}, "eras.json")
     dump({"cell": art["cell"], "cols": art["cols"], "sheets": art["sheets"], "ids": ids}, "thumbs.json")
     print("built", sum(len(e["cards"]) for e in res), "cards,", len(ids), "with art")
