@@ -44,3 +44,7 @@ They are encrypted at rest, passed only to the pipeline and save steps, and mask
 ## Run locally
 
 `ops/pull_data.sh` copies the latest `data` branch into the local project folders, so local analysis and rebuilds use the cloud's data.
+
+## Website (trial)
+
+`website/build.py` builds The Long Tail site from a checkout of the `data` branch; Vercel project `longtail` runs it at deploy time. Page files are in `website/static/`, the written summaries in `website/writeups.json`.
