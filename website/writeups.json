@@ -1,42 +1,60 @@
 {
- "asOf": "2026-12-31",
+ "asOf": "2027-01-01",
  "blurbs": {
-  "ORIG": "As of Dec 29, the Original series index is at its high of 158.6, up 1.9% over 30 days, with 52% of cards up over that stretch and 89% up over the year. Base Set is the softest set at a -2% median, while Base Set 2 leads at 1.9%. Gym Challenge Sabrina's Gengar (1st Edition) is up 26% over 30 days to $846, and Fossil Aerodactyl (1st Edition) gained 42% in a week to $34.89.",
-  "NEO": "As of Dec 29, the Neo series index is at its high of 175.2, up 8.1% over 30 days, and 66% of its cards rose over that stretch (97% over the year). Neo Destiny is the flattest set with a 0% median, while Southern Islands leads at 4.8%. Neo Destiny Shining Tyranitar (1st Edition Holofoil) Secret is up 78% over 30 days to about $4,099, and Neo Genesis Lugia (Unlimited Holofoil) gained 13% in a week to $763.",
-  "PLAT": "As of Dec 29, the Platinum series index is at its high of 244.5, up 3.5% over 30 days, with 59% of cards up over that stretch and 98% up over the year. Rising Rivals is flat with a 0% median, while Arceus leads at 2.8%. Platinum Shaymin LV.X (Sky Forme) gained 23% in a week and 28% over 30 days to $128.75.",
-  "HGSS": "As of Dec 29, the HeartGold & SoulSilver index is at its high of 300.5, up 5.5% over 30 days, and 76% of cards rose over that stretch, with every card up over the year. Even the weakest set, Triumphant, has a 2.2% median gain, and HeartGold SoulSilver leads at 5.5%. Unleashed Raikou & Suicune Legend (Top) is up 17% in a week and 44% over 30 days to $349.74.",
-  "XY": "As of Dec 29, the XY series index is at its high of 142.9, up 1.7% over 30 days, with 59% of cards up over that stretch. Generations: Radiant Collection is the weakest set at a -2.4% median, while XY - Evolutions leads at 4%. XY - Fates Collide Kingdra EX has more than doubled over 30 days, up 115% to $7.30, and XY - Ancient Origins Lugia EX gained 19% in a week to $39.39.",
-  "SM": "The Sun & Moon index is at its high of 146.1, up 2.6% over 30 days, with 56% of cards up over that stretch and 84% up over the year. SM Base Set is the weakest set at a -1.1% median, while Hidden Fates leads at 7.5%. SM - Unbroken Bonds Marshadow & Machamp GX gained 18% in a week and 38% over 30 days to $45.63, and Shining Legends Shining Volcanion Shiny rose 33% in a week to $10.54.",
-  "MISC": "As of Dec 29, the Promos & specials index is at its high of 245.3, up 6.8% over 30 days, with 67% of cards up over that stretch. POP Series 9 is the strongest set with a 27.9% median gain, while Countdown Calendar Promos is flat. Diamond and Pearl Promos Infernape LV.X is up 192% over 30 days to $350, including 54% in a week.",
-  "SWSH": "The Sword & Shield index sits at 106.3, 12% below its July high, and slipped 0.4% over 30 days. Just over half of cards (55%) rose over 30 days, while only 39% are up over six months. Champion's Path is the weakest set at a -1.3% median and SWSH03: Darkness Ablaze leads at 5.7%. Lost Origin Pikachu gained 37% in a week to $7.23, and Chilling Reign Galarian Slowking V (Alternate Full Art) is up 20% over 30 days to $130.24.",
-  "SV": "The Scarlet & Violet index sits at 81.9, 33% below its June high, and is down 1.3% over 30 days, with 44% of cards up over that stretch and just 7% up over six months. SV: Black Bolt is the weakest set at a -5% median, while SV03: Obsidian Flames leads at 4%. Destined Rivals Team Rocket's Moltres ex SIR 229/182 is near its cheapest all year and gained 5.6% in a week to $65.88.",
-  "ME": "The Mega Evolution index sits at 42.4, 58% below its October 2025 peak, though it is up 2.3% over 30 days. About 44% of cards rose over 30 days, against 10% over the year. ME06: Delta Reign is the weakest set at a -17.8% median, while ME02: Phantasmal Flames leads at 4.6%. Ascended Heroes Mega Gengar ex SIR 284/217 is near its cheapest all year yet up 22% over 30 days to $629.64."
+  "ORIG": "The Original series index is at its high of 159.3, up 1.8% over 30 days, with 53% of cards up over that stretch and 89% up over the year. Base Set is the softest set at a -1.1% median, while Gym Heroes leads at 1.2%. Gym Challenge Sabrina's Gengar (1st Edition) is up 26% over 30 days to $846.25, and Jungle Scyther (1st Edition) gained 37% in a week to $41.92.",
+  "NEO": "The Neo series index is at its high of 175.7, up 11.1% over 30 days, and 63% of its cards rose over that stretch (97% over the year). Neo Destiny and Neo Genesis are the flattest sets with a 0% median, while Southern Islands leads at 3.7%. Neo Genesis Lugia (Unlimited Holofoil) is up 49% over 30 days to $763.49, and Neo Discovery Umbreon (Unlimited) gained 13.5% in a week to $165.73.",
+  "PLAT": "The Platinum series index is at its high of 245.5, up 3.4% over 30 days, with 60% of cards up over that stretch and 98% up over the year. Rising Rivals is the weakest set at a 0.1% median, while Arceus leads at 2.8%. Platinum Shaymin LV.X (Sky Forme) gained 23% in a week and 32% over 30 days to $128.75.",
+  "HGSS": "The HeartGold & SoulSilver index is at its high of 302.1, up 5.1% over 30 days, and 76% of cards rose over that stretch, with every card up over the year. Even the weakest set, Triumphant, has a 2.2% median gain, and Undaunted leads at 8.3%. Undaunted Raichu (Prime) gained 46% in a week to $450.",
+  "XY": "The XY series index is at its high of 143.1, up 1.5% over 30 days, with 59% of cards up over that stretch and 86% up over the year. Generations: Radiant Collection is the weakest set at a -1.2% median, while XY - Evolutions leads at 3.4%. XY - Roaring Skies Rayquaza EX (104 Full Art) is up 22% over 30 days to $346.55, and XY - Ancient Origins Lugia EX gained 21% in a week to $39.60.",
+  "SM": "The Sun & Moon index is at its high of 146.2, up 2.4% over 30 days, with 57% of cards up over that stretch and 84% up over the year. SM - Crimson Invasion and SM Base Set are the weakest sets at a -0.4% median, while Hidden Fates leads at 4.7%. Shining Legends Shining Volcanion Shiny rose 36% in a week to $10.78, and SM - Burning Shadows Darkrai GX gained 23% in a week to $11.67.",
+  "MISC": "The Promos & specials index is at its high of 246.9, up 6% over 30 days, with 66% of cards up over that stretch and 93% up over the year. POP Series 6 is the strongest set with an 8.8% median gain, while Countdown Calendar Promos is flat. Diamond and Pearl Promos Infernape LV.X gained 54% in a week and 63% over 30 days to $350.",
+  "SWSH": "The Sword & Shield index sits at 106.3, 12% below its July high, and slipped 0.2% over 30 days. Just over half of cards (54%) rose over 30 days, while only 39% are up over six months. SWSH04: Vivid Voltage is the weakest set at a -1.4% median and SWSH03: Darkness Ablaze leads at 4.9%. Lost Origin Pikachu gained 38% in a week to $7.23, and Chilling Reign Galarian Slowking V (Alternate Full Art) is up 20% over 30 days to $130.31.",
+  "SV": "The Scarlet & Violet index sits at 81.9, 33% below its June high, and is down 1.2% over 30 days, with 44% of cards up over that stretch and just 7% up over six months. SV: Black Bolt is the weakest set at a -5.1% median, while SV02: Paldea Evolved leads at 2.9%. Destined Rivals Team Rocket's Nidoking ex SIR 233/182 is near its cheapest all year and gained 5.4% in a week to $68.81.",
+  "ME": "The Mega Evolution index sits at 42.5, 57.5% below its October 2025 peak, though it is up 2.1% over 30 days. About 48% of cards rose over 30 days, against 10% over the year. ME06: Delta Reign is the weakest set at a -17.5% median, while ME01: Mega Evolution leads at 5.4%. Ascended Heroes Mega Gengar ex SIR 284/217 is near its cheapest all year yet up 21% over 30 days to $632.17."
  },
  "changes": {
-  "ORIG": [],
-  "NEO": [],
-  "PLAT": [],
-  "HGSS": [],
-  "XY": [],
-  "SM": [
-   "Index rose to a new high of 146.1 from 145.9 on Dec 30.",
-   "New on the cheap uptick list: SM - Unbroken Bonds Marshadow & Machamp GX (up 18% in a week to $45.63) and SM - Cosmic Eclipse Alolan Ninetales (up 12% in a week to $7.60)."
+  "ORIG": [
+   "Index rose to a new high of 159.3 from 158.6 on Dec 29.",
+   "New on the bigger cards turning up list: Jungle Pidgeot (1st Edition Holofoil) (up 9.9% in a week to $157.02).",
+   "New on the cheap uptick list: Jungle Pinsir (Unlimited Holofoil) (up 15% in a week to $42.14) and Team Rocket Dark Alakazam (Unlimited) (up 12% in a week to $27.69)."
   ],
-  "MISC": [],
+  "NEO": [
+   "Index rose to a new high of 175.7 from 175.2 on Dec 29.",
+   "The index's 30-day change grew to 11.1% from 8.1%.",
+   "Share of cards up over 30 days eased to 63% from 66%."
+  ],
+  "PLAT": [
+   "Index rose to a new high of 245.5 from 244.5 on Dec 29."
+  ],
+  "HGSS": [
+   "Index rose to a new high of 302.1 from 300.5 on Dec 29."
+  ],
+  "XY": [
+   "Index rose to a new high of 143.1 from 142.9 on Dec 29.",
+   "New on the cheap uptick list: XY - Steam Siege Pyroar BREAK (up 7.3% in a week to $4.25) and XY Promos Magearna (up 7.2% in a week to $33.89)."
+  ],
+  "SM": [
+   "Index rose to a new high of 146.2 from 146.1 on Dec 31.",
+   "New on the cheap uptick list: SM - Forbidden Light Palkia GX (Full Art) (up 9.2% in a week to $29.48) and Shining Legends Entei GX (Full Art) (up 6.8% in a week to $17.97)."
+  ],
+  "MISC": [
+   "Index rose to a new high of 246.9 from 245.3 on Dec 29.",
+   "New on the cheap uptick list: McDonald's 25th Anniversary Promos Pikachu (Normal), near its cheapest all year and up 9% in a week to $3.16."
+  ],
   "SWSH": [
-   "The index's 30-day change improved to -0.4% from -0.7%.",
-   "New on the cheap uptick list: Pokemon GO Mewtwo V (up 12% in a week to $6.44) and Fusion Strike Cinderace VMAX (up 25% over 30 days to $3.01)."
+   "The index's 30-day change improved to -0.2% from -0.4%.",
+   "New on the bigger cards turning up list: Sword & Shield Base Set Snorlax VMAX (up 3.5% in a week to $54.76).",
+   "New on the cheap uptick list: Vivid Voltage Snorlax (up 11% in a week to $4.59) and Brilliant Stars Ultra Ball (Secret) (up 6.3% in a week to $15.34)."
   ],
   "SV": [
-   "The index's 30-day change eased to -1.3% from -1.5%, while the index slipped to 81.9 from 82.",
-   "New on the bigger cards turning up list: Destined Rivals Team Rocket's Nidoking ex SIR 233/182, near its cheapest all year and up 2.6% in a week to $67.82.",
-   "New on the cheap uptick list: Surging Sparks Alolan Dugtrio IR 208/191 (up 14% in a week to $7.14)."
+   "The index's 30-day change eased to -1.2% from -1.3%, with the index unchanged at 81.9.",
+   "New on the cheap uptick list: Stellar Crown Milcery IR 152/142 (up 8.1% in a week to $18.48) and Paradox Rift Golisopod ex SIR 246/182 (up 5% in a week to $26.65)."
   ],
   "ME": [
-   "Share of cards up over 30 days rose to 44% from 40%.",
-   "New on the bigger cards turning up list: Ascended Heroes N's Zoroark ex SIR 286/217, near its cheapest all year and up 2.3% in a week to $95.47.",
-   "New on the cheap uptick list: Ascended Heroes Hop's Trevenant IR 237/217 (up 30% in a week to $3.60) and Mega Evolution Bulbasaur IR 133/132 (up 9% in a week to $18.26), both near their cheapest all year."
+   "Share of cards up over 30 days rose to 48% from 44%.",
+   "New on the bigger cards turning up list: Ascended Heroes Pikachu ex SIR 276/217 (up 2% in a week to $549.91) and Mega Evolution Mega Venusaur ex SIR 177/132 (up 2.5% in a week to $104.35), both near their cheapest all year.",
+   "New on the cheap uptick list: Phantasmal Flames Dewgong IR 097/094 (up 15% in a week to $4.33) and Ascended Heroes Togekiss IR 235/217 (up 10% in a week to $3.76), both near their cheapest all year."
   ]
  },
- "cheap_blurb": "In the Original series, Fossil Aerodactyl (1st Edition) gained 42% in a week to $34.89 and Jungle Scyther (1st Edition) rose 37% to $42.07. Lost Origin Pikachu is up 37% in a week to $7.23, and SM - Unbroken Bonds Marshadow & Machamp GX added 18% to $45.63. At the low end, Ascended Heroes Hop's Trevenant IR 237/217 rose 30% in a week to $3.60, and it is still near its cheapest all year."
+ "cheap_blurb": "Lost Origin Pikachu is up 38% in a week to $7.23 and Jungle Scyther (1st Edition) rose 37% to $41.92. Shining Legends Shining Volcanion Shiny gained 36% in a week to $10.78, and Surging Sparks Bruxish IR 200/191 added 30% to $3.18. Mega Evolution Bulbasaur IR 133/132 rose 15% in a week to $19.13, and it is still near its cheapest all year."
 }
